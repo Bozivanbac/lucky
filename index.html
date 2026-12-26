@@ -29,6 +29,10 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
+      background-color: #020617;
+    }
+    /* Chỉ hiện logo.jpg sau khi intro chạy xong */
+    body:not(.intro-active) {
       background-color: #0b2239;
       background-image:
         linear-gradient(rgba(7, 23, 40, 0.50), rgba(7, 23, 40, 0.60)),
@@ -42,6 +46,7 @@
       overflow: hidden !important;
       height: 100dvh !important;
       touch-action: none;
+      background: #020617 !important;
     }
     .hidden { display: none !important; }
 
@@ -55,11 +60,7 @@
     }
     .intro-bg-fallback {
       position: absolute; inset: 0;
-      background-color: #020617;
-      background-image: url('./logo.jpg');
-      background-position: center center;
-      background-size: cover;
-      opacity: 0.35;
+      background: #020617;
       z-index: 0;
     }
     #introVideo {
