@@ -50,39 +50,112 @@
     }
     .hidden { display: none !important; }
 
-    /* ================= 1. VIDEO INTRO SPLASH SCREEN ================= */
+    /* ================= 1. NATIVE IN-APP ANIMATED INTRO (KHÔNG BAO GIỜ ĐƠ TRÊN ZALO) ================= */
     #introScreen {
       position: fixed; inset: 0; z-index: 1000;
       width: 100%; height: 100dvh;
-      background: #020617;
+      background: radial-gradient(circle at 50% 35%, #064e3b 0%, #022c22 38%, #020617 85%);
       display: flex; flex-direction: column; justify-content: flex-end;
       overflow: hidden;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
-    .intro-bg-fallback {
-      position: absolute; inset: 0;
-      background: #020617;
-      z-index: 0;
-    }
-    #introVideo {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover;
-      opacity: 0.92;
-      z-index: 1;
+    #introScreen.fade-out {
+      opacity: 0;
+      transform: scale(1.04);
       pointer-events: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
     }
-    #introVideo::-webkit-media-controls,
-    #introVideo::-webkit-media-controls-enclosure,
-    #introVideo::-webkit-media-controls-play-button,
-    #introVideo::-webkit-media-controls-start-playback-button {
-      display: none !important;
-      -webkit-appearance: none;
+
+    /* Lưới sân cầu lông 3D chuyển động */
+    .intro-court-wrap {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+      perspective: 600px;
     }
+    .intro-court-grid {
+      position: absolute; left: -50%; right: -50%; bottom: -25%; height: 75%;
+      background-image:
+        linear-gradient(to right, rgba(52, 211, 153, 0.22) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(52, 211, 153, 0.22) 2px, transparent 2px);
+      background-size: 64px 64px;
+      transform: rotateX(68deg);
+      transform-origin: bottom center;
+      animation: courtScroll 3.5s linear infinite;
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 90%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 90%);
+    }
+    @keyframes courtScroll {
+      from { background-position: 0 0; }
+      to { background-position: 0 64px; }
+    }
+
+    /* Hào quang năng lượng */
+    .intro-glow {
+      position: absolute; top: 26%; left: 50%; width: 320px; height: 320px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(16,185,129,0.45) 0%, rgba(52,211,153,0.12) 45%, transparent 72%);
+      border-radius: 50%;
+      animation: glowPulse 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes glowPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.75; }
+      50% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+    }
+
+    /* Vòng tròn sân đấu & Quả cầu Smash ở trung tâm */
+    .intro-hero-anim {
+      position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%);
+      width: 210px; height: 210px;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none; z-index: 2;
+    }
+    .intro-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid rgba(52, 211, 153, 0.35);
+      border-top-color: #34d399;
+      border-right-color: #fde047;
+      animation: ringSpin 4s linear infinite;
+    }
+    .intro-ring.inner {
+      inset: 22px;
+      border: 2px dashed rgba(249, 115, 22, 0.55);
+      animation: ringSpinRev 6s linear infinite;
+    }
+    @keyframes ringSpin { to { transform: rotate(360deg); } }
+    @keyframes ringSpinRev { to { transform: rotate(-360deg); } }
+
+    .intro-shuttle {
+      font-size: 4.5rem;
+      filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.85));
+      animation: shuttleSmash 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      transform-origin: center center;
+    }
+    @keyframes shuttleSmash {
+      0% { transform: translate(-36px, -34px) rotate(-32deg) scale(0.88); }
+      38% { transform: translate(0, 0) rotate(12deg) scale(1.16); filter: drop-shadow(0 0 32px rgba(253, 224, 71, 0.95)); }
+      55% { transform: translate(6px, -8px) rotate(-6deg) scale(1.02); }
+      100% { transform: translate(-36px, -34px) rotate(-32deg) scale(0.88); }
+    }
+
+    /* Hạt ánh sáng bay */
+    .intro-spark {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%;
+      background: #fde047; box-shadow: 0 0 10px #fde047;
+      opacity: 0; pointer-events: none; z-index: 1;
+      animation: sparkFloat 3s ease-in-out infinite;
+    }
+    .intro-spark:nth-child(1) { left: 18%; top: 22%; animation-delay: 0s; background: #34d399; box-shadow: 0 0 10px #34d399; }
+    .intro-spark:nth-child(2) { left: 80%; top: 28%; animation-delay: 0.6s; }
+    .intro-spark:nth-child(3) { left: 26%; top: 52%; animation-delay: 1.2s; }
+    .intro-spark:nth-child(4) { left: 74%; top: 48%; animation-delay: 1.8s; background: #f97316; box-shadow: 0 0 10px #f97316; }
+    .intro-spark:nth-child(5) { left: 50%; top: 14%; animation-delay: 0.9s; background: #34d399; }
+    @keyframes sparkFloat {
+      0%, 100% { transform: translateY(0) scale(0.5); opacity: 0; }
+      50% { transform: translateY(-28px) scale(1.2); opacity: 0.95; }
+    }
+
     .intro-overlay {
       position: absolute; inset: 0; z-index: 2;
-      background: linear-gradient(180deg, rgba(2,6,23,0.68) 0%, rgba(2,6,23,0.10) 30%, rgba(2,6,23,0.86) 82%, #020617 100%);
+      background: linear-gradient(180deg, rgba(2,6,23,0.12) 0%, rgba(2,6,23,0.08) 42%, rgba(2,6,23,0.88) 78%, #020617 100%);
       pointer-events: none;
     }
     .intro-content {
@@ -95,10 +168,38 @@
       color: #6ee7b7; padding: 5px 14px; border-radius: 999px;
       font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
       margin-bottom: 14px;
+      animation: fadeUp 0.6s ease both;
     }
-    .intro-title { font-size: 2rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 10px; }
+    .intro-title {
+      font-size: 2.05rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 10px;
+      animation: fadeUp 0.65s ease 0.12s both;
+    }
     .intro-title span { color: var(--neon); }
-    .intro-sub { font-size: 0.94rem; color: #cbd5e1; margin-bottom: 26px; line-height: 1.45; }
+    .intro-sub {
+      font-size: 0.94rem; color: #cbd5e1; margin-bottom: 20px; line-height: 1.45;
+      animation: fadeUp 0.65s ease 0.22s both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Thanh tiến trình tự động vào app sau 3.2s */
+    .intro-progress-wrap {
+      width: 100%; height: 4px; background: rgba(255,255,255,0.16);
+      border-radius: 999px; overflow: hidden; margin-bottom: 16px;
+    }
+    .intro-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #10b981, #34d399, #fde047);
+      border-radius: 999px;
+      animation: introLoadBar 3.2s linear forwards;
+    }
+    @keyframes introLoadBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
     .btn-intro-start {
       width: 100%; padding: 15px 24px; border: none; border-radius: 14px;
       background: linear-gradient(135deg, #10b981, #059669);
@@ -452,100 +553,35 @@
 </head>
 <body class="intro-active">
 
-<!-- ==================== 1. MÀN HÌNH VIDEO INTRO ==================== -->
+<!-- ==================== 1. INTRO GẮN LIỀN TRONG APP (CHẠY MƯỢT 100% TRÊN ZALO) ==================== -->
 <div id="introScreen">
-  <div class="intro-bg-fallback"></div>
-  <video id="introVideo"
-    src="./intro-v2.mp4"
-    autoplay
-    muted
-    playsinline
-    webkit-playsinline
-    x5-playsinline
-    x5-video-player-type="h5"
-    disablepictureinpicture
-    controlslist="nodownload nofullscreen noremoteplayback"
-    preload="auto"></video>
+  <div class="intro-court-wrap">
+    <div class="intro-court-grid"></div>
+  </div>
+  <div class="intro-glow"></div>
+  <div class="intro-spark"></div>
+  <div class="intro-spark"></div>
+  <div class="intro-spark"></div>
+  <div class="intro-spark"></div>
+  <div class="intro-spark"></div>
+
+  <div class="intro-hero-anim">
+    <div class="intro-ring"></div>
+    <div class="intro-ring inner"></div>
+    <div class="intro-shuttle">🏸</div>
+  </div>
+
   <div class="intro-overlay"></div>
 
   <div class="intro-content">
     <div class="intro-badge">🏸 Phúc An Badminton Club</div>
     <h1 class="intro-title">Đánh Hết Mình<br><span>Tích Điểm Xịn</span></h1>
     <p class="intro-sub">Khai báo đến sân chỉ bằng 1 chạm — Theo dõi Bảng Vàng & đổi quà hấp dẫn trực tiếp tại quầy.</p>
+    <div class="intro-progress-wrap">
+      <div class="intro-progress-bar"></div>
+    </div>
     <button id="btnIntroStart" class="btn-intro-start" onclick="finishIntro()">Bắt Đầu Ngay →</button>
   </div>
-
-  <script>
-    (function() {
-      var v = document.getElementById('introVideo');
-      if (!v) return;
-
-      v.muted = true;
-      v.defaultMuted = true;
-      v.volume = 0;
-      v.playsInline = true;
-      v.controls = false;
-      v.setAttribute('playsinline', '');
-      v.setAttribute('webkit-playsinline', '');
-      v.setAttribute('x5-playsinline', '');
-      v.setAttribute('x5-video-player-type', 'h5');
-      v.setAttribute('muted', '');
-
-      var retryTimer = null;
-      var attempts = 0;
-
-      function tryAutoPlay() {
-        if (!v || v.ended || document.getElementById('introScreen').classList.contains('hidden')) {
-          if (retryTimer) clearInterval(retryTimer);
-          return;
-        }
-        v.muted = true;
-        v.defaultMuted = true;
-        v.volume = 0;
-
-        if (v.paused) {
-          var p = v.play();
-          if (p !== undefined) {
-            p.then(function() {
-              if (retryTimer) clearInterval(retryTimer);
-            }).catch(function() {
-              attempts++;
-              if (attempts > 20 && retryTimer) clearInterval(retryTimer);
-            });
-          }
-        } else {
-          if (retryTimer) clearInterval(retryTimer);
-        }
-      }
-
-      // Chạy hết video -> tự động vào trong
-      v.addEventListener('ended', function() {
-        if (retryTimer) clearInterval(retryTimer);
-        if (!document.getElementById('introScreen').classList.contains('hidden')) {
-          if (typeof window.finishIntro === 'function') window.finishIntro();
-        }
-      });
-
-      // Thử phát ngay lập tức và lặp lại cho đến khi chạy được
-      tryAutoPlay();
-      retryTimer = setInterval(tryAutoPlay, 250);
-
-      v.addEventListener('canplay', tryAutoPlay);
-      v.addEventListener('loadeddata', tryAutoPlay);
-      v.addEventListener('loadedmetadata', tryAutoPlay);
-      window.addEventListener('load', tryAutoPlay);
-      document.addEventListener('DOMContentLoaded', tryAutoPlay);
-      document.addEventListener('WeixinJSBridgeReady', tryAutoPlay, false);
-      document.addEventListener('visibilitychange', function() {
-        if (!document.hidden) tryAutoPlay();
-      });
-
-      // Dự phòng: chạm màn hình là chạy ngay
-      ['touchstart', 'click', 'pointerdown'].forEach(function(evt) {
-        document.addEventListener(evt, tryAutoPlay, { passive: true, once: true });
-      });
-    })();
-  </script>
 </div>
 
 <!-- ==================== 2. ĐĂNG KÝ / ĐĂNG NHẬP TỐI GIẢN ==================== -->
@@ -930,6 +966,7 @@
   let capturedFaceBase64 = '';
   let currentRewardTab = 'guest';
   let isAdminAuthenticated = false;
+  let introDone = false;
 
   function cleanPhone(p) { return (p || '').replace(/\D/g, ''); }
 
@@ -948,14 +985,23 @@
   }
 
   window.finishIntro = () => {
+    if (introDone) return;
+    introDone = true;
+    const screen = document.getElementById('introScreen');
+    screen.classList.add('fade-out');
     document.body.classList.remove('intro-active');
-    document.getElementById('introScreen').classList.add('hidden');
     if (currentPhone) {
       document.getElementById('mainApp').classList.remove('hidden');
     } else {
       document.getElementById('authScreen').classList.remove('hidden');
     }
+    setTimeout(() => screen.classList.add('hidden'), 460);
   };
+
+  // Tự động chạy vào app sau 3.2 giây (đồng bộ với thanh tiến trình)
+  setTimeout(() => {
+    if (!introDone) window.finishIntro();
+  }, 3200);
 
   window.selectAuthRole = (role) => {
     selectedAuthRole = role;
