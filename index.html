@@ -74,9 +74,10 @@
       -webkit-user-select: none;
       -webkit-touch-callout: none;
     }
+    /* Lớp phủ trong suốt ở trên để giữ nguyên độ sáng & sắc nét của video/webp gốc */
     .intro-overlay {
       position: absolute; inset: 0; z-index: 2;
-      background: linear-gradient(180deg, rgba(2,6,23,0.45) 0%, rgba(2,6,23,0.08) 32%, rgba(2,6,23,0.82) 78%, #020617 100%);
+      background: linear-gradient(180deg, rgba(2,6,23,0) 0%, rgba(2,6,23,0) 58%, rgba(2,6,23,0.72) 86%, rgba(2,6,23,0.92) 100%);
       pointer-events: none;
     }
     .intro-content {
