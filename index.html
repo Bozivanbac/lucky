@@ -31,7 +31,6 @@
       overflow-x: hidden;
       background-color: #020617;
     }
-    /* Chỉ hiện logo.jpg sau khi intro chạy xong */
     body:not(.intro-active) {
       background-color: #0b2239;
       background-image:
@@ -220,16 +219,36 @@
       background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.4);
       display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
     }
-    .brand h1 { font-size: 1.08rem; font-weight: 800; line-height: 1.1; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.1; }
 
-    .top-actions { display: flex; gap: 6px; align-items: center; }
+    .top-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
     .btn-top {
       background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
-      color: #fff; padding: 7px 11px; border-radius: 9px; font-size: 0.78rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      color: #fff; padding: 7px 10px; border-radius: 9px; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
 
     .container { max-width: 960px; margin: 0 auto; padding: 16px 14px 64px; }
+
+    /* GLOBAL REDEMPTION FEED (KHÔNG KÈM NGÀY GIỜ, KHÔNG LỘ SĐT) */
+    .global-feed {
+      background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(10px);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; color: #f8fafc;
+    }
+    .global-feed-title {
+      font-size: 0.72rem; font-weight: 800; color: #fde047;
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .global-feed-list {
+      display: flex; flex-direction: column; gap: 4px; max-height: 92px; overflow-y: auto;
+    }
+    .global-feed-item {
+      font-size: 0.82rem; line-height: 1.35; color: #e2e8f0;
+    }
+    .global-feed-item b { color: #6ee7b7; }
+    .global-feed-item .rw-hl { color: #fde68a; font-weight: 700; }
 
     /* VIP MEMBER CARD */
     .vip-card {
@@ -293,9 +312,7 @@
     }
 
     /* LEADERBOARD TABS & PODIUM (TOP 1-10, NỔI BẬT TOP 5+) */
-    .lb-tabs {
-      display: flex; gap: 8px; margin-bottom: 10px;
-    }
+    .lb-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
     .lb-tab {
       flex: 1; border: 1px solid rgba(255,255,255,0.28);
       background: rgba(15,23,42,0.68); color: #e2e8f0; backdrop-filter: blur(10px);
@@ -346,9 +363,7 @@
       min-width: 28px; height: 22px; border-radius: 6px; font-size: 0.76rem; font-weight: 800;
       margin-right: 8px; background: #e2e8f0; color: #475569;
     }
-    .lb-row.top5 .lb-rank-badge {
-      background: var(--primary); color: #fff;
-    }
+    .lb-row.top5 .lb-rank-badge { background: var(--primary); color: #fff; }
 
     /* REWARD TABS & IMAGE GRID */
     .reward-tabs {
@@ -440,6 +455,7 @@
     .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
     .pill-leader { background: #fef3c7; color: #b45309; }
     .pill-guest { background: #e0f2fe; color: #0369a1; }
+    .pill-both { background: #f3e8ff; color: #7e22ce; }
     .pill-vip { background: #fef08a; color: #854d0e; }
     .pill-pending { background: #fef9c3; color: #a16207; }
     .pill-approved { background: #dcfce7; color: #15803d; }
@@ -448,6 +464,14 @@
     .face-thumb {
       width: 52px; height: 52px; border-radius: 10px; object-fit: cover;
       border: 2px solid var(--primary); cursor: pointer;
+    }
+    .rw-admin-thumb {
+      width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
+      border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .rw-admin-upload-box {
+      border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 10px;
+      background: #f8fafc; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     }
 
     /* Buttons & Forms */
@@ -478,6 +502,14 @@
       font-size: 0.84rem; font-weight: 700; cursor: pointer; color: var(--text);
     }
     .admin-tab.active { background: var(--slate); color: #fff; border-color: var(--slate); }
+
+    .admin-rw-subtabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .admin-rw-subtab {
+      flex: 1; background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569;
+      padding: 7px 8px; border-radius: 9px; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .admin-rw-subtab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
 
@@ -520,12 +552,12 @@
 
     /* Modal & Toast */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2,6,23,0.72); z-index: 300;
+      position: fixed; inset: 0; background: rgba(2,6,23,0.72); z-index: 1200;
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 18px; padding: 22px; width: 100%; max-width: 400px; }
-    .toast-wrap { position: fixed; top: 14px; right: 14px; z-index: 400; display: flex; flex-direction: column; gap: 8px; }
+    .modal { background: #fff; border-radius: 18px; padding: 22px; width: 100%; max-width: 400px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+    .toast-wrap { position: fixed; top: 14px; right: 14px; z-index: 1300; display: flex; flex-direction: column; gap: 8px; }
     .toast {
       background: var(--slate); color: #fff; padding: 11px 15px; border-radius: 10px;
       font-size: 0.84rem; font-weight: 700; border-left: 4px solid var(--primary);
@@ -566,7 +598,6 @@
       <button type="button" class="auth-tab" id="tabBtnRegister" onclick="switchAuthTab('register')">Đăng ký</button>
     </div>
 
-    <!-- FORM ĐĂNG NHẬP (LƯU SẴN SĐT, BẮT NHẬP PIN MỖI LẦN) -->
     <form id="loginForm">
       <div class="glass-group">
         <label>
@@ -586,7 +617,6 @@
       </div>
     </form>
 
-    <!-- FORM ĐĂNG KÝ -->
     <form id="registerForm" class="hidden">
       <div class="glass-group">
         <label>Số điện thoại <span style="color:#f87171;">*</span></label>
@@ -634,6 +664,7 @@
       </div>
       <div class="top-actions">
         <button class="btn-top hidden" id="btnExitAdmin" onclick="switchMode('customer')">← Về trang khách</button>
+        <button class="btn-top" onclick="openChangePinModal()" title="Đổi mã PIN">🔑 Đổi PIN</button>
         <button class="btn-top" onclick="logoutCustomer()" title="Đăng xuất">Đăng xuất</button>
       </div>
     </div>
@@ -642,6 +673,12 @@
   <div class="container">
     <!-- ========== GIAO DIỆN KHÁCH HÀNG ========== -->
     <div id="customerView">
+      <!-- THÔNG BÁO TOÀN THỂ (KHÔNG KÈM NGÀY GIỜ, KHÔNG LỘ SĐT) -->
+      <div class="global-feed hidden" id="globalFeedBox">
+        <div class="global-feed-title">📢 Thông báo đổi quà toàn sân</div>
+        <div class="global-feed-list" id="globalFeedList"></div>
+      </div>
+
       <div class="vip-card">
         <div class="vip-top">
           <div>
@@ -664,13 +701,13 @@
       </div>
 
       <button class="btn-checkin-hero" onclick="openCheckinSheet()">
-        ⚡ KHAI BÁO ĐẾN SÂN (1 CHẠM)
+        ⚡ KHAI BÁO ĐẾN SÂN (1 CHẠM • +2 PT)
       </button>
       <div class="latest-status-bar" id="latestStatusBar">
         <span>Bạn chưa có yêu cầu khai báo nào hôm nay.</span>
       </div>
 
-      <!-- BẢNG VÀNG TÁCH 2 TAB (TOP 1-10, NỔI BẬT TOP 5+) -->
+      <!-- BẢNG VÀNG TÁCH 2 TAB (CẢ 2 BÊN CÙNG XEM CHUNG ĐƯỢC) -->
       <div class="section-head">
         <h3>🏆 Bảng Vàng Người Chơi</h3>
         <span>Top 1–10 • Nổi bật Top 5+</span>
@@ -684,16 +721,12 @@
         <div id="leaderboardRest"></div>
       </div>
 
-      <!-- TRƯNG BÀY & ĐỔI QUÀ -->
+      <!-- TRƯNG BÀY & ĐỔI QUÀ (ẨN CHÉO THEO VAI TRÒ + QUÀ CHUNG) -->
       <div class="section-head">
         <h3>🎁 Trưng Bày & Đổi Quà</h3>
         <span>Sắp xếp điểm thấp → cao</span>
       </div>
-      <div class="reward-tabs">
-        <button class="reward-tab active" onclick="setRewardTab('guest', this)">🏃 Quà Cá Nhân</button>
-        <button class="reward-tab" onclick="setRewardTab('leader', this)">👑 Quà Trưởng Nhóm</button>
-        <button class="reward-tab vip-tab" onclick="setRewardTab('top_tier', this)">💎 Cấp Cao Nhất</button>
-      </div>
+      <div class="reward-tabs" id="customerRewardTabs"></div>
       <div class="reward-grid" id="customerRewardGrid"></div>
 
       <!-- LỊCH SỬ ĐỔI ĐIỂM CỦA KHÁCH -->
@@ -751,7 +784,7 @@
                 </div>
                 <div class="form-group">
                   <label>Điểm cần đổi</label>
-                  <input type="number" id="rwPoints" min="1" step="0.5" placeholder="VD: 15" required>
+                  <input type="number" id="rwPoints" min="1" step="0.5" placeholder="VD: 10" required>
                 </div>
               </div>
               <div class="form-group">
@@ -759,16 +792,24 @@
                 <input type="text" id="rwName" placeholder="VD: 1 Chai Revive" required>
               </div>
               <div class="form-group">
-                <label>Link hình ảnh quà (không bắt buộc)</label>
-                <input type="url" id="rwImageUrl" placeholder="https://... (để trống sẽ hiện Emoji)">
+                <label>Hình ảnh quà (chọn từ máy / chụp trực tiếp)</label>
+                <div class="rw-admin-upload-box">
+                  <img id="rwImgPreview" class="rw-admin-thumb hidden" alt="Xem trước ảnh quà">
+                  <input type="file" id="rwImgFileInput" accept="image/*" class="hidden" onchange="handleRewardImageUpload(event)">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('rwImgFileInput').click()">
+                    📷 Chọn / Chụp Ảnh
+                  </button>
+                  <button type="button" class="btn btn-danger btn-sm hidden" id="btnClearRwImg" onclick="clearRewardImage()">Xóa ảnh</button>
+                </div>
+                <input type="url" id="rwImageUrl" placeholder="Hoặc dán link ảnh https://... (nếu có)" style="margin-top:6px;" oninput="syncRewardUrlPreview()">
               </div>
               <div class="grid-2">
                 <div class="form-group">
-                  <label>Phân loại đối tượng</label>
+                  <label>Phân loại mục quà</label>
                   <select id="rwTargetRole">
-                    <option value="both">Cả hai (Chung)</option>
-                    <option value="guest">Chỉ Cá nhân</option>
-                    <option value="leader">Chỉ Trưởng nhóm</option>
+                    <option value="guest">🏃 Quà Cá Nhân</option>
+                    <option value="leader">👑 Quà Trưởng Nhóm</option>
+                    <option value="both">🎁 Quà Chung (Cả 2 cùng đổi)</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -787,9 +828,14 @@
             </form>
           </div>
           <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-              <h3 style="font-size:1rem;">📋 Danh Sách Quà (Thấp → Cao)</h3>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="font-size:1rem;">📋 Quản Lý 3 Mục Quà Riêng</h3>
               <button class="btn btn-secondary btn-sm" onclick="restoreDefaultRewards()">Mặc định</button>
+            </div>
+            <div class="admin-rw-subtabs">
+              <button type="button" class="admin-rw-subtab active" id="admRwTabGuest" onclick="setAdminRewardFilter('guest')">🏃 Cá Nhân</button>
+              <button type="button" class="admin-rw-subtab" id="admRwTabLeader" onclick="setAdminRewardFilter('leader')">👑 Trưởng Nhóm</button>
+              <button type="button" class="admin-rw-subtab" id="admRwTabBoth" onclick="setAdminRewardFilter('both')">🎁 Quà Chung</button>
             </div>
             <div id="adminRewardList" style="display:flex; flex-direction:column; gap:8px;"></div>
           </div>
@@ -863,9 +909,8 @@
       <div class="auto-time-box">🕒 <span id="ciAutoTime">--:-- • --/--/----</span></div>
     </div>
 
-    <!-- TRƯỞNG NHÓM: Bắt buộc nhập số lượng người đến -->
     <div class="form-group hidden" id="sheetGroupWrap">
-      <label>Số lượng người đến hôm nay (0,2 điểm × số người) <span style="color:var(--danger);">*</span></label>
+      <label>Số lượng người đến hôm nay (để Admin đối chiếu) <span style="color:var(--danger);">*</span></label>
       <div class="stepper">
         <button type="button" onclick="changeGroupSize(-1)">−</button>
         <span id="sheetGroupSize">5</span>
@@ -873,7 +918,6 @@
       </div>
     </div>
 
-    <!-- CẢ CÁ NHÂN & TRƯỞNG NHÓM: Bắt buộc chụp ảnh -->
     <div class="form-group" id="sheetFaceWrap">
       <label id="sheetCameraLabel">Chụp ảnh xác thực tại sân (bắt buộc) <span style="color:var(--danger);">*</span></label>
       <div class="camera-box">
@@ -888,10 +932,46 @@
 
     <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
       <span style="font-size:0.84rem; font-weight:600; color:#065f46;">Điểm dự kiến nhận:</span>
-      <b style="font-size:1.15rem; color:var(--primary-dark);" id="previewPoints">+1.5 pt</b>
+      <b style="font-size:1.15rem; color:var(--primary-dark);" id="previewPoints">+2 pt</b>
     </div>
 
     <button class="btn btn-accent btn-block" id="btnSubmitCheckin" style="padding:14px; font-size:1rem;" onclick="submitCheckin()">Gửi Yêu Cầu Chờ Admin Duyệt</button>
+  </div>
+</div>
+
+<!-- ==================== MODAL BÁO LỖI ĐĂNG NHẬP (CHẠM NGOÀI / XÁC NHẬN ĐỂ ĐÓNG) ==================== -->
+<div class="modal-backdrop" id="authErrorModal" onclick="if(event.target===this) closeAuthErrorModal()">
+  <div class="modal" style="text-align:center;">
+    <div style="font-size:2.4rem; margin-bottom:8px;">⚠️</div>
+    <h3 style="margin-bottom:8px; color:#b91c1c;" id="authErrorTitle">Thông báo lỗi</h3>
+    <p style="font-size:0.9rem; color:#334155; line-height:1.5; margin-bottom:16px;" id="authErrorMessage"></p>
+    <button class="btn btn-primary btn-block" onclick="closeAuthErrorModal()">Xác nhận</button>
+  </div>
+</div>
+
+<!-- ==================== MODAL ĐỔI MÃ PIN CÁ NHÂN ==================== -->
+<div class="modal-backdrop" id="changePinModal" onclick="if(event.target===this) closeChangePinModal()">
+  <div class="modal">
+    <h3 style="margin-bottom:6px;">🔑 Đổi Mã PIN Cá Nhân</h3>
+    <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">Nhập mã PIN hiện tại và chọn mã PIN mới (4–6 chữ số).</p>
+    <form id="changePinForm">
+      <div class="form-group">
+        <label>Mã PIN hiện tại</label>
+        <input type="password" inputmode="numeric" maxlength="6" id="cpOldPin" placeholder="Nhập PIN đang dùng" required>
+      </div>
+      <div class="form-group">
+        <label>Mã PIN mới (4–6 chữ số)</label>
+        <input type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" id="cpNewPin" placeholder="VD: 2580" required>
+      </div>
+      <div class="form-group">
+        <label>Nhập lại mã PIN mới</label>
+        <input type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" id="cpConfirmPin" placeholder="Nhập lại cho khớp" required>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-secondary btn-block" onclick="closeChangePinModal()">Hủy</button>
+        <button type="submit" class="btn btn-primary btn-block">Lưu PIN Mới</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -980,13 +1060,14 @@
 
   const ADMIN_PASS = 'PhucAn2026$';
   const TOP_TIER_MIN_POINTS = 100;
+  const CHECKIN_POINTS = 2; // Cá nhân +2 và Trưởng nhóm +2
   const DEFAULT_RESET_PIN = '1234';
   const SAVED_PHONE_KEY = 'pa_saved_phone_only';
 
   const DEFAULT_REWARDS = {
-    rw_1: { icon: '🥤', name: '1 Chai nước suối / Revive', points: 10, targetRole: 'both', tierReq: 'normal', imageUrl: '', desc: 'Nhận ngay tại quầy nước sân Phúc An.' },
-    rw_2: { icon: '🎟️', name: 'Voucher giảm 20.000đ', points: 20, targetRole: 'guest', tierReq: 'normal', imageUrl: '', desc: 'Áp dụng cho khách đánh lẻ / đánh ghép.' },
-    rw_3: { icon: '🏸', name: '1 Ống cầu thi đấu (Nhóm)', points: 40, targetRole: 'leader', tierReq: 'normal', imageUrl: '', desc: 'Đặc quyền riêng cho Trưởng nhóm.' },
+    rw_1: { icon: '🥤', name: '1 Chai nước suối / Revive', points: 10, targetRole: 'both', tierReq: 'normal', imageUrl: '', desc: 'Quà chung — nhận ngay tại quầy nước sân Phúc An.' },
+    rw_2: { icon: '🎟️', name: 'Voucher giảm 20.000đ', points: 20, targetRole: 'guest', tierReq: 'normal', imageUrl: '', desc: 'Quà riêng cho khách Cá nhân.' },
+    rw_3: { icon: '🏸', name: '1 Ống cầu thi đấu (Nhóm)', points: 40, targetRole: 'leader', tierReq: 'normal', imageUrl: '', desc: 'Quà riêng cho Trưởng nhóm.' },
     rw_4: { icon: '👑', name: 'Miễn phí 1 tháng sân cố định', points: 100, targetRole: 'both', tierReq: 'diamond', imageUrl: '', desc: 'Mở khóa khi đạt Hạng Kim Cương (≥ 100 điểm).' }
   };
 
@@ -995,32 +1076,28 @@
   let requestsMap = {};
   let redemptionsMap = {};
 
-  // Chỉ nhớ SĐT trên máy, không tự đăng nhập (bắt buộc nhập PIN mỗi lần vào)
   let currentPhone = '';
   let selectedAuthRole = 'guest';
   let selectedGroupSize = 5;
   let capturedFaceBase64 = '';
+  let uploadedRewardBase64 = '';
   let currentLeaderboardTab = 'guest';
-  let currentRewardTab = 'guest';
+  let currentRewardTab = 'own'; // 'own' | 'both' | 'top_tier'
+  let adminRewardFilter = 'guest'; // 'guest' | 'leader' | 'both'
   let isAdminAuthenticated = false;
   let introDone = false;
+  let errorFocusTargetId = '';
 
   function cleanPhone(p) { return (p || '').replace(/\D/g, ''); }
-
   function formatNowVN() {
     return new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
   }
-
-  function getTodayVN() {
-    return new Date().toLocaleDateString('vi-VN');
-  }
-
+  function getTodayVN() { return new Date().toLocaleDateString('vi-VN'); }
   function getDisplayName(u) {
     if (!u) return 'Khách';
     const nick = (u.nickname || '').trim();
     return nick ? nick : (u.name || 'Khách');
   }
-
   function toast(msg, isError = false) {
     const el = document.createElement('div');
     el.className = 'toast' + (isError ? ' error' : '');
@@ -1028,13 +1105,28 @@
     document.getElementById('toastWrap').appendChild(el);
     setTimeout(() => el.remove(), 3500);
   }
-
   async function hashPin(pin, phoneKey) {
     const text = `PA_SALT_2026:${phoneKey}:${pin}`;
     const enc = new TextEncoder().encode(text);
     const buf = await crypto.subtle.digest('SHA-256', enc);
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
+
+  /* =============== POPUP BÁO LỖI ĐĂNG NHẬP (X/5 LẦN) =============== */
+  function showAuthErrorModal(title, htmlMsg, focusId = '') {
+    errorFocusTargetId = focusId;
+    document.getElementById('authErrorTitle').textContent = title;
+    document.getElementById('authErrorMessage').innerHTML = htmlMsg;
+    document.getElementById('authErrorModal').classList.add('open');
+  }
+  window.closeAuthErrorModal = () => {
+    document.getElementById('authErrorModal').classList.remove('open');
+    if (errorFocusTargetId) {
+      const el = document.getElementById(errorFocusTargetId);
+      if (el) setTimeout(() => el.focus(), 60);
+      errorFocusTargetId = '';
+    }
+  };
 
   /* =============== INTRO 8.19 GIÂY =============== */
   const INTRO_DURATION_MS = 8190;
@@ -1070,9 +1162,8 @@
 
   const introImg = document.getElementById('introMedia');
   if (introImg) {
-    if (introImg.complete && introImg.naturalWidth > 0) {
-      startIntroSequence();
-    } else {
+    if (introImg.complete && introImg.naturalWidth > 0) startIntroSequence();
+    else {
       introImg.addEventListener('load', startIntroSequence, { once: true });
       introImg.addEventListener('error', startIntroSequence, { once: true });
       setTimeout(startIntroSequence, 2500);
@@ -1094,7 +1185,6 @@
       clearBtn.classList.add('hidden');
     }
   }
-
   window.clearSavedPhone = () => {
     localStorage.removeItem(SAVED_PHONE_KEY);
     document.getElementById('loginPhone').value = '';
@@ -1102,7 +1192,6 @@
     document.getElementById('btnClearSavedPhone').classList.add('hidden');
     document.getElementById('loginPhone').focus();
   };
-
   window.switchAuthTab = (tab) => {
     const isLogin = tab === 'login';
     document.getElementById('tabBtnLogin').classList.toggle('active', isLogin);
@@ -1110,18 +1199,15 @@
     document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
     document.getElementById('registerForm').classList.toggle('hidden', isLogin);
   };
-
   window.selectAuthRole = (role) => {
     selectedAuthRole = role;
     document.getElementById('roleGuestCard').classList.toggle('active', role === 'guest');
     document.getElementById('roleLeaderCard').classList.toggle('active', role === 'leader');
   };
 
-  // Chống dò mã PIN: 5 lần sai khóa 1 phút
   function getLockInfo(phoneKey) {
-    try {
-      return JSON.parse(localStorage.getItem(`pa_pin_lock_${phoneKey}`) || '{"fails":0,"until":0}');
-    } catch { return { fails: 0, until: 0 }; }
+    try { return JSON.parse(localStorage.getItem(`pa_pin_lock_${phoneKey}`) || '{"fails":0,"until":0}'); }
+    catch { return { fails: 0, until: 0 }; }
   }
   function setLockInfo(phoneKey, info) {
     localStorage.setItem(`pa_pin_lock_${phoneKey}`, JSON.stringify(info));
@@ -1133,40 +1219,46 @@
     const key = cleanPhone(rawPhone);
     const pin = document.getElementById('loginPin').value.trim();
 
-    if (!key) return toast('Số điện thoại không hợp lệ!', true);
-    if (!/^\d{4,6}$/.test(pin)) return toast('Mã PIN phải gồm 4 đến 6 chữ số!', true);
+    if (!key) {
+      return showAuthErrorModal('Số điện thoại không hợp lệ', 'Vui lòng nhập đúng số điện thoại của bạn.', 'loginPhone');
+    }
+    if (!/^\d{4,6}$/.test(pin)) {
+      return showAuthErrorModal('Mã PIN chưa đúng định dạng', 'Mã PIN phải gồm từ <b>4 đến 6 chữ số</b>.', 'loginPin');
+    }
 
     const lock = getLockInfo(key);
     const now = Date.now();
     if (lock.until > now) {
       const secs = Math.ceil((lock.until - now) / 1000);
-      return toast(`Nhập sai quá nhiều lần. Vui lòng thử lại sau ${secs} giây!`, true);
+      return showAuthErrorModal('Tài khoản tạm khóa', `Bạn đã nhập sai mã PIN <b>5/5 lần</b>.<br>Vui lòng thử lại sau <b>${secs} giây</b>.`, 'loginPin');
     }
 
     const user = usersMap[key];
     if (!user) {
-      return toast('SĐT này chưa đăng ký! Hãy chuyển sang tab Đăng ký.', true);
+      return showAuthErrorModal('Không tìm thấy tài khoản', `Số điện thoại <b>${rawPhone}</b> chưa được đăng ký.<br>Vui lòng kiểm tra lại hoặc chuyển sang tab <b>Đăng ký</b>.`, 'loginPhone');
     }
 
     const inputHash = await hashPin(pin, key);
     if (!user.pinHash) {
-      // Tài khoản cũ chưa từng có PIN -> cho phép đặt PIN lần đầu khi đăng nhập
       await update(ref(db, 'badminton/users/' + key), { pinHash: inputHash });
       toast('Đã thiết lập mã PIN bảo mật cho tài khoản cũ của bạn!');
     } else if (user.pinHash !== inputHash) {
       const newFails = (lock.fails || 0) + 1;
       if (newFails >= 5) {
         setLockInfo(key, { fails: 0, until: now + 60000 });
-        return toast('Sai mã PIN 5 lần liên tiếp! Tạm khóa 1 phút.', true);
+        document.getElementById('loginPin').value = '';
+        return showAuthErrorModal('Tạm khóa 1 phút', `Bạn đã nhập sai mã PIN <b>5/5 lần</b> liên tiếp.<br>Vui lòng chờ <b>60 giây</b> rồi thử lại.`, 'loginPin');
       } else {
         setLockInfo(key, { fails: newFails, until: 0 });
-        return toast(`Sai mã PIN! (Còn ${5 - newFails} lần thử)`, true);
+        document.getElementById('loginPin').value = '';
+        return showAuthErrorModal('Sai mã PIN', `Bạn đã nhập sai <b>${newFails}/5 lần</b>.<br>Còn <b>${5 - newFails}</b> lần thử trước khi bị tạm khóa 1 phút.`, 'loginPin');
       }
     }
 
     setLockInfo(key, { fails: 0, until: 0 });
     localStorage.setItem(SAVED_PHONE_KEY, rawPhone);
     currentPhone = key;
+    currentRewardTab = 'own';
     document.getElementById('loginPin').value = '';
     document.getElementById('authScreen').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
@@ -1182,12 +1274,12 @@
     const nickname = document.getElementById('regNickname').value.trim();
     const pin = document.getElementById('regPin').value.trim();
 
-    if (!key) return toast('Số điện thoại không hợp lệ!', true);
-    if (!/^\d{4,6}$/.test(pin)) return toast('Mã PIN phải gồm 4 đến 6 chữ số!', true);
+    if (!key) return showAuthErrorModal('Số điện thoại không hợp lệ', 'Vui lòng nhập đúng số điện thoại của bạn.', 'regPhone');
+    if (!/^\d{4,6}$/.test(pin)) return showAuthErrorModal('Mã PIN chưa hợp lệ', 'Mã PIN phải gồm từ <b>4 đến 6 chữ số</b>.', 'regPin');
     if (usersMap[key]) {
       window.switchAuthTab('login');
       document.getElementById('loginPhone').value = rawPhone;
-      return toast('SĐT này đã được đăng ký! Vui lòng đăng nhập bằng mã PIN.', true);
+      return showAuthErrorModal('Số điện thoại đã tồn tại', `SĐT <b>${rawPhone}</b> đã được đăng ký trước đó.<br>Vui lòng chuyển sang tab <b>Đăng nhập</b> và nhập mã PIN.`, 'loginPin');
     }
 
     const pinHash = await hashPin(pin, key);
@@ -1203,6 +1295,7 @@
 
     localStorage.setItem(SAVED_PHONE_KEY, rawPhone);
     currentPhone = key;
+    currentRewardTab = 'own';
     document.getElementById('registerForm').reset();
     document.getElementById('authScreen').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
@@ -1220,11 +1313,37 @@
     document.getElementById('authScreen').classList.remove('hidden');
   };
 
-  /* =============== FIREBASE SYNC =============== */
-  onValue(ref(db, 'badminton/users'), snap => {
-    usersMap = snap.val() || {};
-    renderAll();
+  /* =============== ĐỔI MÃ PIN CÁ NHÂN =============== */
+  window.openChangePinModal = () => {
+    document.getElementById('changePinForm').reset();
+    document.getElementById('changePinModal').classList.add('open');
+  };
+  window.closeChangePinModal = () => document.getElementById('changePinModal').classList.remove('open');
+
+  document.getElementById('changePinForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const u = usersMap[currentPhone];
+    if (!u) return;
+    const oldPin = document.getElementById('cpOldPin').value.trim();
+    const newPin = document.getElementById('cpNewPin').value.trim();
+    const confirmPin = document.getElementById('cpConfirmPin').value.trim();
+
+    if (!/^\d{4,6}$/.test(newPin)) return toast('Mã PIN mới phải gồm 4–6 chữ số!', true);
+    if (newPin !== confirmPin) return toast('Nhập lại mã PIN mới chưa khớp!', true);
+
+    const oldHash = await hashPin(oldPin, currentPhone);
+    if (u.pinHash && u.pinHash !== oldHash) {
+      return toast('Mã PIN hiện tại không đúng!', true);
+    }
+
+    const newHash = await hashPin(newPin, currentPhone);
+    await update(ref(db, 'badminton/users/' + currentPhone), { pinHash: newHash });
+    window.closeChangePinModal();
+    toast('Đã đổi mã PIN thành công!');
   });
+
+  /* =============== FIREBASE SYNC =============== */
+  onValue(ref(db, 'badminton/users'), snap => { usersMap = snap.val() || {}; renderAll(); });
   onValue(ref(db, 'badminton/rewards'), snap => {
     if (!snap.exists()) {
       set(ref(db, 'badminton/rewards'), DEFAULT_REWARDS);
@@ -1234,16 +1353,10 @@
     }
     renderAll();
   });
-  onValue(ref(db, 'badminton/requests'), snap => {
-    requestsMap = snap.val() || {};
-    renderAll();
-  });
-  onValue(ref(db, 'badminton/redemptions'), snap => {
-    redemptionsMap = snap.val() || {};
-    renderAll();
-  });
+  onValue(ref(db, 'badminton/requests'), snap => { requestsMap = snap.val() || {}; renderAll(); });
+  onValue(ref(db, 'badminton/redemptions'), snap => { redemptionsMap = snap.val() || {}; renderAll(); });
 
-  /* =============== KHAI BÁO 1 CHẠM (TỰ ĐỘNG THỜI GIAN + CHỤP ẢNH) =============== */
+  /* =============== KHAI BÁO 1 CHẠM (+2 ĐIỂM CẢ CÁ NHÂN & TRƯỞNG NHÓM) =============== */
   window.openCheckinSheet = () => {
     const u = usersMap[currentPhone] || { name: 'Khách', role: 'guest' };
     const isLeader = u.role === 'leader';
@@ -1272,10 +1385,7 @@
   };
 
   function updatePreviewPoints() {
-    const u = usersMap[currentPhone] || { role: 'guest' };
-    const isLeader = u.role === 'leader';
-    const pts = isLeader ? Math.round((selectedGroupSize * 0.2) * 10) / 10 : 1.5;
-    document.getElementById('previewPoints').textContent = `+${pts} pt`;
+    document.getElementById('previewPoints').textContent = `+${CHECKIN_POINTS} pt`;
     document.getElementById('btnSubmitCheckin').disabled = !capturedFaceBase64;
   }
 
@@ -1291,8 +1401,7 @@
         const scale = Math.min(1, maxW / img.width);
         canvas.width = Math.round(img.width * scale);
         canvas.height = Math.round(img.height * scale);
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
         capturedFaceBase64 = canvas.toDataURL('image/jpeg', 0.65);
 
         const preview = document.getElementById('facePreviewImg');
@@ -1309,18 +1418,13 @@
   window.submitCheckin = async () => {
     const u = usersMap[currentPhone];
     if (!u) return toast('Vui lòng đăng nhập lại!', true);
-    if (!capturedFaceBase64) {
-      return toast('Bạn bắt buộc phải chụp ảnh xác thực tại sân!', true);
-    }
+    if (!capturedFaceBase64) return toast('Bạn bắt buộc phải chụp ảnh xác thực tại sân!', true);
 
     const today = getTodayVN();
     const alreadyToday = Object.values(requestsMap).some(r => r.uid === currentPhone && r.dateKey === today && r.status !== 'rejected');
-    if (alreadyToday) {
-      return toast('Bạn đã khai báo hôm nay rồi! (Mỗi tài khoản tối đa 1 lần/ngày)', true);
-    }
+    if (alreadyToday) return toast('Bạn đã khai báo hôm nay rồi! (Mỗi tài khoản tối đa 1 lần/ngày)', true);
 
     const isLeader = u.role === 'leader';
-    const points = isLeader ? Math.round((selectedGroupSize * 0.2) * 10) / 10 : 1.5;
     const nowText = formatNowVN();
 
     await push(ref(db, 'badminton/requests'), {
@@ -1332,96 +1436,119 @@
       groupSize: isLeader ? selectedGroupSize : 1,
       slot: nowText,
       dateKey: today,
-      points,
+      points: CHECKIN_POINTS,
       faceImg: capturedFaceBase64,
       status: 'pending',
       createdAt: nowText,
       timestamp: Date.now()
     });
     closeCheckinSheet();
-    toast(`Đã gửi khai báo +${points} pt! Chờ Admin duyệt.`);
+    toast(`Đã gửi khai báo +${CHECKIN_POINTS} pt! Chờ Admin duyệt.`);
   };
 
-  /* =============== ADMIN: DUYỆT / RESET PIN / ĐỔI QUÀ =============== */
-  window.zoomFace = (src, title) => {
-    document.getElementById('faceZoomImg').src = src;
-    document.getElementById('faceZoomTitle').textContent = title;
-    document.getElementById('faceZoomModal').classList.add('open');
+  /* =============== ADMIN: UPLOAD ẢNH QUÀ + QUẢN LÝ 3 MỤC =============== */
+  window.handleRewardImageUpload = (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxW = 420;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        uploadedRewardBase64 = canvas.toDataURL('image/jpeg', 0.72);
+        document.getElementById('rwImageUrl').value = '';
+        const prev = document.getElementById('rwImgPreview');
+        prev.src = uploadedRewardBase64;
+        prev.classList.remove('hidden');
+        document.getElementById('btnClearRwImg').classList.remove('hidden');
+        toast('Đã chọn & nén ảnh quà gọn nhẹ!');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
   };
 
-  window.approveRequest = async (id) => {
-    const r = requestsMap[id];
-    if (!r) return;
-    const today = getTodayVN();
-    const existing = usersMap[r.uid] || { name: r.name, nickname: r.nickname || '', phone: r.phone, role: r.role, points: 0 };
-    const newPts = Math.round(((existing.points || 0) + r.points) * 10) / 10;
-    await update(ref(db, 'badminton/users/' + r.uid), {
-      points: newPts,
-      lastUpdated: today
-    });
-    await update(ref(db, 'badminton/requests/' + id), { status: 'approved', faceImg: null });
-    toast(`Đã duyệt +${r.points} pt cho ${getDisplayName(existing)}`);
+  window.syncRewardUrlPreview = () => {
+    const url = document.getElementById('rwImageUrl').value.trim();
+    const prev = document.getElementById('rwImgPreview');
+    if (url) {
+      uploadedRewardBase64 = '';
+      prev.src = url;
+      prev.classList.remove('hidden');
+      document.getElementById('btnClearRwImg').classList.remove('hidden');
+    } else if (!uploadedRewardBase64) {
+      prev.classList.add('hidden');
+      document.getElementById('btnClearRwImg').classList.add('hidden');
+    }
   };
 
-  window.rejectRequest = async (id) => {
-    await update(ref(db, 'badminton/requests/' + id), { status: 'rejected', faceImg: null });
-    toast('Đã từ chối yêu cầu.', true);
+  window.clearRewardImage = () => {
+    uploadedRewardBase64 = '';
+    document.getElementById('rwImgFileInput').value = '';
+    document.getElementById('rwImageUrl').value = '';
+    document.getElementById('rwImgPreview').src = '';
+    document.getElementById('rwImgPreview').classList.add('hidden');
+    document.getElementById('btnClearRwImg').classList.add('hidden');
   };
 
-  window.resetUserPin = async (uid) => {
-    const u = usersMap[uid];
-    if (!u) return;
-    if (!confirm(`Đặt lại mã PIN cho "${getDisplayName(u)}" (${u.phone || uid}) về mặc định "${DEFAULT_RESET_PIN}"?`)) return;
-    const newHash = await hashPin(DEFAULT_RESET_PIN, uid);
-    await update(ref(db, 'badminton/users/' + uid), { pinHash: newHash });
-    toast(`Đã reset PIN của ${u.phone || uid} về ${DEFAULT_RESET_PIN}`);
+  window.setAdminRewardFilter = (filter) => {
+    adminRewardFilter = filter;
+    document.getElementById('admRwTabGuest').classList.toggle('active', filter === 'guest');
+    document.getElementById('admRwTabLeader').classList.toggle('active', filter === 'leader');
+    document.getElementById('admRwTabBoth').classList.toggle('active', filter === 'both');
+    renderAdminRewardList();
   };
 
-  window.openEditUser = (uid) => {
-    const u = usersMap[uid];
-    if (!u) return;
-    document.getElementById('euUid').value = uid;
-    document.getElementById('euPhone').value = u.phone || uid;
-    document.getElementById('euName').value = u.name || '';
-    document.getElementById('euNickname').value = u.nickname || '';
-    document.getElementById('euRole').value = u.role || 'guest';
-    document.getElementById('euPoints').value = u.points || 0;
-    document.getElementById('editUserModal').classList.add('open');
-  };
-  window.closeEditUserModal = () => document.getElementById('editUserModal').classList.remove('open');
+  function renderAdminRewardList() {
+    const rwArr = Object.entries(rewardsMap)
+      .map(([id, r]) => ({ id, ...r }))
+      .filter(r => (r.targetRole || 'both') === adminRewardFilter)
+      .sort((a, b) => a.points - b.points);
 
-  document.getElementById('editUserForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const uid = document.getElementById('euUid').value;
-    await update(ref(db, 'badminton/users/' + uid), {
-      name: document.getElementById('euName').value.trim(),
-      nickname: document.getElementById('euNickname').value.trim(),
-      role: document.getElementById('euRole').value,
-      points: parseFloat(document.getElementById('euPoints').value) || 0,
-      lastUpdated: getTodayVN()
-    });
-    window.closeEditUserModal();
-    toast('Đã cập nhật thông tin tài khoản!');
-  });
-
-  window.deleteUser = async (uid) => {
-    const u = usersMap[uid];
-    if (!u) return;
-    if (!confirm(`Bạn chắc chắn muốn XÓA vĩnh viễn tài khoản "${u.name}" (${u.phone || uid})?`)) return;
-    await remove(ref(db, 'badminton/users/' + uid));
-    if (currentPhone === uid) currentPhone = '';
-    toast(`Đã xóa tài khoản ${u.phone || uid}.`, true);
-  };
+    const listEl = document.getElementById('adminRewardList');
+    if (!rwArr.length) {
+      listEl.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:0.84rem; padding:16px;">Chưa có phần thưởng nào trong mục này.</div>`;
+      return;
+    }
+    listEl.innerHTML = rwArr.map(r => {
+      const thumb = r.imageUrl
+        ? `<img src="${r.imageUrl}" class="rw-admin-thumb" alt="${r.name}">`
+        : `<div class="rw-admin-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:#f1f5f9;">${r.icon || '🎁'}</div>`;
+      const vipBadge = r.tierReq === 'diamond' ? ' <span class="pill pill-vip">💎 Cấp cao nhất</span>' : '';
+      return `
+        <div style="border:1px solid var(--border); border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            ${thumb}
+            <div style="min-width:0;">
+              <b style="font-size:0.88rem;">${r.name}</b> <span style="color:var(--accent-dark); font-size:0.78rem; font-weight:700;">(${r.points} pt)</span>
+              ${vipBadge}
+            </div>
+          </div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button class="btn btn-secondary btn-sm" onclick="editReward('${r.id}')">Sửa</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteReward('${r.id}')">Xóa</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
 
   document.getElementById('rewardManageForm').addEventListener('submit', async e => {
     e.preventDefault();
     const id = document.getElementById('editRewardId').value;
+    const finalImg = uploadedRewardBase64 || document.getElementById('rwImageUrl').value.trim();
+    const targetRole = document.getElementById('rwTargetRole').value;
     const data = {
       icon: document.getElementById('rwIcon').value.trim() || '🎁',
       name: document.getElementById('rwName').value.trim(),
       points: parseFloat(document.getElementById('rwPoints').value),
-      imageUrl: document.getElementById('rwImageUrl').value.trim(),
-      targetRole: document.getElementById('rwTargetRole').value,
+      imageUrl: finalImg,
+      targetRole,
       tierReq: document.getElementById('rwTierReq').value,
       desc: document.getElementById('rwDesc').value.trim()
     };
@@ -1432,6 +1559,7 @@
       await push(ref(db, 'badminton/rewards'), data);
       toast('Đã thêm phần thưởng mới!');
     }
+    window.setAdminRewardFilter(targetRole);
     resetRewardForm();
   });
 
@@ -1442,10 +1570,23 @@
     document.getElementById('rwIcon').value = r.icon || '🎁';
     document.getElementById('rwName').value = r.name || '';
     document.getElementById('rwPoints').value = r.points || 10;
-    document.getElementById('rwImageUrl').value = r.imageUrl || '';
     document.getElementById('rwTargetRole').value = r.targetRole || 'both';
     document.getElementById('rwTierReq').value = r.tierReq || 'normal';
     document.getElementById('rwDesc').value = r.desc || '';
+
+    if (r.imageUrl && r.imageUrl.startsWith('data:image')) {
+      uploadedRewardBase64 = r.imageUrl;
+      document.getElementById('rwImageUrl').value = '';
+      const prev = document.getElementById('rwImgPreview');
+      prev.src = r.imageUrl;
+      prev.classList.remove('hidden');
+      document.getElementById('btnClearRwImg').classList.remove('hidden');
+    } else {
+      uploadedRewardBase64 = '';
+      document.getElementById('rwImageUrl').value = r.imageUrl || '';
+      window.syncRewardUrlPreview();
+    }
+
     document.getElementById('rewardFormTitle').textContent = '✏️ Chỉnh Sửa Phần Thưởng';
     document.getElementById('btnSaveReward').textContent = 'Cập Nhật';
     document.getElementById('btnCancelEditReward').classList.remove('hidden');
@@ -1455,8 +1596,9 @@
     document.getElementById('rewardManageForm').reset();
     document.getElementById('editRewardId').value = '';
     document.getElementById('rwIcon').value = '🎁';
-    document.getElementById('rwTargetRole').value = 'both';
+    document.getElementById('rwTargetRole').value = adminRewardFilter;
     document.getElementById('rwTierReq').value = 'normal';
+    window.clearRewardImage();
     document.getElementById('rewardFormTitle').textContent = '➕ Thêm Phần Thưởng Mới';
     document.getElementById('btnSaveReward').textContent = 'Lưu Phần Thưởng';
     document.getElementById('btnCancelEditReward').classList.add('hidden');
@@ -1471,6 +1613,68 @@
   window.restoreDefaultRewards = async () => {
     await set(ref(db, 'badminton/rewards'), DEFAULT_REWARDS);
     toast('Đã khôi phục danh sách quà mặc định.');
+  };
+
+  /* =============== ADMIN: DUYỆT / SỬA / RESET PIN / ĐỔI QUÀ =============== */
+  window.zoomFace = (src, title) => {
+    document.getElementById('faceZoomImg').src = src;
+    document.getElementById('faceZoomTitle').textContent = title;
+    document.getElementById('faceZoomModal').classList.add('open');
+  };
+  window.approveRequest = async (id) => {
+    const r = requestsMap[id];
+    if (!r) return;
+    const today = getTodayVN();
+    const existing = usersMap[r.uid] || { name: r.name, nickname: r.nickname || '', phone: r.phone, role: r.role, points: 0 };
+    const newPts = Math.round(((existing.points || 0) + r.points) * 10) / 10;
+    await update(ref(db, 'badminton/users/' + r.uid), { points: newPts, lastUpdated: today });
+    await update(ref(db, 'badminton/requests/' + id), { status: 'approved', faceImg: null });
+    toast(`Đã duyệt +${r.points} pt cho ${getDisplayName(existing)}`);
+  };
+  window.rejectRequest = async (id) => {
+    await update(ref(db, 'badminton/requests/' + id), { status: 'rejected', faceImg: null });
+    toast('Đã từ chối yêu cầu.', true);
+  };
+  window.resetUserPin = async (uid) => {
+    const u = usersMap[uid];
+    if (!u) return;
+    if (!confirm(`Đặt lại mã PIN cho "${getDisplayName(u)}" (${u.phone || uid}) về mặc định "${DEFAULT_RESET_PIN}"?`)) return;
+    const newHash = await hashPin(DEFAULT_RESET_PIN, uid);
+    await update(ref(db, 'badminton/users/' + uid), { pinHash: newHash });
+    toast(`Đã reset PIN của ${u.phone || uid} về ${DEFAULT_RESET_PIN}`);
+  };
+  window.openEditUser = (uid) => {
+    const u = usersMap[uid];
+    if (!u) return;
+    document.getElementById('euUid').value = uid;
+    document.getElementById('euPhone').value = u.phone || uid;
+    document.getElementById('euName').value = u.name || '';
+    document.getElementById('euNickname').value = u.nickname || '';
+    document.getElementById('euRole').value = u.role || 'guest';
+    document.getElementById('euPoints').value = u.points || 0;
+    document.getElementById('editUserModal').classList.add('open');
+  };
+  window.closeEditUserModal = () => document.getElementById('editUserModal').classList.remove('open');
+  document.getElementById('editUserForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const uid = document.getElementById('euUid').value;
+    await update(ref(db, 'badminton/users/' + uid), {
+      name: document.getElementById('euName').value.trim(),
+      nickname: document.getElementById('euNickname').value.trim(),
+      role: document.getElementById('euRole').value,
+      points: parseFloat(document.getElementById('euPoints').value) || 0,
+      lastUpdated: getTodayVN()
+    });
+    window.closeEditUserModal();
+    toast('Đã cập nhật thông tin tài khoản!');
+  });
+  window.deleteUser = async (uid) => {
+    const u = usersMap[uid];
+    if (!u) return;
+    if (!confirm(`Bạn chắc chắn muốn XÓA vĩnh viễn tài khoản "${u.name}" (${u.phone || uid})?`)) return;
+    await remove(ref(db, 'badminton/users/' + uid));
+    if (currentPhone === uid) currentPhone = '';
+    toast(`Đã xóa tài khoản ${u.phone || uid}.`, true);
   };
 
   window.populateRedeemRewards = () => {
@@ -1512,7 +1716,7 @@
     toast(`Đã đổi "${rw.name}" cho ${getDisplayName(u)}. Còn ${newPts} pt`);
   });
 
-  /* =============== LEADERBOARD & REWARDS RENDER =============== */
+  /* =============== LEADERBOARD & REWARDS (ẨN CHÉO) =============== */
   window.setLeaderboardTab = (tab) => {
     currentLeaderboardTab = tab;
     document.getElementById('lbTabGuest').classList.toggle('active', tab === 'guest');
@@ -1548,7 +1752,7 @@
       </div>
     `;
 
-    const rest = uArr.slice(3, 10); // Top 4 đến Top 10
+    const rest = uArr.slice(3, 10);
     document.getElementById('leaderboardRestCard').classList.toggle('hidden', rest.length === 0);
     document.getElementById('leaderboardRest').innerHTML = rest.map((u, idx) => {
       const rank = idx + 4;
@@ -1565,10 +1769,8 @@
     }).join('');
   }
 
-  window.setRewardTab = (tab, btn) => {
+  window.setRewardTab = (tab) => {
     currentRewardTab = tab;
-    btn.parentElement.querySelectorAll('.reward-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
     renderRewardsGrid();
   };
 
@@ -1585,15 +1787,29 @@
     const myRole = me ? (me.role || 'guest') : 'guest';
     const isDiamond = myPts >= TOP_TIER_MIN_POINTS;
 
+    // Ẩn chéo hoàn toàn: Cá nhân chỉ thấy Quà Cá Nhân / Quà Chung / Cấp Cao Nhất; Trưởng nhóm chỉ thấy Quà Trưởng Nhóm / Quà Chung / Cấp Cao Nhất
+    const tabsEl = document.getElementById('customerRewardTabs');
+    tabsEl.innerHTML = `
+      <button class="reward-tab ${currentRewardTab === 'own' ? 'active' : ''}" onclick="setRewardTab('own')">
+        ${myRole === 'leader' ? '👑 Quà Trưởng Nhóm' : '🏃 Quà Cá Nhân'}
+      </button>
+      <button class="reward-tab ${currentRewardTab === 'both' ? 'active' : ''}" onclick="setRewardTab('both')">
+        🎁 Quà Chung
+      </button>
+      <button class="reward-tab vip-tab ${currentRewardTab === 'top_tier' ? 'active' : ''}" onclick="setRewardTab('top_tier')">
+        💎 Cấp Cao Nhất
+      </button>
+    `;
+
     const rwArr = Object.entries(rewardsMap)
       .map(([id, r]) => ({ id, ...r }))
       .sort((a, b) => a.points - b.points);
 
     let list = [];
-    if (currentRewardTab === 'guest') {
-      list = rwArr.filter(r => (r.tierReq || 'normal') !== 'diamond' && ((r.targetRole || 'both') === 'both' || r.targetRole === 'guest'));
-    } else if (currentRewardTab === 'leader') {
-      list = rwArr.filter(r => (r.tierReq || 'normal') !== 'diamond' && ((r.targetRole || 'both') === 'both' || r.targetRole === 'leader'));
+    if (currentRewardTab === 'own') {
+      list = rwArr.filter(r => (r.tierReq || 'normal') !== 'diamond' && r.targetRole === myRole);
+    } else if (currentRewardTab === 'both') {
+      list = rwArr.filter(r => (r.tierReq || 'normal') !== 'diamond' && (r.targetRole || 'both') === 'both');
     } else {
       list = rwArr.filter(r => r.tierReq === 'diamond');
     }
@@ -1606,14 +1822,12 @@
 
     grid.innerHTML = list.map(r => {
       const isTopTier = r.tierReq === 'diamond';
-      const roleMatch = (r.targetRole || 'both') === 'both' || r.targetRole === myRole;
       const tierMatch = !isTopTier || isDiamond;
       const enoughPts = myPts >= r.points;
-      const unlocked = roleMatch && tierMatch && enoughPts;
+      const unlocked = tierMatch && enoughPts;
 
       let lockLabel = '';
       if (!tierMatch) lockLabel = 'Cần Hạng Kim Cương';
-      else if (!roleMatch) lockLabel = r.targetRole === 'leader' ? 'Chỉ Trưởng nhóm' : 'Chỉ Cá nhân';
       else if (!enoughPts) lockLabel = `Thiếu ${(r.points - myPts).toFixed(1)} pt`;
 
       const imgHtml = r.imageUrl
@@ -1653,14 +1867,28 @@
     const reqArr = Object.entries(requestsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
     const redeemArr = Object.entries(redemptionsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
+    // Thông báo toàn thể (KHÔNG kèm ngày giờ, KHÔNG lộ SĐT)
+    const feedBox = document.getElementById('globalFeedBox');
+    const feedList = document.getElementById('globalFeedList');
+    if (redeemArr.length > 0) {
+      feedBox.classList.remove('hidden');
+      feedList.innerHTML = redeemArr.slice(0, 6).map(r => `
+        <div class="global-feed-item">🎉 <b>${r.name}</b> vừa đổi <span class="rw-hl">${r.rewardIcon || '🎁'} ${r.rewardName}</span></div>
+      `).join('');
+    } else {
+      feedBox.classList.add('hidden');
+    }
+
     const me = usersMap[currentPhone];
     const myPts = me ? (me.points || 0) : 0;
+    const myRole = me ? (me.role || 'guest') : 'guest';
     document.getElementById('vipName').textContent = me ? getDisplayName(me) : 'Khách Phúc An';
-    document.getElementById('vipMeta').textContent = me ? `${me.phone || currentPhone} • ${me.role === 'leader' ? '👑 Trưởng nhóm' : '🏃 Cá nhân'}` : '';
+    document.getElementById('vipMeta').textContent = me ? `${me.phone || currentPhone} • ${myRole === 'leader' ? '👑 Trưởng nhóm' : '🏃 Cá nhân'}` : '';
     document.getElementById('vipPoints').textContent = myPts;
     document.getElementById('vipTierBadge').textContent = getTier(myPts);
 
-    const nextRw = rwArr.find(r => r.points > myPts) || rwArr[rwArr.length - 1];
+    const eligibleRws = rwArr.filter(r => (r.targetRole || 'both') === 'both' || r.targetRole === myRole);
+    const nextRw = eligibleRws.find(r => r.points > myPts) || eligibleRws[eligibleRws.length - 1];
     if (nextRw) {
       const pct = Math.min(100, Math.round((myPts / nextRw.points) * 100));
       document.getElementById('vipProgLabel').textContent = myPts >= nextRw.points ? `Đủ điểm đổi ${nextRw.name}!` : `Mục tiêu: ${nextRw.name} (${nextRw.points} pt)`;
@@ -1680,7 +1908,7 @@
     renderLeaderboard();
     renderRewardsGrid();
 
-    // Lịch sử đổi quà của khách hiện tại
+    // Lịch sử đổi quà riêng của khách (có ngày giờ để đối chiếu)
     const myRedeems = redeemArr.filter(r => r.uid === currentPhone);
     document.getElementById('customerRedeemHistory').innerHTML = myRedeems.length
       ? myRedeems.map(r => `
@@ -1703,7 +1931,7 @@
       const faceHtml = r.faceImg
         ? `<img src="${r.faceImg}" class="face-thumb" onclick="zoomFace('${r.faceImg}', '${getDisplayName(uRef)}')">`
         : `<span style="font-size:0.75rem; color:var(--muted);">—</span>`;
-      const detailTxt = r.role === 'leader' ? `${r.groupSize} người × 0,2` : 'Cá nhân (1,5 pt)';
+      const detailTxt = r.role === 'leader' ? `Nhóm ${r.groupSize} người` : 'Cá nhân';
       return `
       <tr>
         <td><b>${getDisplayName(uRef)}</b><br><span style="font-size:0.78rem; color:var(--muted);">${r.phone}</span></td>
@@ -1719,25 +1947,8 @@
     `;
     }).join('') : '<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:18px;">Không có yêu cầu chờ duyệt.</td></tr>';
 
-    // Admin rewards
-    document.getElementById('adminRewardList').innerHTML = rwArr.map(r => {
-      const roleLbl = r.targetRole === 'leader' ? 'Trưởng nhóm' : r.targetRole === 'guest' ? 'Cá nhân' : 'Chung';
-      const vipBadge = r.tierReq === 'diamond' ? ' <span class="pill pill-vip">💎 Cấp cao nhất</span>' : '';
-      return `
-        <div style="border:1px solid var(--border); border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <div>
-            <b>${r.icon} ${r.name}</b> <span style="color:var(--accent-dark); font-size:0.8rem; font-weight:700;">(${r.points} pt)</span>
-            <br><span style="font-size:0.74rem; color:var(--muted);">Đối tượng: ${roleLbl}</span>${vipBadge}
-          </div>
-          <div style="display:flex; gap:4px;">
-            <button class="btn btn-secondary btn-sm" onclick="editReward('${r.id}')">Sửa</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteReward('${r.id}')">Xóa</button>
-          </div>
-        </div>
-      `;
-    }).join('');
+    renderAdminRewardList();
 
-    // Admin customers & redeem
     document.getElementById('redeemUserSelect').innerHTML = uArr.map(u => `<option value="${u.uid}">${getDisplayName(u)} (${u.phone}) — ${u.points || 0} pt</option>`).join('');
     populateRedeemRewards();
 
@@ -1816,7 +2027,7 @@
 </html>
 '''
 
-with open("index-v7.html", "w", encoding="utf-8") as f:
-    f.write(html_v7)
+with open("index-v8.html", "w", encoding="utf-8") as f:
+    f.write(html_v8)
 
-print("Đã tạo thành công file index-v7.html")
+print("Đã tạo thành công file index-v8.html")
