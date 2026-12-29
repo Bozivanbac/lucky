@@ -476,7 +476,6 @@
   </style>
 </head>
 <body class="intro-active">
-
 <div id="introScreen">
   <img id="introMedia" src="./intro.webp" alt="Intro Phúc An Badminton">
   <div class="intro-overlay"></div>
@@ -654,7 +653,7 @@
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <h3 style="font-size:1rem;">🔔 Thông Báo Trúng Thưởng (Chỉ hiện Quà & Điểm)</h3>
+            <h3 style="font-size:1rem;">🔔 Thông Báo Trúng Thưởng (Tự giữ 20 dòng mới nhất)</h3>
             <div style="display:flex; gap:6px;">
               <button type="button" class="admin-rw-subtab active" id="winFilterPending" onclick="setWinFilter('pending')">Chờ trao</button>
               <button type="button" class="admin-rw-subtab" id="winFilterAll" onclick="setWinFilter('all')">Tất cả</button>
@@ -859,7 +858,7 @@
         </div>
 
         <div class="card">
-          <h3 style="font-size:1rem; margin-bottom:10px;">📜 Lịch Sử Đổi Quà Toàn Sân (Bấm ✕ để xóa dòng thông báo)</h3>
+          <h3 style="font-size:1rem; margin-bottom:10px;">📜 Lịch Sử Đổi Quà Toàn Sân (Tự giữ 20 dòng mới nhất • Bấm ✕ để xóa)</h3>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Thời Gian</th><th>Khách Hàng</th><th>Phần Thưởng</th><th>Điểm Trừ</th><th>Xóa</th></tr></thead>
@@ -1110,6 +1109,19 @@
   const CHECKIN_POINTS = 2;
   const DEFAULT_RESET_PIN = '1234';
   const SAVED_PHONE_KEY = 'pa_saved_phone_only';
+  const MAX_HISTORY_ROWS = 20;
+
+  async function pruneOldRecords(path, dataMap, maxRows = MAX_HISTORY_ROWS) {
+    const entries = Object.entries(dataMap || {})
+      .map(([id, item]) => ({ id, ts: item?.timestamp || 0 }))
+      .sort((a, b) => b.ts - a.ts);
+    if (entries.length <= maxRows) return;
+    const updates = {};
+    entries.slice(maxRows).forEach(old => {
+      updates[`${path}/${old.id}`] = null;
+    });
+    await update(ref(db), updates);
+  }
 
   const DEFAULT_REWARDS = {
     rw_1: { icon: '🥤', name: '1 Chai nước suối / Revive', points: 10, targetRole: 'both', tierReq: 'normal', imageUrl: '', desc: 'Quà chung — nhận ngay tại quầy nước sân Phúc An.' },
@@ -1395,6 +1407,7 @@
       createdAt: formatNowVN(),
       timestamp: Date.now()
     });
+    pruneOldRecords('badminton/redeemRequests', redeemRequestsMap, MAX_HISTORY_ROWS);
     showCenterAlert('Đã gửi yêu cầu đổi quà!', `Bạn vừa gửi yêu cầu đổi <b>${rw.name}</b>.<br>Vui lòng báo Admin tại quầy để duyệt & nhận quà nhé!`, '🎉');
   };
 
@@ -1417,6 +1430,7 @@
       rewardName: req.rewardName, rewardIcon: req.rewardIcon || '🎁',
       points: req.points, createdAt: formatNowVN(), timestamp: Date.now()
     });
+    pruneOldRecords('badminton/redemptions', redemptionsMap, MAX_HISTORY_ROWS);
     await update(ref(db, 'badminton/redeemRequests/' + reqId), { status: 'approved' });
     toast(`Đã duyệt đổi "${req.rewardName}" cho ${req.name}. Còn ${newPts} pt`);
   };
@@ -1586,6 +1600,7 @@
       createdAt: nowText,
       timestamp: Date.now()
     });
+    pruneOldRecords('badminton/wheelWins', wheelWinsMap, MAX_HISTORY_ROWS);
 
     document.getElementById('wrBadge').textContent = seg.type === 'points' ? '⭐ Trúng Điểm Thưởng' : '🎁 Trúng Quà Hiện Vật';
     document.getElementById('wrTitle').textContent = `Chúc Mừng ${getDisplayName(me)}!`;
@@ -1913,6 +1928,7 @@
       slot: formatNowVN(), date: getTodayVN(), groupSize: isLeader ? selectedGroupSize : 1,
       points: CHECKIN_POINTS, faceImage: capturedFaceBase64, status: 'pending', timestamp: Date.now()
     });
+    pruneOldRecords('badminton/requests', requestsMap, MAX_HISTORY_ROWS);
     btn.disabled = false; window.closeCheckinSheet(); toast('Đã gửi yêu cầu check-in! Chờ Admin duyệt điểm.');
   };
 
@@ -1928,11 +1944,13 @@
     const u = usersMap[req.uid];
     if (u) await update(ref(db, 'badminton/users/' + req.uid), { points: Math.round(((u.points || 0) + Number(req.points)) * 10) / 10, lastUpdated: req.date || getTodayVN() });
     await update(ref(db, 'badminton/requests/' + id), { status: 'approved', faceImage: null });
+    pruneOldRecords('badminton/requests', requestsMap, MAX_HISTORY_ROWS);
     toast(`Đã duyệt +${req.points} pt cho ${req.name} (đã xóa ảnh xác thực)`);
   };
   window.rejectRequest = async (id) => {
     if (!confirm('Từ chối yêu cầu này?')) return;
     await update(ref(db, 'badminton/requests/' + id), { status: 'rejected', faceImage: null });
+    pruneOldRecords('badminton/requests', requestsMap, MAX_HISTORY_ROWS);
     toast('Đã từ chối yêu cầu (đã xóa ảnh xác thực).', true);
   };
 
@@ -2179,6 +2197,7 @@
     await update(ref(db, 'badminton/users/' + uid), { points: newPts, lastUpdated: getTodayVN() });
     if (rw.limitStock) await update(ref(db, 'badminton/rewards/' + rwId), { stock: Math.max(0, (rw.stock || 0) - 1) });
     await push(ref(db, 'badminton/redemptions'), { uid, phone: u.phone || uid, name: getDisplayName(u), rewardName: rw.name, rewardIcon: rw.icon || '🎁', points: rw.points, createdAt: formatNowVN(), timestamp: Date.now() });
+    pruneOldRecords('badminton/redemptions', redemptionsMap, MAX_HISTORY_ROWS);
     toast(`Đã đổi "${rw.name}" cho ${getDisplayName(u)}. Còn ${newPts} pt`);
   });
 
