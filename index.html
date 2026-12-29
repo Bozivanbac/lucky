@@ -9,6 +9,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Phúc An">
   <link rel="apple-touch-icon" href="./logo.jpg">
+  <meta name="description" content="Khai báo đến sân, tích điểm, vòng quay may mắn & đổi quà hấp dẫn tại Phúc An Badminton.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bozivanbac.github.io/lucky/">
+  <meta property="og:title" content="Phúc An Badminton — Tích & Đổi Điểm">
+  <meta property="og:description" content="Khai báo đến sân chỉ bằng 1 chạm, quay thưởng may mắn & đổi quà hấp dẫn tại quầy!">
+  <meta property="og:image" content="https://bozivanbac.github.io/lucky/logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Phúc An Badminton — Tích & Đổi Điểm">
+  <meta name="twitter:description" content="Khai báo đến sân, tích điểm & đổi quà hấp dẫn tại Phúc An Badminton.">
+  <meta name="twitter:image" content="https://bozivanbac.github.io/lucky/logo.jpg">
   <style>
     :root {
       --primary: #10b981;
@@ -167,10 +177,11 @@
       font-size: 0.72rem; font-weight: 800; color: #fde047; text-transform: uppercase; letter-spacing: 0.04em;
       margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
     }
-    .global-feed-list { display: flex; flex-direction: column; gap: 4px; max-height: 92px; overflow-y: auto; }
-    .global-feed-item { font-size: 0.82rem; line-height: 1.35; color: #e2e8f0; }
+    .global-feed-list { display: flex; flex-direction: column; gap: 4px; max-height: 110px; overflow-y: auto; }
+    .global-feed-item { font-size: 0.82rem; line-height: 1.35; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .global-feed-item b { color: #6ee7b7; }
     .global-feed-item .rw-hl { color: #fde68a; font-weight: 700; }
+    .btn-del-feed { background: rgba(239,68,68,0.22); border: 1px solid rgba(248,113,113,0.5); color: #fecaca; border-radius: 6px; padding: 1px 6px; font-size: 0.68rem; font-weight: 800; cursor: pointer; flex-shrink: 0; }
 
     /* VIP CARD */
     .vip-card {
@@ -308,7 +319,6 @@
     }
     .rw-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.25s; }
     .rw-img-wrap .rw-emoji-fallback { font-size: 2.6rem; }
-    /* ĐÃ GIẢM ĐỘ MỜ ĐỂ NHÌN RÕ ẢNH HƠN */
     .rw-tile.locked .rw-img-wrap img, .rw-tile.locked .rw-img-wrap .rw-emoji-fallback { filter: blur(1.2px) grayscale(25%) brightness(0.88); transform: scale(1.02); }
     .rw-lock-overlay {
       position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -332,6 +342,8 @@
     .rw-foot.lack { color: var(--accent-dark); }
     .rw-foot.vip { color: #b45309; }
 
+    /* LỊCH SỬ THU GỌN KIỂU CUỘN */
+    .history-scroll { max-height: 210px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; }
     .history-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 4px; border-bottom: 1px solid var(--border); font-size: 0.84rem; }
     .history-item:last-child { border-bottom: none; }
 
@@ -575,8 +587,10 @@
       <div class="reward-tabs" id="customerRewardTabs"></div>
       <div class="reward-grid" id="customerRewardGrid"></div>
 
-      <div class="section-head"><h3>📜 Lịch Sử Đổi Quà & Trúng Thưởng</h3><span>Minh bạch điểm & quà của bạn</span></div>
-      <div class="card" id="customerRedeemHistoryCard" style="padding:8px 14px;"><div id="customerRedeemHistory"></div></div>
+      <div class="section-head"><h3>📜 Lịch Sử Đổi Quà & Trúng Thưởng</h3><span>Cuộn để xem thêm</span></div>
+      <div class="card" id="customerRedeemHistoryCard" style="padding:8px 14px;">
+        <div id="customerRedeemHistory" class="history-scroll"></div>
+      </div>
     </div>
 
     <!-- ==================== ADMIN VIEW ==================== -->
@@ -793,7 +807,6 @@
 
       <!-- TAB 4: KHÁCH & ĐỔI QUÀ -->
       <div id="adminTabCustomers" class="hidden">
-        <!-- MỤC MỚI: DUYỆT YÊU CẦU ĐỔI QUÀ TỪ KHÁCH -->
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:10px;">🔔 Yêu Cầu Đổi Quà Chờ Duyệt</h3>
           <div class="table-wrap">
@@ -846,16 +859,38 @@
         </div>
 
         <div class="card">
-          <h3 style="font-size:1rem; margin-bottom:10px;">📜 Lịch Sử Đổi Quà Toàn Sân</h3>
+          <h3 style="font-size:1rem; margin-bottom:10px;">📜 Lịch Sử Đổi Quà Toàn Sân (Bấm ✕ để xóa dòng thông báo)</h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Thời Gian</th><th>Khách Hàng</th><th>Phần Thưởng</th><th>Điểm Trừ</th></tr></thead>
+              <thead><tr><th>Thời Gian</th><th>Khách Hàng</th><th>Phần Thưởng</th><th>Điểm Trừ</th><th>Xóa</th></tr></thead>
               <tbody id="adminRedeemHistoryTable"></tbody>
             </table>
           </div>
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- MODAL XÁC NHẬN ĐỔI QUÀ & THÔNG BÁO GIỮA MÀN HÌNH -->
+<div class="modal-backdrop" id="redeemConfirmModal" onclick="if(event.target===this) closeRedeemConfirmModal()">
+  <div class="modal" style="text-align:center;" onclick="event.stopPropagation()">
+    <div style="font-size:2.6rem; margin-bottom:8px;" id="rcmIcon">🎁</div>
+    <h3 style="margin-bottom:8px;" id="rcmTitle">Xác nhận đổi quà</h3>
+    <p style="font-size:0.9rem; color:#334155; line-height:1.5; margin-bottom:16px;" id="rcmMessage"></p>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-secondary btn-block" onclick="closeRedeemConfirmModal()">Hủy</button>
+      <button type="button" class="btn btn-primary btn-block" id="rcmConfirmBtn" onclick="confirmSendRedeemRequest()">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="centerAlertModal" onclick="closeCenterAlertModal()">
+  <div class="modal" style="text-align:center;" onclick="event.stopPropagation()">
+    <div style="font-size:2.6rem; margin-bottom:8px;" id="camIcon">✅</div>
+    <h3 style="margin-bottom:8px;" id="camTitle">Thông báo</h3>
+    <p style="font-size:0.9rem; color:#334155; line-height:1.5; margin-bottom:16px;" id="camMessage"></p>
+    <button type="button" class="btn btn-primary btn-block" onclick="closeCenterAlertModal()">Xác nhận</button>
   </div>
 </div>
 
@@ -1121,7 +1156,7 @@
   let currentPhone = '', selectedAuthRole = 'guest', selectedGroupSize = 5;
   let capturedFaceBase64 = '', uploadedRewardBase64 = '';
   let currentLeaderboardTab = 'guest', currentRewardTab = 'own', adminRewardFilter = 'guest';
-  let isAdminAuthenticated = false, errorFocusTargetId = '';
+  let isAdminAuthenticated = false, errorFocusTargetId = '', pendingRedeemRewardId = '';
   let currentWheelAngle = 0;
   window.isWheelSpinning = false;
 
@@ -1149,6 +1184,14 @@
     const buf = await crypto.subtle.digest('SHA-256', enc);
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
+
+  function showCenterAlert(title, htmlMsg, icon = '✅') {
+    document.getElementById('camIcon').textContent = icon;
+    document.getElementById('camTitle').textContent = title;
+    document.getElementById('camMessage').innerHTML = htmlMsg;
+    document.getElementById('centerAlertModal').classList.add('open');
+  }
+  window.closeCenterAlertModal = () => document.getElementById('centerAlertModal').classList.remove('open');
 
   function showAuthErrorModal(title, htmlMsg, focusId = '') {
     errorFocusTargetId = focusId;
@@ -1306,21 +1349,39 @@
   });
   onValue(ref(db, 'badminton/wheelWins'), snap => { wheelWinsMap = snap.val() || {}; renderAll(); });
 
-  /* =============== KHÁCH YÊU CẦU ĐỔI QUÀ & ADMIN DUYỆT =============== */
-  window.requestRedeemReward = async (rwId) => {
+  /* =============== KHÁCH YÊU CẦU ĐỔI QUÀ (MODAL GIỮA MÀN HÌNH) =============== */
+  window.requestRedeemReward = (rwId) => {
     const me = usersMap[currentPhone];
     const rw = rewardsMap[rwId];
-    if (!me || !rw) return toast('Vui lòng đăng nhập lại!', true);
+    if (!me || !rw) return showCenterAlert('Chưa đăng nhập', 'Vui lòng đăng nhập lại!', '⚠️');
     const myPts = me.points || 0;
     const isTopTier = rw.tierReq === 'diamond';
-    if (rw.limitStock && (rw.stock || 0) <= 0) return toast(`Quà "${rw.name}" đã hết số lượng!`, true);
-    if (isTopTier && myPts < TOP_TIER_MIN_POINTS) return toast('Quà này yêu cầu Hạng Kim Cương (≥ 100 pt)!', true);
-    if (myPts < rw.points) return toast(`Bạn chưa đủ điểm! Cần ${rw.points} pt (hiện có ${myPts} pt).`, true);
+    if (rw.limitStock && (rw.stock || 0) <= 0) return showCenterAlert('Đã hết quà', `Quà <b>"${rw.name}"</b> đã hết số lượng!`, '⚠️');
+    if (isTopTier && myPts < TOP_TIER_MIN_POINTS) return showCenterAlert('Chưa đủ cấp bậc', 'Quà này yêu cầu <b>Hạng Kim Cương (≥ 100 pt)</b>!', '🔒');
+    if (myPts < rw.points) return showCenterAlert('Chưa đủ điểm', `Bạn cần <b>${rw.points} pt</b> (hiện có <b>${myPts} pt</b>).`, '⚠️');
 
     const hasPendingSame = Object.values(redeemRequestsMap).some(r => r.uid === currentPhone && r.rewardId === rwId && r.status === 'pending');
-    if (hasPendingSame) return toast('Bạn đã gửi yêu cầu đổi quà này rồi, vui lòng chờ Admin duyệt!', true);
+    if (hasPendingSame) return showCenterAlert('Đang chờ duyệt', `Bạn đã gửi yêu cầu đổi <b>"${rw.name}"</b> rồi, vui lòng chờ Admin duyệt nhé!`, '⏳');
 
-    if (!confirm(`Gửi yêu cầu đổi "${rw.name}" (${rw.points} pt) đến Admin?`)) return;
+    pendingRedeemRewardId = rwId;
+    document.getElementById('rcmIcon').textContent = rw.icon || '🎁';
+    document.getElementById('rcmTitle').textContent = 'Xác nhận đổi quà';
+    document.getElementById('rcmMessage').innerHTML = `Bạn muốn gửi yêu cầu đổi <b>${rw.name}</b><br>với giá <b style="color:var(--primary-dark);">${rw.points} pt</b>?`;
+    document.getElementById('redeemConfirmModal').classList.add('open');
+  };
+
+  window.closeRedeemConfirmModal = () => {
+    pendingRedeemRewardId = '';
+    document.getElementById('redeemConfirmModal').classList.remove('open');
+  };
+
+  window.confirmSendRedeemRequest = async () => {
+    const rwId = pendingRedeemRewardId;
+    window.closeRedeemConfirmModal();
+    if (!rwId) return;
+    const me = usersMap[currentPhone];
+    const rw = rewardsMap[rwId];
+    if (!me || !rw) return;
 
     await push(ref(db, 'badminton/redeemRequests'), {
       uid: currentPhone,
@@ -1334,7 +1395,7 @@
       createdAt: formatNowVN(),
       timestamp: Date.now()
     });
-    toast(`Đã gửi yêu cầu đổi "${rw.name}"! Chờ Admin duyệt & trao quà tại quầy.`);
+    showCenterAlert('Đã gửi yêu cầu đổi quà!', `Bạn vừa gửi yêu cầu đổi <b>${rw.name}</b>.<br>Vui lòng báo Admin tại quầy để duyệt & nhận quà nhé!`, '🎉');
   };
 
   window.approveRedeemRequest = async (reqId) => {
@@ -1366,6 +1427,12 @@
     if (!confirm(`Từ chối yêu cầu đổi "${req.rewardName}" của ${req.name}?`)) return;
     await update(ref(db, 'badminton/redeemRequests/' + reqId), { status: 'rejected' });
     toast('Đã từ chối yêu cầu đổi quà.', true);
+  };
+
+  window.deleteRedemptionFeed = async (id) => {
+    if (!confirm('Xóa dòng thông báo đổi quà này?')) return;
+    await remove(ref(db, 'badminton/redemptions/' + id));
+    toast('Đã xóa thông báo đổi quà.');
   };
 
   /* =============== LUCKY WHEEL LOGIC =============== */
@@ -1734,34 +1801,268 @@
   };
 
   window.deleteWheelSeg = async (id) => {
-    if (!confirm('Xóa ô này khỏi vòng quay?')) return;
+    if (!confirm('Xóa ô vòng quay này?')) return;
     await remove(ref(db, 'badminton/wheelConfig/segments/' + id));
-    toast('Đã xóa ô.');
+    toast('Đã xóa ô vòng quay.');
   };
 
   window.restoreDefaultWheel = async () => {
+    if (!confirm('Khôi phục các ô vòng quay mặc định?')) return;
     await set(ref(db, 'badminton/wheelConfig/segments'), DEFAULT_WHEEL_SEGMENTS);
     toast('Đã khôi phục vòng quay mặc định.');
   };
 
   window.saveWheelFortunes = async () => {
-    const raw = document.getElementById('wheelFortunesInput').value || '';
+    const raw = document.getElementById('wheelFortunesInput').value;
     const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
-    if (!lines.length) return toast('Cần ít nhất 1 câu chúc!', true);
+    if (!lines.length) return toast('Vui lòng nhập ít nhất 1 câu chúc!', true);
     await update(ref(db, 'badminton/wheelConfig'), { fortunes: lines });
-    toast(`Đã lưu ${lines.length} câu chúc bóc quẻ!`);
+    toast(`Đã lưu ${lines.length} câu chúc / quẻ lông thủ!`);
   };
 
   window.resetDefaultFortunes = () => {
     document.getElementById('wheelFortunesInput').value = DEFAULT_FORTUNES.join('\n');
-    toast('Đã nạp mẫu câu chúc lông thủ (bấm Lưu để áp dụng).');
+    toast('Đã nạp mẫu câu chúc Tết lông thủ — bấm Lưu để áp dụng.');
   };
 
-  /* =============== ADMIN SEARCH & CUSTOMERS =============== */
-  window.toggleRewardStockInput = () => { document.getElementById('rwStockWrap').classList.toggle('hidden', !document.getElementById('rwLimitStock').checked); };
-  window.adjustPendingPoints = (reqId, delta) => {
-    const input = document.getElementById('pendingPts_' + reqId); if (!input) return;
-    input.value = Math.max(0, Math.round(((parseFloat(input.value) || 0) + delta) * 10) / 10);
+  /* =============== NAVIGATION & SECRET ADMIN =============== */
+  let logoClicks = 0, logoTimer;
+  document.getElementById('brandLogoBtn').addEventListener('click', () => {
+    logoClicks++; clearTimeout(logoTimer);
+    logoTimer = setTimeout(() => { logoClicks = 0; }, 1200);
+    if (logoClicks >= 5) {
+      logoClicks = 0;
+      if (isAdminAuthenticated) window.switchMode('admin');
+      else { document.getElementById('pinInput').value = ''; document.getElementById('pinModal').classList.add('open'); setTimeout(() => document.getElementById('pinInput').focus(), 100); }
+    }
+  });
+  window.closePinModal = () => document.getElementById('pinModal').classList.remove('open');
+  window.verifyPin = () => {
+    if (document.getElementById('pinInput').value.trim() === ADMIN_PASS) {
+      isAdminAuthenticated = true; window.closePinModal(); window.switchMode('admin'); toast('Đã mở quyền Quản trị viên');
+    } else toast('Sai mật khẩu quản trị!', true);
+  };
+  window.switchMode = (mode) => {
+    const isAdmin = mode === 'admin';
+    document.getElementById('customerView').classList.toggle('hidden', isAdmin);
+    document.getElementById('adminView').classList.toggle('hidden', !isAdmin);
+    document.getElementById('btnExitAdmin').classList.toggle('hidden', !isAdmin);
+    renderAll();
+  };
+  window.switchAdminTab = (tab, btn) => {
+    document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('adminTabPending').classList.toggle('hidden', tab !== 'pending');
+    document.getElementById('adminTabWheel').classList.toggle('hidden', tab !== 'wheel');
+    document.getElementById('adminTabRewards').classList.toggle('hidden', tab !== 'rewards');
+    document.getElementById('adminTabCustomers').classList.toggle('hidden', tab !== 'customers');
+    if (tab === 'wheel') renderWheelPickList();
+  };
+
+  /* =============== CHECK-IN SHEET =============== */
+  window.openCheckinSheet = () => {
+    const me = usersMap[currentPhone]; if (!me) return;
+    const isLeader = me.role === 'leader';
+    selectedGroupSize = 5; capturedFaceBase64 = '';
+    document.getElementById('sheetGroupSize').textContent = selectedGroupSize;
+    document.getElementById('facePreviewImg').classList.add('hidden');
+    document.getElementById('faceCameraInput').value = '';
+    document.getElementById('ciAutoTime').textContent = formatNowVN();
+    document.getElementById('sheetUserHint').textContent = isLeader
+      ? `Xin chào ${getDisplayName(me)} (Trưởng nhóm). Chụp ảnh tập thể nhóm tại sân & nhập số người.`
+      : `Xin chào ${getDisplayName(me)} (Cá nhân). Chụp ảnh gương mặt tại sân để xác thực.`;
+    document.getElementById('sheetGroupWrap').classList.toggle('hidden', !isLeader);
+    document.getElementById('sheetFaceWrap').classList.remove('hidden');
+    document.getElementById('sheetCameraLabel').innerHTML = isLeader
+      ? 'Chụp ảnh tập thể nhóm tại sân (bắt buộc) <span style="color:var(--danger);">*</span>'
+      : 'Chụp ảnh gương mặt tại sân (bắt buộc) <span style="color:var(--danger);">*</span>';
+    document.getElementById('faceCameraInput').setAttribute('capture', isLeader ? 'environment' : 'user');
+    document.getElementById('checkinSheet').classList.add('open');
+  };
+  window.closeCheckinSheet = () => document.getElementById('checkinSheet').classList.remove('open');
+  window.changeGroupSize = (d) => { selectedGroupSize = Math.max(2, Math.min(30, selectedGroupSize + d)); document.getElementById('sheetGroupSize').textContent = selectedGroupSize; };
+
+  window.handleFaceCapture = (event) => {
+    const file = event.target.files?.[0]; if (!file) return;
+    const isLeader = (usersMap[currentPhone]?.role === 'leader');
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = isLeader ? 640 : 360;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        capturedFaceBase64 = canvas.toDataURL('image/jpeg', isLeader ? 0.65 : 0.55);
+        const prev = document.getElementById('facePreviewImg');
+        prev.src = capturedFaceBase64; prev.classList.remove('hidden');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.submitCheckin = async () => {
+    const me = usersMap[currentPhone]; if (!me) return;
+    const isLeader = me.role === 'leader';
+    if (!capturedFaceBase64) return toast(isLeader ? 'Vui lòng chụp ảnh tập thể nhóm tại sân!' : 'Vui lòng chụp ảnh xác thực tại sân!', true);
+    const btn = document.getElementById('btnSubmitCheckin'); btn.disabled = true;
+    await push(ref(db, 'badminton/requests'), {
+      uid: currentPhone, phone: me.phone || currentPhone, name: getDisplayName(me), role: me.role,
+      slot: formatNowVN(), date: getTodayVN(), groupSize: isLeader ? selectedGroupSize : 1,
+      points: CHECKIN_POINTS, faceImage: capturedFaceBase64, status: 'pending', timestamp: Date.now()
+    });
+    btn.disabled = false; window.closeCheckinSheet(); toast('Đã gửi yêu cầu check-in! Chờ Admin duyệt điểm.');
+  };
+
+  window.zoomFace = (src, name) => {
+    document.getElementById('faceZoomTitle').textContent = `Ảnh Xác Thực — ${name}`;
+    document.getElementById('faceZoomImg').src = src;
+    document.getElementById('faceZoomModal').classList.add('open');
+  };
+
+  /* =============== ADMIN: DUYỆT CHECK-IN =============== */
+  window.approveRequest = async (id) => {
+    const req = requestsMap[id]; if (!req || req.status !== 'pending') return;
+    const u = usersMap[req.uid];
+    if (u) await update(ref(db, 'badminton/users/' + req.uid), { points: Math.round(((u.points || 0) + Number(req.points)) * 10) / 10, lastUpdated: req.date || getTodayVN() });
+    await update(ref(db, 'badminton/requests/' + id), { status: 'approved', faceImage: null });
+    toast(`Đã duyệt +${req.points} pt cho ${req.name} (đã xóa ảnh xác thực)`);
+  };
+  window.rejectRequest = async (id) => {
+    if (!confirm('Từ chối yêu cầu này?')) return;
+    await update(ref(db, 'badminton/requests/' + id), { status: 'rejected', faceImage: null });
+    toast('Đã từ chối yêu cầu (đã xóa ảnh xác thực).', true);
+  };
+
+  /* =============== ADMIN: QUẢN LÝ QUÀ =============== */
+  window.toggleRewardStockInput = () => {
+    const checked = document.getElementById('rwLimitStock').checked;
+    document.getElementById('rwStockWrap').classList.toggle('hidden', !checked);
+  };
+  window.handleRewardImageUpload = (event) => {
+    const file = event.target.files?.[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 560 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        uploadedRewardBase64 = canvas.toDataURL('image/jpeg', 0.72);
+        const prev = document.getElementById('rwImgPreview'); prev.src = uploadedRewardBase64; prev.classList.remove('hidden');
+        document.getElementById('btnClearRwImg').classList.remove('hidden');
+        document.getElementById('rwImageUrl').value = '';
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+  window.syncRewardUrlPreview = () => {
+    const url = document.getElementById('rwImageUrl').value.trim();
+    const prev = document.getElementById('rwImgPreview');
+    if (url) { uploadedRewardBase64 = ''; prev.src = url; prev.classList.remove('hidden'); document.getElementById('btnClearRwImg').classList.remove('hidden'); }
+    else if (!uploadedRewardBase64) { prev.classList.add('hidden'); document.getElementById('btnClearRwImg').classList.add('hidden'); }
+  };
+  window.clearRewardImage = () => {
+    uploadedRewardBase64 = '';
+    document.getElementById('rwImgFileInput').value = '';
+    document.getElementById('rwImageUrl').value = '';
+    document.getElementById('rwImgPreview').classList.add('hidden');
+    document.getElementById('btnClearRwImg').classList.add('hidden');
+  };
+  document.getElementById('rewardManageForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const id = document.getElementById('editRewardId').value;
+    const finalImg = uploadedRewardBase64 || document.getElementById('rwImageUrl').value.trim();
+    const limitStock = document.getElementById('rwLimitStock').checked;
+    const stockVal = limitStock ? Math.max(0, parseInt(document.getElementById('rwStock').value, 10) || 0) : null;
+    const data = {
+      icon: document.getElementById('rwIcon').value.trim() || '🎁',
+      name: document.getElementById('rwName').value.trim(),
+      points: parseFloat(document.getElementById('rwPoints').value) || 1,
+      imageUrl: finalImg,
+      targetRole: document.getElementById('rwTargetRole').value,
+      tierReq: document.getElementById('rwTierReq').value,
+      limitStock, stock: stockVal,
+      desc: document.getElementById('rwDesc').value.trim()
+    };
+    if (id) { await set(ref(db, 'badminton/rewards/' + id), data); toast('Đã cập nhật phần thưởng!'); }
+    else { await push(ref(db, 'badminton/rewards'), data); toast('Đã thêm phần thưởng mới!'); }
+    window.resetRewardForm();
+  });
+  window.editReward = (id) => {
+    const rw = rewardsMap[id]; if (!rw) return;
+    document.getElementById('editRewardId').value = id;
+    document.getElementById('rwIcon').value = rw.icon || '🎁';
+    document.getElementById('rwName').value = rw.name;
+    document.getElementById('rwPoints').value = rw.points;
+    document.getElementById('rwTargetRole').value = rw.targetRole || 'both';
+    document.getElementById('rwTierReq').value = rw.tierReq || 'normal';
+    document.getElementById('rwDesc').value = rw.desc || '';
+    document.getElementById('rwLimitStock').checked = !!rw.limitStock;
+    document.getElementById('rwStock').value = rw.limitStock ? (rw.stock ?? 0) : 5;
+    window.toggleRewardStockInput();
+    const imgVal = rw.imageUrl || '';
+    if (imgVal.startsWith('data:image')) { uploadedRewardBase64 = imgVal; document.getElementById('rwImageUrl').value = ''; }
+    else { uploadedRewardBase64 = ''; document.getElementById('rwImageUrl').value = imgVal; }
+    const prev = document.getElementById('rwImgPreview');
+    if (imgVal) { prev.src = imgVal; prev.classList.remove('hidden'); document.getElementById('btnClearRwImg').classList.remove('hidden'); }
+    else { prev.classList.add('hidden'); document.getElementById('btnClearRwImg').classList.add('hidden'); }
+    document.getElementById('rewardFormTitle').textContent = '✏️ Sửa Phần Thưởng';
+    document.getElementById('btnSaveReward').textContent = 'Cập Nhật Quà';
+    document.getElementById('btnCancelEditReward').classList.remove('hidden');
+  };
+  window.resetRewardForm = () => {
+    document.getElementById('rewardManageForm').reset();
+    document.getElementById('editRewardId').value = '';
+    document.getElementById('rwIcon').value = '🎁';
+    document.getElementById('rwLimitStock').checked = false;
+    window.toggleRewardStockInput();
+    window.clearRewardImage();
+    document.getElementById('rewardFormTitle').textContent = '➕ Thêm Phần Thưởng Mới';
+    document.getElementById('btnSaveReward').textContent = 'Lưu Phần Thưởng';
+    document.getElementById('btnCancelEditReward').classList.add('hidden');
+  };
+  window.deleteReward = async (id) => {
+    if (!confirm('Xóa phần thưởng này?')) return;
+    await remove(ref(db, 'badminton/rewards/' + id));
+    toast('Đã xóa phần thưởng.');
+  };
+  window.restoreDefaultRewards = async () => {
+    if (!confirm('Khôi phục danh mục quà mặc định?')) return;
+    await set(ref(db, 'badminton/rewards'), DEFAULT_REWARDS);
+    toast('Đã khôi phục mặc định.');
+  };
+
+  /* =============== ADMIN: TÌM KIẾM & QUẢN LÝ KHÁCH =============== */
+  window.handleAdminCustSearch = () => {
+    const input = document.getElementById('adminCustSearchInput');
+    adminCustQuery = input.value.trim();
+    document.getElementById('adminCustSearchClear').classList.toggle('show', adminCustQuery.length > 0);
+    const dd = document.getElementById('adminCustSuggestList');
+    const matches = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).filter(u => matchUserQuery(u, adminCustQuery)).sort((a, b) => (b.points || 0) - (a.points || 0));
+    if (adminCustQuery && matches.length) {
+      dd.innerHTML = matches.slice(0, 8).map(u => `<div class="suggest-item" onclick="pickAdminCustSuggest('${u.uid}')"><span><b>${getDisplayName(u)}</b> <span style="color:var(--muted); font-size:0.76rem;">(${u.phone || u.uid})</span></span><span style="font-weight:800; color:var(--primary-dark);">${u.points || 0} pt</span></div>`).join('');
+      dd.classList.add('open');
+    } else dd.classList.remove('open');
+    renderAdminCustomersTable();
+  };
+  window.pickAdminCustSuggest = (uid) => {
+    const u = usersMap[uid]; if (!u) return;
+    document.getElementById('adminCustSearchInput').value = u.phone || u.uid;
+    adminCustQuery = u.phone || u.uid;
+    document.getElementById('adminCustSuggestList').classList.remove('open');
+    document.getElementById('adminCustSearchClear').classList.add('show');
+    renderAdminCustomersTable();
+  };
+  window.clearAdminCustSearch = () => {
+    document.getElementById('adminCustSearchInput').value = ''; adminCustQuery = '';
+    document.getElementById('adminCustSuggestList').classList.remove('open');
+    document.getElementById('adminCustSearchClear').classList.remove('show');
+    renderAdminCustomersTable();
   };
   window.setAdminCustFilter = (f) => {
     adminCustFilter = f;
@@ -1771,247 +2072,54 @@
     document.getElementById('admCustFilterSpin').classList.toggle('active', f === 'spin');
     renderAdminCustomersTable();
   };
-  window.handleAdminCustSearch = () => {
-    const q = (document.getElementById('adminCustSearchInput').value || '').trim();
-    adminCustQuery = q;
-    document.getElementById('adminCustSearchClear').classList.toggle('show', !!q);
-    const drop = document.getElementById('adminCustSuggestList');
-    if (!q) { drop.classList.remove('open'); renderAdminCustomersTable(); return; }
-    const matches = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).filter(u => matchUserQuery(u, q)).slice(0, 8);
-    drop.innerHTML = matches.length ? matches.map(u => `<div class="suggest-item" onclick="pickAdminCustSuggest('${u.uid}')"><div><b>${getDisplayName(u)}</b> <span style="color:var(--muted); font-size:0.78rem;">(${u.phone || u.uid})</span></div><b style="color:var(--primary-dark);">${u.points || 0} pt</b></div>`).join('') : `<div class="suggest-item" style="color:var(--muted); cursor:default;">Không tìm thấy "${q}"</div>`;
-    drop.classList.add('open'); renderAdminCustomersTable();
-  };
-  window.pickAdminCustSuggest = (uid) => {
-    const u = usersMap[uid]; if (!u) return;
-    document.getElementById('adminCustSearchInput').value = u.phone || getDisplayName(u);
-    adminCustQuery = u.phone || getDisplayName(u);
-    document.getElementById('adminCustSuggestList').classList.remove('open'); renderAdminCustomersTable();
-  };
-  window.clearAdminCustSearch = () => {
-    document.getElementById('adminCustSearchInput').value = ''; adminCustQuery = '';
-    document.getElementById('adminCustSearchClear').classList.remove('show');
-    document.getElementById('adminCustSuggestList').classList.remove('open'); renderAdminCustomersTable();
-  };
-  function renderAdminCustomersTable() {
-    const uArr = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u }))
-      .filter(u => {
-        if (adminCustFilter === 'all') return true;
-        if (adminCustFilter === 'spin') return (u.spinCount || 0) > 0;
-        return (u.role || 'guest') === adminCustFilter;
-      })
-      .filter(u => matchUserQuery(u, adminCustQuery))
-      .sort((a, b) => (b.points || 0) - (a.points || 0));
-    const displayArr = adminCustQuery ? uArr : uArr.slice(0, 30);
-    const bodyEl = document.getElementById('adminCustomerTable'); if (!bodyEl) return;
-    bodyEl.innerHTML = displayArr.length ? displayArr.map(u => `
-      <tr>
-        <td><b>${u.phone || u.uid}</b></td>
-        <td><b>${u.name}</b>${u.nickname ? `<br><span style="font-size:0.76rem; color:var(--primary-dark);">Biệt danh: ${u.nickname}</span>` : ''}</td>
-        <td><span class="pill ${u.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${u.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}</span></td>
-        <td><b style="color:var(--primary-dark);">${u.points || 0} pt</b></td>
-        <td style="white-space:nowrap;">
-          <span class="pill ${u.spinCount > 0 ? 'pill-spin' : ''}" style="${u.spinCount > 0 ? '' : 'background:#f1f5f9;color:#64748b;'}">🎟️ ${u.spinCount || 0}</span>
-          <button class="btn btn-secondary btn-sm" style="padding:3px 7px;" onclick="quickAddSpin('${u.uid}', 1)">+</button>
-          <button class="btn btn-secondary btn-sm" style="padding:3px 7px;" onclick="quickAddSpin('${u.uid}', -1)">−</button>
-        </td>
-        <td style="white-space:nowrap;">
-          <button class="btn btn-secondary btn-sm" onclick="openEditUser('${u.uid}')">Sửa</button>
-          <button class="btn btn-warning btn-sm" onclick="resetUserPin('${u.uid}')">Reset PIN</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteUser('${u.uid}')">Xóa</button>
-        </td>
-      </tr>`).join('') : `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:16px;">Không tìm thấy khách hàng phù hợp.</td></tr>`;
-  }
+
   window.handleRedeemSearch = () => {
-    const q = (document.getElementById('redeemSearchInput').value || '').trim();
-    document.getElementById('redeemSearchClear').classList.toggle('show', !!q);
-    const drop = document.getElementById('redeemSuggestList');
-    if (!q) { drop.classList.remove('open'); return; }
-    const matches = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).filter(u => matchUserQuery(u, q)).slice(0, 8);
-    drop.innerHTML = matches.length ? matches.map(u => `<div class="suggest-item" onclick="pickRedeemCustomer('${u.uid}')"><div><b>${getDisplayName(u)}</b> <span style="color:var(--muted); font-size:0.78rem;">(${u.phone || u.uid})</span></div><b style="color:var(--primary-dark);">${u.points || 0} pt</b></div>`).join('') : `<div class="suggest-item" style="color:var(--muted); cursor:default;">Không tìm thấy "${q}"</div>`;
-    drop.classList.add('open');
+    const q = document.getElementById('redeemSearchInput').value.trim();
+    document.getElementById('redeemSearchClear').classList.toggle('show', q.length > 0);
+    const dd = document.getElementById('redeemSuggestList');
+    const matches = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).filter(u => matchUserQuery(u, q)).sort((a, b) => (b.points || 0) - (a.points || 0));
+    if (q && matches.length) {
+      dd.innerHTML = matches.slice(0, 8).map(u => `<div class="suggest-item" onclick="pickRedeemSuggest('${u.uid}')"><span><b>${getDisplayName(u)}</b> <span style="color:var(--muted); font-size:0.76rem;">(${u.phone || u.uid})</span></span><span style="font-weight:800; color:var(--primary-dark);">${u.points || 0} pt</span></div>`).join('');
+      dd.classList.add('open');
+    } else dd.classList.remove('open');
   };
-  window.pickRedeemCustomer = (uid) => {
+  window.pickRedeemSuggest = (uid) => {
+    const u = usersMap[uid]; if (!u) return;
     document.getElementById('redeemUserSelect').value = uid;
-    const u = usersMap[uid]; if (u) document.getElementById('redeemSearchInput').value = `${getDisplayName(u)} (${u.phone || uid})`;
-    document.getElementById('redeemSuggestList').classList.remove('open'); window.populateRedeemRewards();
+    document.getElementById('redeemSearchInput').value = `${getDisplayName(u)} (${u.phone || uid})`;
+    document.getElementById('redeemSuggestList').classList.remove('open');
+    document.getElementById('redeemSearchClear').classList.add('show');
+    window.populateRedeemRewards();
   };
   window.clearRedeemSearch = () => {
     document.getElementById('redeemSearchInput').value = '';
-    document.getElementById('redeemSearchClear').classList.remove('show');
     document.getElementById('redeemSuggestList').classList.remove('open');
-  };
-  document.addEventListener('click', (e) => { if (!e.target.closest('.admin-search-box')) document.querySelectorAll('.suggest-dropdown').forEach(d => d.classList.remove('open')); });
-
-  /* =============== CHECK-IN =============== */
-  window.openCheckinSheet = () => {
-    const u = usersMap[currentPhone] || { name: 'Khách', role: 'guest' }, isLeader = u.role === 'leader';
-    document.getElementById('sheetUserHint').textContent = `${getDisplayName(u)} (${u.phone || currentPhone}) • ${isLeader ? '👑 Trưởng nhóm' : '🏃 Cá nhân'}`;
-    document.getElementById('ciAutoTime').textContent = formatNowVN();
-    document.getElementById('sheetGroupWrap').classList.toggle('hidden', !isLeader);
-    document.getElementById('sheetCameraLabel').innerHTML = isLeader ? 'Chụp ảnh nhóm / đại diện tại sân (bắt buộc) <span style="color:var(--danger);">*</span>' : 'Chụp ảnh khuôn mặt tại sân (bắt buộc) <span style="color:var(--danger);">*</span>';
-    capturedFaceBase64 = ''; document.getElementById('faceCameraInput').value = '';
-    document.getElementById('facePreviewImg').classList.add('hidden'); document.getElementById('facePreviewImg').src = '';
-    document.getElementById('btnSubmitCheckin').disabled = true;
-    document.getElementById('checkinSheet').classList.add('open');
-  };
-  window.closeCheckinSheet = () => document.getElementById('checkinSheet').classList.remove('open');
-  window.changeGroupSize = (delta) => { selectedGroupSize = Math.max(1, selectedGroupSize + delta); document.getElementById('sheetGroupSize').textContent = selectedGroupSize; };
-  window.handleFaceCapture = (event) => {
-    const file = event.target.files[0]; if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas'), scale = Math.min(1, 320 / img.width);
-        canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        capturedFaceBase64 = canvas.toDataURL('image/jpeg', 0.65);
-        const preview = document.getElementById('facePreviewImg'); preview.src = capturedFaceBase64; preview.classList.remove('hidden');
-        document.getElementById('btnSubmitCheckin').disabled = false;
-        toast('Đã chụp ảnh xác thực! Sẵn sàng gửi duyệt.');
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  };
-  window.submitCheckin = async () => {
-    const u = usersMap[currentPhone]; if (!u) return toast('Vui lòng đăng nhập lại!', true);
-    if (!capturedFaceBase64) return toast('Bạn bắt buộc phải chụp ảnh xác thực tại sân!', true);
-    const today = getTodayVN();
-    if (Object.values(requestsMap).some(r => r.uid === currentPhone && r.dateKey === today && r.status !== 'rejected')) return toast('Bạn đã khai báo hôm nay rồi! (Mỗi tài khoản tối đa 1 lần/ngày)', true);
-    const isLeader = u.role === 'leader', nowText = formatNowVN();
-    await push(ref(db, 'badminton/requests'), {
-      uid: currentPhone, phone: u.phone || currentPhone, name: u.name, nickname: u.nickname || '',
-      role: u.role, groupSize: isLeader ? selectedGroupSize : 1, slot: nowText, dateKey: today,
-      points: CHECKIN_POINTS, faceImg: capturedFaceBase64, status: 'pending', createdAt: nowText, timestamp: Date.now()
-    });
-    closeCheckinSheet(); toast('Đã gửi yêu cầu Check-in! Chờ Admin duyệt & cộng điểm.');
+    document.getElementById('redeemSearchClear').classList.remove('show');
   };
 
-  /* =============== REWARDS ADMIN =============== */
-  window.handleRewardImageUpload = (event) => {
-    const file = event.target.files[0]; if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas'), scale = Math.min(1, 420 / img.width);
-        canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        uploadedRewardBase64 = canvas.toDataURL('image/jpeg', 0.72);
-        document.getElementById('rwImageUrl').value = '';
-        const prev = document.getElementById('rwImgPreview'); prev.src = uploadedRewardBase64; prev.classList.remove('hidden');
-        document.getElementById('btnClearRwImg').classList.remove('hidden');
-        toast('Đã chọn & nén ảnh quà gọn nhẹ!');
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  };
-  window.syncRewardUrlPreview = () => {
-    const url = document.getElementById('rwImageUrl').value.trim(), prev = document.getElementById('rwImgPreview');
-    if (url) { uploadedRewardBase64 = ''; prev.src = url; prev.classList.remove('hidden'); document.getElementById('btnClearRwImg').classList.remove('hidden'); }
-    else if (!uploadedRewardBase64) { prev.classList.add('hidden'); document.getElementById('btnClearRwImg').classList.add('hidden'); }
-  };
-  window.clearRewardImage = () => {
-    uploadedRewardBase64 = ''; document.getElementById('rwImgFileInput').value = ''; document.getElementById('rwImageUrl').value = '';
-    document.getElementById('rwImgPreview').src = ''; document.getElementById('rwImgPreview').classList.add('hidden');
-    document.getElementById('btnClearRwImg').classList.add('hidden');
-  };
-  window.setAdminRewardFilter = (filter) => {
-    adminRewardFilter = filter;
-    document.getElementById('admRwTabGuest').classList.toggle('active', filter === 'guest');
-    document.getElementById('admRwTabLeader').classList.toggle('active', filter === 'leader');
-    document.getElementById('admRwTabBoth').classList.toggle('active', filter === 'both');
-    renderAdminRewardList();
-  };
-  function renderAdminRewardList() {
-    const rwArr = Object.entries(rewardsMap).map(([id, r]) => ({ id, ...r })).filter(r => (r.targetRole || 'both') === adminRewardFilter).sort((a, b) => a.points - b.points);
-    const listEl = document.getElementById('adminRewardList');
-    if (!rwArr.length) { listEl.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:0.84rem; padding:16px;">Chưa có phần thưởng nào trong mục này.</div>`; return; }
-    listEl.innerHTML = rwArr.map(r => {
-      const thumb = r.imageUrl ? `<img src="${r.imageUrl}" class="rw-admin-thumb" alt="${r.name}">` : `<div class="rw-admin-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:#f1f5f9;">${r.icon || '🎁'}</div>`;
-      const vipBadge = r.tierReq === 'diamond' ? ' <span class="pill pill-vip">💎 VIP</span>' : '';
-      const stockBadge = r.limitStock ? (r.stock > 0 ? ` <span class="pill pill-stock">Còn ${r.stock}</span>` : ` <span class="pill pill-out">Hết quà</span>`) : '';
-      return `<div style="border:1px solid var(--border); border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <div style="display:flex; align-items:center; gap:10px; min-width:0;">${thumb}<div style="min-width:0;"><b style="font-size:0.88rem;">${r.name}</b> <span style="color:var(--accent-dark); font-size:0.78rem; font-weight:700;">(${r.points} pt)</span>${vipBadge}${stockBadge}</div></div>
-        <div style="display:flex; gap:4px; flex-shrink:0;"><button class="btn btn-secondary btn-sm" onclick="editReward('${r.id}')">Sửa</button><button class="btn btn-danger btn-sm" onclick="deleteReward('${r.id}')">Xóa</button></div>
-      </div>`;
-    }).join('');
-  }
-  document.getElementById('rewardManageForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const id = document.getElementById('editRewardId').value;
-    const targetRole = document.getElementById('rwTargetRole').value;
-    const limitStock = document.getElementById('rwLimitStock').checked;
-    const data = {
-      icon: document.getElementById('rwIcon').value.trim() || '🎁',
-      name: document.getElementById('rwName').value.trim(),
-      points: parseFloat(document.getElementById('rwPoints').value),
-      imageUrl: uploadedRewardBase64 || document.getElementById('rwImageUrl').value.trim(),
-      targetRole, tierReq: document.getElementById('rwTierReq').value, limitStock,
-      stock: limitStock ? Math.max(0, parseInt(document.getElementById('rwStock').value, 10) || 0) : null,
-      desc: document.getElementById('rwDesc').value.trim()
-    };
-    if (id) { await set(ref(db, 'badminton/rewards/' + id), data); toast('Đã cập nhật phần thưởng!'); }
-    else { await push(ref(db, 'badminton/rewards'), data); toast('Đã thêm phần thưởng mới!'); }
-    window.setAdminRewardFilter(targetRole); resetRewardForm();
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#adminCustSearchInput') && !e.target.closest('#adminCustSuggestList')) document.getElementById('adminCustSuggestList')?.classList.remove('open');
+    if (!e.target.closest('#redeemSearchInput') && !e.target.closest('#redeemSuggestList')) document.getElementById('redeemSuggestList')?.classList.remove('open');
   });
-  window.editReward = (id) => {
-    const r = rewardsMap[id]; if (!r) return;
-    document.getElementById('editRewardId').value = id;
-    document.getElementById('rwIcon').value = r.icon || '🎁';
-    document.getElementById('rwName').value = r.name || '';
-    document.getElementById('rwPoints').value = r.points || 10;
-    document.getElementById('rwTargetRole').value = r.targetRole || 'both';
-    document.getElementById('rwTierReq').value = r.tierReq || 'normal';
-    document.getElementById('rwDesc').value = r.desc || '';
-    document.getElementById('rwLimitStock').checked = !!r.limitStock;
-    document.getElementById('rwStock').value = (r.stock !== undefined && r.stock !== null) ? r.stock : 5;
-    window.toggleRewardStockInput();
-    if (r.imageUrl && r.imageUrl.startsWith('data:image')) {
-      uploadedRewardBase64 = r.imageUrl; document.getElementById('rwImageUrl').value = '';
-      const prev = document.getElementById('rwImgPreview'); prev.src = r.imageUrl; prev.classList.remove('hidden');
-      document.getElementById('btnClearRwImg').classList.remove('hidden');
-    } else { uploadedRewardBase64 = ''; document.getElementById('rwImageUrl').value = r.imageUrl || ''; window.syncRewardUrlPreview(); }
-    document.getElementById('rewardFormTitle').textContent = '✏️ Chỉnh Sửa Phần Thưởng';
-    document.getElementById('btnSaveReward').textContent = 'Cập Nhật';
-    document.getElementById('btnCancelEditReward').classList.remove('hidden');
-  };
-  window.resetRewardForm = () => {
-    document.getElementById('rewardManageForm').reset(); document.getElementById('editRewardId').value = '';
-    document.getElementById('rwIcon').value = '🎁'; document.getElementById('rwTargetRole').value = adminRewardFilter;
-    document.getElementById('rwTierReq').value = 'normal'; document.getElementById('rwLimitStock').checked = false;
-    document.getElementById('rwStock').value = 5; window.toggleRewardStockInput(); window.clearRewardImage();
-    document.getElementById('rewardFormTitle').textContent = '➕ Thêm Phần Thưởng Mới';
-    document.getElementById('btnSaveReward').textContent = 'Lưu Phần Thưởng';
-    document.getElementById('btnCancelEditReward').classList.add('hidden');
-  };
-  window.deleteReward = async (id) => { if (!confirm('Xóa phần thưởng này?')) return; await remove(ref(db, 'badminton/rewards/' + id)); toast('Đã xóa phần thưởng.'); };
-  window.restoreDefaultRewards = async () => { await set(ref(db, 'badminton/rewards'), DEFAULT_REWARDS); toast('Đã khôi phục danh sách quà mặc định.'); };
 
-  window.zoomFace = (src, title) => { document.getElementById('faceZoomImg').src = src; document.getElementById('faceZoomTitle').textContent = title; document.getElementById('faceZoomModal').classList.add('open'); };
-  window.approveRequest = async (id) => {
-    const r = requestsMap[id]; if (!r) return;
-    const ptsInput = document.getElementById('pendingPts_' + id);
-    const finalPts = ptsInput ? Math.max(0, Math.round((parseFloat(ptsInput.value) || 0) * 10) / 10) : r.points;
-    const existing = usersMap[r.uid] || { name: r.name, nickname: r.nickname || '', phone: r.phone, role: r.role, points: 0 };
-    await update(ref(db, 'badminton/users/' + r.uid), { points: Math.round(((existing.points || 0) + finalPts) * 10) / 10, lastUpdated: getTodayVN() });
-    await update(ref(db, 'badminton/requests/' + id), { status: 'approved', points: finalPts, faceImg: null });
-    toast(`Đã duyệt +${finalPts} pt cho ${getDisplayName(existing)}`);
-  };
-  window.rejectRequest = async (id) => { await update(ref(db, 'badminton/requests/' + id), { status: 'rejected', faceImg: null }); toast('Đã từ chối yêu cầu.', true); };
-  window.resetUserPin = async (uid) => {
+  window.quickStepPoints = async (uid, delta) => {
     const u = usersMap[uid]; if (!u) return;
-    if (!confirm(`Đặt lại mã PIN cho "${getDisplayName(u)}" (${u.phone || uid}) về mặc định "${DEFAULT_RESET_PIN}"?`)) return;
-    await update(ref(db, 'badminton/users/' + uid), { pinHash: await hashPin(DEFAULT_RESET_PIN, uid) });
-    toast(`Đã reset PIN của ${u.phone || uid} về ${DEFAULT_RESET_PIN}`);
+    const nextPts = Math.max(0, Math.round(((u.points || 0) + delta) * 10) / 10);
+    await update(ref(db, 'badminton/users/' + uid), { points: nextPts, lastUpdated: getTodayVN() });
   };
-  window.openEditUser = (uid) => {
+  window.quickSetPoints = async (uid, rawVal) => {
+    const val = parseFloat(rawVal); if (isNaN(val) || val < 0) return;
+    await update(ref(db, 'badminton/users/' + uid), { points: Math.round(val * 10) / 10, lastUpdated: getTodayVN() });
+    toast('Đã cập nhật điểm!');
+  };
+  window.openEditUserModal = (uid) => {
     const u = usersMap[uid]; if (!u) return;
-    document.getElementById('euUid').value = uid; document.getElementById('euPhone').value = u.phone || uid;
-    document.getElementById('euName').value = u.name || ''; document.getElementById('euNickname').value = u.nickname || '';
-    document.getElementById('euRole').value = u.role || 'guest'; document.getElementById('euPoints').value = u.points || 0;
+    document.getElementById('euUid').value = uid;
+    document.getElementById('euPhone').value = u.phone || uid;
+    document.getElementById('euName').value = u.name || '';
+    document.getElementById('euNickname').value = u.nickname || '';
+    document.getElementById('euRole').value = u.role || 'guest';
+    document.getElementById('euPoints').value = u.points || 0;
     document.getElementById('euSpinTag').value = u.spinEligible ? '1' : '0';
     document.getElementById('euSpinCount').value = u.spinCount || 0;
     document.getElementById('editUserModal').classList.add('open');
@@ -2023,31 +2131,50 @@
     const spinCount = Math.max(0, parseInt(document.getElementById('euSpinCount').value, 10) || 0);
     const spinEligible = document.getElementById('euSpinTag').value === '1' && spinCount > 0;
     await update(ref(db, 'badminton/users/' + uid), {
-      name: document.getElementById('euName').value.trim(), nickname: document.getElementById('euNickname').value.trim(),
-      role: document.getElementById('euRole').value, points: parseFloat(document.getElementById('euPoints').value) || 0,
-      spinEligible, spinCount, lastUpdated: getTodayVN()
+      name: document.getElementById('euName').value.trim(),
+      nickname: document.getElementById('euNickname').value.trim(),
+      role: document.getElementById('euRole').value,
+      points: parseFloat(document.getElementById('euPoints').value) || 0,
+      spinEligible, spinCount
     });
     window.closeEditUserModal(); toast('Đã cập nhật thông tin tài khoản!');
   });
-  window.deleteUser = async (uid) => {
+  window.resetUserPin = async (uid) => {
     const u = usersMap[uid]; if (!u) return;
-    if (!confirm(`Bạn chắc chắn muốn XÓA vĩnh viễn tài khoản "${u.name}" (${u.phone || uid})?`)) return;
-    await remove(ref(db, 'badminton/users/' + uid)); if (currentPhone === uid) currentPhone = '';
-    toast(`Đã xóa tài khoản ${u.phone || uid}.`, true);
+    if (!confirm(`Đặt lại mã PIN của "${u.name}" về mặc định ${DEFAULT_RESET_PIN}?`)) return;
+    const newHash = await hashPin(DEFAULT_RESET_PIN, uid);
+    await update(ref(db, 'badminton/users/' + uid), { pinHash: newHash });
+    toast(`Đã đặt lại PIN cho ${u.name} về ${DEFAULT_RESET_PIN}!`);
+  };
+  window.deleteUserAccount = async (uid) => {
+    const u = usersMap[uid]; if (!u) return;
+    if (!confirm(`Xóa vĩnh viễn tài khoản "${u.name}" (${u.phone})?`)) return;
+    await remove(ref(db, 'badminton/users/' + uid));
+    toast('Đã xóa tài khoản khách hàng.');
   };
 
   window.populateRedeemRewards = () => {
-    const u = usersMap[document.getElementById('redeemUserSelect').value];
-    const rwArr = Object.entries(rewardsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => a.points - b.points);
-    const filtered = u ? rwArr.filter(r => ((r.targetRole || 'both') === 'both' || r.targetRole === u.role) && ((r.tierReq || 'normal') !== 'diamond' || (u.points || 0) >= TOP_TIER_MIN_POINTS) && (!r.limitStock || (r.stock || 0) > 0)) : rwArr;
-    document.getElementById('redeemRewardSelect').innerHTML = filtered.length ? filtered.map(r => `<option value="${r.id}">${r.icon} ${r.name} (${r.points} pt${r.limitStock ? ` • Còn ${r.stock}` : ''})</option>`).join('') : '<option value="">Không có quà phù hợp / đã hết hàng</option>';
+    const uid = document.getElementById('redeemUserSelect').value;
+    const u = usersMap[uid];
+    const rSel = document.getElementById('redeemRewardSelect');
+    const sorted = Object.entries(rewardsMap).map(([id, r]) => ({ id, ...r }))
+      .filter(r => !u || r.targetRole === 'both' || r.targetRole === (u.role || 'guest'))
+      .sort((a, b) => (a.points || 0) - (b.points || 0));
+    rSel.innerHTML = sorted.map(r => {
+      const out = r.limitStock && (r.stock || 0) <= 0;
+      const stockTxt = r.limitStock ? (out ? ' • HẾT QUÀ' : ` • Còn ${r.stock}`) : '';
+      return `<option value="${r.id}" ${out ? 'disabled' : ''}>${r.icon || '🎁'} ${r.name} (−${r.points} pt${r.tierReq === 'diamond' ? ' • Kim Cương' : ''}${stockTxt})</option>`;
+    }).join('') || '<option value="">Chưa có quà phù hợp</option>';
   };
   document.getElementById('adminRedeemForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const uid = document.getElementById('redeemUserSelect').value, rwId = document.getElementById('redeemRewardSelect').value;
+    const uid = document.getElementById('redeemUserSelect').value;
+    const rwId = document.getElementById('redeemRewardSelect').value;
     const u = usersMap[uid], rw = rewardsMap[rwId]; if (!u || !rw) return;
     if (rw.limitStock && (rw.stock || 0) <= 0) return toast(`Quà "${rw.name}" đã hết số lượng!`, true);
+    if (rw.tierReq === 'diamond' && (u.points || 0) < TOP_TIER_MIN_POINTS) return toast('Khách chưa đạt Hạng Kim Cương (≥ 100 pt)!', true);
     if ((u.points || 0) < rw.points) return toast(`Không đủ điểm! Hiện có: ${u.points || 0} pt`, true);
+    if (!confirm(`Trừ ${rw.points} pt của ${getDisplayName(u)} để đổi "${rw.name}"?`)) return;
     const newPts = Math.round(((u.points || 0) - rw.points) * 10) / 10;
     await update(ref(db, 'badminton/users/' + uid), { points: newPts, lastUpdated: getTodayVN() });
     if (rw.limitStock) await update(ref(db, 'badminton/rewards/' + rwId), { stock: Math.max(0, (rw.stock || 0) - 1) });
@@ -2055,212 +2182,296 @@
     toast(`Đã đổi "${rw.name}" cho ${getDisplayName(u)}. Còn ${newPts} pt`);
   });
 
-  window.setLeaderboardTab = (tab) => {
-    currentLeaderboardTab = tab;
-    document.getElementById('lbTabGuest').classList.toggle('active', tab === 'guest');
-    document.getElementById('lbTabLeader').classList.toggle('active', tab === 'leader');
-    renderLeaderboard();
+  window.setLeaderboardTab = (tab) => { currentLeaderboardTab = tab; renderLeaderboard(); };
+  window.setRewardTab = (tab) => { currentRewardTab = tab; renderRewardsCustomer(); };
+  window.setAdminRewardFilter = (f) => {
+    adminRewardFilter = f;
+    document.getElementById('admRwTabGuest').classList.toggle('active', f === 'guest');
+    document.getElementById('admRwTabLeader').classList.toggle('active', f === 'leader');
+    document.getElementById('admRwTabBoth').classList.toggle('active', f === 'both');
+    renderAdminRewardsList();
   };
+
+  /* =============== RENDER FUNCTIONS =============== */
+  function getTier(pts) {
+    if (pts >= TOP_TIER_MIN_POINTS) return { badge: '💎 Hạng Kim Cương', cls: 'diamond' };
+    if (pts >= 50) return { badge: '🥇 Hạng Vàng', cls: 'gold' };
+    if (pts >= 20) return { badge: '🥈 Hạng Bạc', cls: 'silver' };
+    return { badge: '🥉 Hạng Đồng', cls: 'bronze' };
+  }
+
   function renderLeaderboard() {
-    const uArr = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).filter(u => (u.role || 'guest') === currentLeaderboardTab).sort((a, b) => (b.points || 0) - (a.points || 0));
-    const p1 = uArr[0], p2 = uArr[1], p3 = uArr[2];
-    document.getElementById('podiumWrap').innerHTML = `
-      <div class="podium-slot rank-2"><div class="podium-medal">🥈</div><div class="podium-name">${p2 ? getDisplayName(p2) : '—'}</div><div class="podium-pts">${p2 ? (p2.points || 0) + ' pt' : '—'}</div><div class="podium-role">${p2 ? 'Top 2' : ''}</div></div>
-      <div class="podium-slot rank-1"><div class="podium-medal">👑</div><div class="podium-name">${p1 ? getDisplayName(p1) : '—'}</div><div class="podium-pts">${p1 ? (p1.points || 0) + ' pt' : '—'}</div><div class="podium-role">${p1 ? 'Top 1' : ''}</div></div>
-      <div class="podium-slot rank-3"><div class="podium-medal">🥉</div><div class="podium-name">${p3 ? getDisplayName(p3) : '—'}</div><div class="podium-pts">${p3 ? (p3.points || 0) + ' pt' : '—'}</div><div class="podium-role">${p3 ? 'Top 3' : ''}</div></div>`;
+    document.getElementById('lbTabGuest').classList.toggle('active', currentLeaderboardTab === 'guest');
+    document.getElementById('lbTabLeader').classList.toggle('active', currentLeaderboardTab === 'leader');
+    const uArr = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u }))
+      .filter(u => currentLeaderboardTab === 'leader' ? u.role === 'leader' : (u.role || 'guest') !== 'leader')
+      .sort((a, b) => (b.points || 0) - (a.points || 0));
+    const podium = document.getElementById('podiumWrap');
+    if (uArr.length === 0) {
+      podium.innerHTML = '';
+      document.getElementById('leaderboardRest').innerHTML = `<div style="text-align:center; color:var(--muted); font-size:0.86rem; padding:12px;">Chưa có ${currentLeaderboardTab === 'leader' ? 'trưởng nhóm' : 'cá nhân'} nào.</div>`;
+      return;
+    }
+    const slot = (u, rank, medal) => u ? `<div class="podium-slot rank-${rank}"><div class="podium-medal">${medal}</div><div class="podium-name">${getDisplayName(u)}</div><div class="podium-pts">${u.points || 0} pt</div><div class="podium-role">${u.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}</div></div>` : `<div class="podium-slot" style="opacity:0.45;"><div class="podium-medal">${medal}</div><div class="podium-name">—</div></div>`;
+    podium.innerHTML = `${slot(uArr[1], 2, '🥈')}${slot(uArr[0], 1, '👑')}${slot(uArr[2], 3, '🥉')}`;
     const rest = uArr.slice(3, 10);
     document.getElementById('leaderboardRestCard').classList.toggle('hidden', rest.length === 0);
     document.getElementById('leaderboardRest').innerHTML = rest.map((u, idx) => {
       const rank = idx + 4, isTop5 = rank <= 5;
-      return `<div class="lb-row ${isTop5 ? 'top5' : ''}"><span style="display:flex; align-items:center;"><span class="lb-rank-badge">#${rank}</span><span>${getDisplayName(u)} ${isTop5 ? '⭐' : ''}</span></span><b style="color:${isTop5 ? 'var(--primary-dark)' : 'var(--slate)'};">${u.points || 0} pt</b></div>`;
+      return `<div class="lb-row ${isTop5 ? 'top5' : ''}"><div><span class="lb-rank-badge">#${rank}</span>${getDisplayName(u)}</div><div style="font-weight:800; color:var(--primary-dark);">${u.points || 0} pt</div></div>`;
     }).join('');
   }
 
-  window.setRewardTab = (tab) => { currentRewardTab = tab; renderRewardsGrid(); };
-  function getTier(pts) { return pts >= TOP_TIER_MIN_POINTS ? '💎 Hạng Kim Cương' : pts >= 50 ? '🥇 Hạng Vàng' : pts >= 20 ? '🥈 Hạng Bạc' : '🥉 Hạng Đồng'; }
-  function renderRewardsGrid() {
-    const me = usersMap[currentPhone], myPts = me ? (me.points || 0) : 0, myRole = me ? (me.role || 'guest') : 'guest', isDiamond = myPts >= TOP_TIER_MIN_POINTS;
-    document.getElementById('customerRewardTabs').innerHTML = `
-      <button class="reward-tab ${currentRewardTab === 'own' ? 'active' : ''}" onclick="setRewardTab('own')">${myRole === 'leader' ? '👑 Quà Trưởng Nhóm' : '🏃 Quà Cá Nhân'}</button>
-      <button class="reward-tab ${currentRewardTab === 'both' ? 'active' : ''}" onclick="setRewardTab('both')">🎁 Quà Chung</button>
-      <button class="reward-tab vip-tab ${currentRewardTab === 'top_tier' ? 'active' : ''}" onclick="setRewardTab('top_tier')">💎 Cấp Cao Nhất</button>`;
-    const rwArr = Object.entries(rewardsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => a.points - b.points);
-    const list = currentRewardTab === 'own' ? rwArr.filter(r => (r.tierReq || 'normal') !== 'diamond' && r.targetRole === myRole) : currentRewardTab === 'both' ? rwArr.filter(r => (r.tierReq || 'normal') !== 'diamond' && (r.targetRole || 'both') === 'both') : rwArr.filter(r => r.tierReq === 'diamond');
+  function renderRewardsCustomer() {
+    const me = usersMap[currentPhone]; if (!me) return;
+    const isLeader = me.role === 'leader', myPts = me.points || 0;
+    const tabsEl = document.getElementById('customerRewardTabs');
+    tabsEl.innerHTML = [
+      { id: 'own', label: isLeader ? '👑 Quà Trưởng Nhóm' : '🏃 Quà Cá Nhân', cls: '' },
+      { id: 'both', label: '🎁 Quà Chung', cls: '' },
+      { id: 'diamond', label: '💎 Đỉnh Cao (≥100pt)', cls: 'vip-tab' },
+      { id: 'all', label: 'Tất cả', cls: '' }
+    ].map(t => `<button class="reward-tab ${t.cls} ${currentRewardTab === t.id ? 'active' : ''}" onclick="setRewardTab('${t.id}')">${t.label}</button>`).join('');
+
+    const rwArr = Object.entries(rewardsMap).map(([id, r]) => ({ id, ...r })).filter(r => {
+      if (currentRewardTab === 'all') return r.targetRole === 'both' || r.targetRole === (me.role || 'guest');
+      if (currentRewardTab === 'own') return r.targetRole === (me.role || 'guest') && r.tierReq !== 'diamond';
+      if (currentRewardTab === 'both') return r.targetRole === 'both' && r.tierReq !== 'diamond';
+      if (currentRewardTab === 'diamond') return r.tierReq === 'diamond' && (r.targetRole === 'both' || r.targetRole === (me.role || 'guest'));
+      return true;
+    }).sort((a, b) => (a.points || 0) - (b.points || 0));
+
     const grid = document.getElementById('customerRewardGrid');
-    if (!list.length) { grid.innerHTML = `<div style="grid-column:1/-1; background:rgba(255,255,255,0.88); padding:20px; border-radius:14px; text-align:center; color:var(--muted); font-size:0.88rem;">Chưa có phần thưởng nào trong mục này.</div>`; return; }
-    grid.innerHTML = list.map(r => {
-      const isTopTier = r.tierReq === 'diamond', tierMatch = !isTopTier || isDiamond, enoughPts = myPts >= r.points, outOfStock = r.limitStock && (r.stock || 0) <= 0;
-      const unlocked = tierMatch && enoughPts && !outOfStock;
-      const isPendingReq = Object.values(redeemRequestsMap).some(req => req.uid === currentPhone && req.rewardId === r.id && req.status === 'pending');
-      const lockLabel = outOfStock ? 'Hết quà' : !tierMatch ? 'Cần Hạng Kim Cương' : !enoughPts ? `Thiếu ${(r.points - myPts).toFixed(1)} pt` : '';
-      const imgHtml = r.imageUrl ? `<img src="${r.imageUrl}" alt="${r.name}">` : `<div class="rw-emoji-fallback">${r.icon || '🎁'}</div>`;
-      const actionHtml = unlocked
-        ? (isPendingReq
-            ? `<button type="button" class="btn btn-warning btn-sm btn-block" style="margin-top:8px;" disabled>⏳ Đang chờ duyệt</button>`
-            : `<button type="button" class="btn btn-primary btn-sm btn-block" style="margin-top:8px;" onclick="requestRedeemReward('${r.id}')">🎁 Yêu cầu đổi</button>`)
-        : `<div class="rw-foot lack">🔒 ${lockLabel}</div>`;
-      return `<div class="rw-tile ${unlocked ? (isTopTier ? 'vip-unlocked' : 'unlocked') : 'locked'}">
-        <div class="rw-img-wrap">${isTopTier ? '<div class="rw-vip-badge">💎 VIP</div>' : ''}<div class="rw-pts-badge">${r.points} pt</div>${imgHtml}${unlocked ? '' : `<div class="rw-lock-overlay"><div class="rw-lock-icon">🔒</div><div class="rw-lock-text">${lockLabel}</div></div>`}</div>
-        <div class="rw-body"><div><div class="rw-title">${r.name}</div><div class="rw-desc">${r.desc || ''}</div></div>${actionHtml}</div>
+    if (rwArr.length === 0) { grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted); font-size:0.86rem;">Chưa có phần thưởng nào trong mục này.</div>`; return; }
+
+    grid.innerHTML = rwArr.map(r => {
+      const isTopTier = r.tierReq === 'diamond';
+      const isOutOfStock = r.limitStock && (r.stock || 0) <= 0;
+      const unlocked = !isOutOfStock && (isTopTier ? (myPts >= TOP_TIER_MIN_POINTS && myPts >= r.points) : (myPts >= r.points));
+      const lack = Math.max(0, Math.round((r.points - myPts) * 10) / 10);
+      const hasPending = Object.values(redeemRequestsMap).some(req => req.uid === currentPhone && req.rewardId === r.id && req.status === 'pending');
+
+      const mediaHtml = r.imageUrl ? `<img src="${r.imageUrl}" alt="${r.name}">` : `<div class="rw-emoji-fallback">${r.icon || '🎁'}</div>`;
+      const tileCls = isOutOfStock ? 'locked' : (unlocked ? (isTopTier ? 'vip-unlocked' : 'unlocked') : 'locked');
+      const stockPill = r.limitStock ? `<div style="font-size:0.65rem; font-weight:800; color:${isOutOfStock ? '#b91c1c' : '#0369a1'}; margin-top:3px;">${isOutOfStock ? '🚫 Hết quà' : `📦 Còn ${r.stock} suất`}</div>` : '';
+      const actionBtn = unlocked
+        ? (hasPending
+            ? `<button type="button" class="btn btn-secondary btn-sm btn-block" style="margin-top:6px;" disabled>⏳ Đang chờ duyệt</button>`
+            : `<button type="button" class="btn btn-primary btn-sm btn-block" style="margin-top:6px;" onclick="requestRedeemReward('${r.id}')">🎁 Yêu cầu đổi</button>`)
+        : '';
+
+      return `<div class="rw-tile ${tileCls}">
+        <div class="rw-img-wrap">
+          ${mediaHtml}
+          ${isTopTier ? '<span class="rw-vip-badge">💎 Top Tier</span>' : ''}
+          <span class="rw-pts-badge">${r.points} pt</span>
+          ${isOutOfStock ? `<div class="rw-lock-overlay"><div class="rw-lock-icon">🚫</div><div class="rw-lock-text">Đã hết quà</div></div>`
+            : (!unlocked ? `<div class="rw-lock-overlay"><div class="rw-lock-icon">🔒</div><div class="rw-lock-text">${isTopTier && myPts < TOP_TIER_MIN_POINTS ? 'Cần ≥ 100 pt' : `Thiếu ${lack} pt`}</div></div>` : '')}
+        </div>
+        <div class="rw-body">
+          <div><div class="rw-title">${r.name}</div>${r.desc ? `<div class="rw-desc">${r.desc}</div>` : ''}${stockPill}</div>
+          <div>
+            <div class="rw-foot ${isOutOfStock ? 'lack' : (unlocked ? (isTopTier ? 'vip' : 'ok') : 'lack')}">
+              ${isOutOfStock ? 'Đã hết số lượng' : (unlocked ? (isTopTier ? '✨ Mở khóa Kim Cương' : '✅ Đủ điểm đổi') : (isTopTier && myPts < TOP_TIER_MIN_POINTS ? '🔒 Yêu cầu ≥ 100 pt' : `Cần thêm ${lack} pt`))}
+            </div>
+            ${actionBtn}
+          </div>
+        </div>
       </div>`;
     }).join('');
   }
 
-  function renderAll() {
-    const rwArr = Object.entries(rewardsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => a.points - b.points);
-    const uArr = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).sort((a, b) => (b.points || 0) - (a.points || 0));
-    const reqArr = Object.entries(requestsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-    const redeemArr = Object.entries(redemptionsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-    const redeemReqArr = Object.entries(redeemRequestsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-    const winsArr = Object.entries(wheelWinsMap).map(([id, w]) => ({ id, ...w })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+  function renderAdminRewardsList() {
+    const sorted = Object.entries(rewardsMap).map(([id, r]) => ({ id, ...r }))
+      .filter(r => (r.targetRole || 'both') === adminRewardFilter)
+      .sort((a, b) => (a.points || 0) - (b.points || 0));
+    const el = document.getElementById('adminRewardList');
+    if (sorted.length === 0) { el.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:0.84rem; padding:12px;">Chưa có quà nào trong mục này.</div>`; return; }
+    el.innerHTML = sorted.map(r => {
+      const thumb = r.imageUrl ? `<img src="${r.imageUrl}" class="rw-admin-thumb" alt="${r.name}">` : `<span style="font-size:1.35rem; width:44px; text-align:center; flex-shrink:0;">${r.icon || '🎁'}</span>`;
+      const stockBadge = r.limitStock ? `<span class="pill ${(r.stock || 0) > 0 ? 'pill-stock' : 'pill-out'}">${(r.stock || 0) > 0 ? `Còn ${r.stock}` : 'Hết quà'}</span>` : '';
+      return `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px; background:#f8fafc; border:1px solid var(--border); border-radius:10px;">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">${thumb}<div style="min-width:0;"><b style="font-size:0.88rem;">${r.name}</b> ${r.tierReq === 'diamond' ? '<span class="pill pill-vip">💎 ≥100pt</span>' : ''} ${stockBadge}<div style="font-size:0.74rem; color:var(--muted);">${r.points} pt</div></div></div>
+        <div style="display:flex; gap:4px; flex-shrink:0;"><button class="btn btn-secondary btn-sm" onclick="editReward('${r.id}')">Sửa</button><button class="btn btn-danger btn-sm" onclick="deleteReward('${r.id}')">Xóa</button></div>
+      </div>`;
+    }).join('');
+  }
 
-    const feedItems = [
-      ...redeemArr.slice(0, 4).map(r => ({ ts: r.timestamp || 0, html: `🎉 <b>${r.name}</b> vừa đổi <span class="rw-hl">${r.rewardIcon || '🎁'} ${r.rewardName}</span>` })),
-      ...winsArr.slice(0, 4).map(w => ({ ts: w.timestamp || 0, html: `🎡 <b>${w.name}</b> vừa quay trúng <span class="rw-hl">${w.rewardType === 'points' ? '⭐' : '🎁'} ${w.rewardLabel}</span>` }))
+  function renderAdminCustomersTable() {
+    const uArr = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).sort((a, b) => (b.points || 0) - (a.points || 0));
+    const filtered = uArr.filter(u => {
+      if (adminCustFilter === 'guest' && (u.role || 'guest') !== 'guest') return false;
+      if (adminCustFilter === 'leader' && u.role !== 'leader') return false;
+      if (adminCustFilter === 'spin' && !(u.spinEligible && (u.spinCount || 0) > 0)) return false;
+      return matchUserQuery(u, adminCustQuery);
+    });
+    const tbody = document.getElementById('adminCustomerTable');
+    if (!tbody) return;
+    tbody.innerHTML = filtered.length ? filtered.map(u => {
+      const hasSpin = u.spinEligible && (u.spinCount || 0) > 0;
+      return `<tr>
+        <td><b>${u.phone || u.uid}</b></td>
+        <td><b>${u.name}</b>${u.nickname ? `<br><span style="font-size:0.76rem; color:var(--primary-dark);">Biệt danh: ${u.nickname}</span>` : ''}</td>
+        <td><span class="pill ${u.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${u.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}</span></td>
+        <td>
+          <div class="pts-stepper-inline">
+            <button type="button" onclick="quickStepPoints('${u.uid}', -1)">−</button>
+            <input type="number" step="0.5" value="${u.points || 0}" onchange="quickSetPoints('${u.uid}', this.value)">
+            <button type="button" onclick="quickStepPoints('${u.uid}', 1)">+</button>
+          </div>
+        </td>
+        <td style="white-space:nowrap;">
+          <span class="pill ${hasSpin ? 'pill-spin' : ''}" style="${hasSpin ? '' : 'background:#f1f5f9;color:#64748b;'}">🎟️ ${u.spinCount || 0}</span>
+          <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px;" onclick="quickAddSpin('${u.uid}', 1)">+1</button>
+        </td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-secondary btn-sm" onclick="openEditUserModal('${u.uid}')">Sửa</button>
+          <button class="btn btn-warning btn-sm" onclick="resetUserPin('${u.uid}')">Reset PIN</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteUserAccount('${u.uid}')">Xóa</button>
+        </td>
+      </tr>`;
+    }).join('') : `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:16px;">Không tìm thấy khách hàng nào.</td></tr>`;
+  }
+
+  function renderAll() {
+    const me = usersMap[currentPhone];
+    const reqArr = Object.entries(requestsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    const redArr = Object.entries(redemptionsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    const redReqArr = Object.entries(redeemRequestsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    const winArr = Object.entries(wheelWinsMap).map(([id, w]) => ({ id, ...w })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+    // GLOBAL FEED (đổi quà + trúng thưởng vòng quay) - Admin có nút xóa
+    const combinedFeed = [
+      ...redArr.map(r => ({ type: 'redeem', id: r.id, ts: r.timestamp || 0, html: `<span>🎉 <b>${r.name}</b> đã đổi <span class="rw-hl">${r.rewardIcon || '🎁'} ${r.rewardName}</span> (${r.createdAt})</span>` })),
+      ...winArr.map(w => ({ type: 'wheel', id: w.id, ts: w.timestamp || 0, html: `<span>🎡 <b>${w.name}</b> trúng <span class="rw-hl">${w.rewardLabel}</span> (${w.createdAt})</span>` }))
     ].sort((a, b) => b.ts - a.ts).slice(0, 6);
 
     const feedBox = document.getElementById('globalFeedBox');
-    if (feedItems.length > 0) {
+    if (combinedFeed.length > 0) {
       feedBox.classList.remove('hidden');
-      document.getElementById('globalFeedList').innerHTML = feedItems.map(i => `<div class="global-feed-item">${i.html}</div>`).join('');
-    } else { feedBox.classList.add('hidden'); }
-
-    const me = usersMap[currentPhone], myPts = me ? (me.points || 0) : 0, myRole = me ? (me.role || 'guest') : 'guest';
-    const mySpins = me ? (me.spinCount || 0) : 0;
-    const canSpin = !!(wheelConfig.isOpen && me && me.spinEligible && mySpins > 0);
-    document.getElementById('vipName').textContent = me ? getDisplayName(me) : 'Khách Phúc An';
-    document.getElementById('vipMeta').textContent = me ? `${me.phone || currentPhone} • ${myRole === 'leader' ? '👑 Trưởng nhóm' : '🏃 Cá nhân'}` : '';
-    document.getElementById('vipPoints').textContent = myPts;
-    document.getElementById('vipTierBadge').textContent = getTier(myPts);
-
-    const spinBadge = document.getElementById('vipSpinBadge');
-    spinBadge.classList.toggle('hidden', !canSpin);
-    spinBadge.textContent = `🎟️ Còn ${mySpins} lượt quay`;
-
-    const btnWheelHero = document.getElementById('btnOpenWheelHero');
-    btnWheelHero.classList.toggle('hidden', !canSpin);
-    document.getElementById('wheelCtaCount').textContent = `${mySpins} lượt`;
-
-    const eligibleRws = rwArr.filter(r => (r.targetRole || 'both') === 'both' || r.targetRole === myRole);
-    const nextRw = eligibleRws.find(r => r.points > myPts) || eligibleRws[eligibleRws.length - 1];
-    if (nextRw) {
-      const pct = Math.min(100, Math.round((myPts / nextRw.points) * 100));
-      document.getElementById('vipProgLabel').textContent = myPts >= nextRw.points ? `Đủ điểm đổi ${nextRw.name}!` : `Mục tiêu: ${nextRw.name} (${nextRw.points} pt)`;
-      document.getElementById('vipProgPct').textContent = `${pct}%`;
-      document.getElementById('vipProgFill').style.width = `${pct}%`;
-    }
-
-    const myLatest = reqArr.find(r => r.uid === currentPhone);
-    document.getElementById('latestStatusBar').innerHTML = myLatest ? `<span>Gần nhất: <b>${myLatest.slot}</b> (+${myLatest.points} pt)</span><span class="pill pill-${myLatest.status}">${myLatest.status === 'pending' ? 'Chờ duyệt' : myLatest.status === 'approved' ? 'Đã duyệt' : 'Từ chối'}</span>` : `<span>Bạn chưa có yêu cầu khai báo nào hôm nay.</span>`;
-
-    renderLeaderboard(); renderRewardsGrid();
-
-    const myHist = [
-      ...redeemReqArr.filter(r => r.uid === currentPhone && r.status !== 'approved').map(r => ({ ts: r.timestamp || 0, title: `${r.rewardIcon || '🎁'} ${r.rewardName}`, sub: `Yêu cầu đổi • ${r.createdAt}`, right: r.status === 'pending' ? 'Chờ duyệt' : 'Từ chối', color: r.status === 'pending' ? '#b45309' : 'var(--danger)' })),
-      ...redeemArr.filter(r => r.uid === currentPhone).map(r => ({ ts: r.timestamp || 0, title: `${r.rewardIcon || '🎁'} ${r.rewardName}`, sub: `Đổi điểm • ${r.createdAt}`, right: `−${r.points} pt`, color: 'var(--danger)' })),
-      ...winsArr.filter(w => w.uid === currentPhone).map(w => ({ ts: w.timestamp || 0, title: `🎡 ${w.rewardLabel}`, sub: `Vòng quay • ${w.status === 'pending' ? 'Chờ trao' : 'Đã trao'}`, right: w.status === 'pending' ? 'Chờ duyệt' : 'Đã nhận', color: w.status === 'pending' ? '#b45309' : 'var(--primary-dark)' }))
-    ].sort((a, b) => b.ts - a.ts);
-    document.getElementById('customerRedeemHistory').innerHTML = myHist.length ? myHist.map(h => `<div class="history-item"><div><b>${h.title}</b><br><span style="font-size:0.75rem; color:var(--muted);">🕒 ${h.sub}</span></div><b style="color:${h.color}; font-size:0.8rem;">${h.right}</b></div>`).join('') : `<div style="text-align:center; color:var(--muted); font-size:0.84rem; padding:12px;">Bạn chưa đổi quà hay trúng thưởng nào.</div>`;
-
-    const pending = reqArr.filter(r => r.status === 'pending');
-    document.getElementById('adminPendingCount').textContent = pending.length;
-    document.getElementById('adminPendingTable').innerHTML = pending.length ? pending.map(r => {
-      const uRef = usersMap[r.uid] || r;
-      const faceHtml = r.faceImg ? `<img src="${r.faceImg}" class="face-thumb" onclick="zoomFace('${r.faceImg}', '${getDisplayName(uRef)}')">` : `<span style="font-size:0.75rem; color:var(--muted);">—</span>`;
-      return `<tr>
-        <td><b>${getDisplayName(uRef)}</b><br><span style="font-size:0.78rem; color:var(--muted);">${r.phone}</span></td>
-        <td>${faceHtml}</td>
-        <td><span class="pill ${r.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${r.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}</span></td>
-        <td>${r.role === 'leader' ? `Nhóm ${r.groupSize} người` : 'Cá nhân'}<br><span style="font-size:0.75rem; color:var(--muted);">🕒 ${r.createdAt}</span></td>
-        <td><div class="pts-stepper-inline"><button type="button" onclick="adjustPendingPoints('${r.id}', -0.5)">−</button><input type="number" step="0.5" min="0" id="pendingPts_${r.id}" value="${r.points}"><button type="button" onclick="adjustPendingPoints('${r.id}', 0.5)">+</button></div></td>
-        <td style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="approveRequest('${r.id}')">✓ Duyệt</button> <button class="btn btn-danger btn-sm" onclick="rejectRequest('${r.id}')">✕</button></td>
-      </tr>`;
-    }).join('') : '<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:18px;">Không có yêu cầu chờ duyệt.</td></tr>';
-
-    const pendingRedeemReqs = redeemReqArr.filter(r => r.status === 'pending');
-    const rwReqBadge = document.getElementById('adminRedeemReqBadge');
-    rwReqBadge.textContent = pendingRedeemReqs.length;
-    rwReqBadge.classList.toggle('hidden', pendingRedeemReqs.length === 0);
-    const rwReqTbody = document.getElementById('adminRedeemReqTable');
-    if (rwReqTbody) {
-      rwReqTbody.innerHTML = pendingRedeemReqs.length ? pendingRedeemReqs.map(r => `
-        <tr>
-          <td><span style="font-size:0.76rem; color:var(--muted);">${r.createdAt}</span></td>
-          <td><b>${r.name}</b><br><span style="font-size:0.75rem; color:var(--muted);">${r.phone}</span></td>
-          <td><b>${r.rewardIcon || '🎁'} ${r.rewardName}</b></td>
-          <td><b style="color:var(--danger);">−${r.points} pt</b></td>
-          <td style="white-space:nowrap;">
-            <button class="btn btn-primary btn-sm" onclick="approveRedeemRequest('${r.id}')">✓ Duyệt & Trừ điểm</button>
-            <button class="btn btn-danger btn-sm" onclick="rejectRedeemRequest('${r.id}')">✕</button>
-          </td>
-        </tr>
-      `).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:14px;">Không có yêu cầu đổi quà chờ duyệt.</td></tr>`;
-    }
-
-    const wStatus = document.getElementById('wheelStatusText');
-    const wBtn = document.getElementById('btnToggleWheelEvent');
-    if (wStatus && wBtn) {
-      wStatus.textContent = wheelConfig.isOpen ? 'Trạng thái: ĐANG MỞ 🟢' : 'Trạng thái: ĐANG ĐÓNG 🔴';
-      wBtn.textContent = wheelConfig.isOpen ? 'TẠM ĐÓNG' : 'BẬT NGAY';
-      wBtn.className = 'toggle-btn ' + (wheelConfig.isOpen ? 'off' : 'on');
-    }
-    const segListEl = document.getElementById('adminWheelSegList');
-    if (segListEl) {
-      const segs = getWheelSegmentsList();
-      segListEl.innerHTML = segs.map(s => `
-        <div style="border:1px solid var(--border); border-radius:9px; padding:7px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.82rem;">
-          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-            <span style="width:14px; height:14px; border-radius:50%; background:${s.color}; flex-shrink:0;"></span>
-            <span><b>${s.label}</b> <span style="color:var(--muted);">(${s.weight}%${s.limitStock ? ` • Còn ${s.stock}` : ''})</span></span>
-          </div>
-          <div style="display:flex; gap:4px; flex-shrink:0;">
-            <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px;" onclick="editWheelSeg('${s.id}')">Sửa</button>
-            <button type="button" class="btn btn-danger btn-sm" style="padding:3px 7px;" onclick="deleteWheelSeg('${s.id}')">Xóa</button>
-          </div>
+      document.getElementById('globalFeedList').innerHTML = combinedFeed.map(item => `
+        <div class="global-feed-item">
+          ${item.html}
+          ${isAdminAuthenticated ? `<button type="button" class="btn-del-feed" onclick="${item.type === 'redeem' ? `deleteRedemptionFeed('${item.id}')` : `deleteWheelWin('${item.id}')`}">✕</button>` : ''}
         </div>
       `).join('');
+    } else feedBox.classList.add('hidden');
+
+    if (me) {
+      const pts = me.points || 0;
+      const tier = getTier(pts);
+      document.getElementById('vipTierBadge').textContent = tier.badge;
+      document.getElementById('vipName').textContent = getDisplayName(me);
+      document.getElementById('vipMeta').textContent = `${me.phone || currentPhone} • ${me.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}`;
+      document.getElementById('vipPoints').textContent = pts;
+
+      const spinLeft = me.spinCount || 0;
+      const showWheel = wheelConfig.isOpen && me.spinEligible && spinLeft > 0;
+      document.getElementById('vipSpinBadge').classList.toggle('hidden', !showWheel);
+      document.getElementById('vipSpinBadge').textContent = `🎟️ Còn ${spinLeft} lượt quay`;
+      document.getElementById('btnOpenWheelHero').classList.toggle('hidden', !showWheel);
+      document.getElementById('wheelCtaCount').textContent = `${spinLeft} lượt`;
+
+      const available = Object.values(rewardsMap).filter(r => r.targetRole === 'both' || r.targetRole === (me.role || 'guest'));
+      const nextRw = available.filter(r => r.points > pts).sort((a, b) => a.points - b.points)[0];
+      if (nextRw) {
+        const pct = Math.min(100, Math.round((pts / nextRw.points) * 100));
+        document.getElementById('vipProgLabel').textContent = `Mục tiêu: ${nextRw.name} (${nextRw.points} pt)`;
+        document.getElementById('vipProgPct').textContent = `${pct}%`;
+        document.getElementById('vipProgFill').style.width = pct + '%';
+      } else {
+        document.getElementById('vipProgLabel').textContent = '🎉 Đã mở khóa tất cả phần thưởng!';
+        document.getElementById('vipProgPct').textContent = '100%';
+        document.getElementById('vipProgFill').style.width = '100%';
+      }
+
+      const myLatest = reqArr.find(r => r.uid === currentPhone);
+      const bar = document.getElementById('latestStatusBar');
+      if (myLatest) {
+        const lbl = myLatest.status === 'pending' ? '⏳ Chờ duyệt' : (myLatest.status === 'approved' ? '✅ Đã duyệt' : '❌ Từ chối');
+        const cls = myLatest.status === 'pending' ? 'pill-pending' : (myLatest.status === 'approved' ? 'pill-approved' : 'pill-rejected');
+        bar.innerHTML = `<span>Check-in: <b>${myLatest.slot}</b></span><span class="pill ${cls}">${lbl}</span>`;
+      } else {
+        bar.innerHTML = `<span>Bạn chưa có yêu cầu khai báo nào hôm nay.</span>`;
+      }
+
+      renderLeaderboard();
+      renderRewardsCustomer();
+
+      const myHist = [
+        ...redArr.filter(r => r.uid === currentPhone).map(r => ({ ts: r.timestamp || 0, title: `${r.rewardIcon || '🎁'} ${r.rewardName}`, sub: r.createdAt, badge: `−${r.points} pt`, color: 'var(--danger)' })),
+        ...winArr.filter(w => w.uid === currentPhone).map(w => ({ ts: w.timestamp || 0, title: `🎡 ${w.rewardLabel}`, sub: `${w.createdAt} • ${w.status === 'pending' ? 'Chờ trao' : 'Đã trao'}`, badge: w.rewardType === 'points' ? `+${w.points} pt` : 'Trúng quà', color: 'var(--primary-dark)' }))
+      ].sort((a, b) => b.ts - a.ts);
+
+      document.getElementById('customerRedeemHistory').innerHTML = myHist.length
+        ? myHist.map(h => `<div class="history-item"><div><b>${h.title}</b><div style="font-size:0.74rem; color:var(--muted);">${h.sub}</div></div><span style="font-weight:800; color:${h.color}; white-space:nowrap;">${h.badge}</span></div>`).join('')
+        : `<div style="text-align:center; color:var(--muted); font-size:0.84rem; padding:10px;">Chưa có lịch sử đổi quà / trúng thưởng.</div>`;
     }
-    const fortuneEl = document.getElementById('wheelFortunesInput');
-    if (fortuneEl && document.activeElement !== fortuneEl) {
-      fortuneEl.value = (wheelConfig.fortunes || DEFAULT_FORTUNES).join('\n');
+
+    // ADMIN
+    const pending = reqArr.filter(r => r.status === 'pending');
+    document.getElementById('adminPendingCount').textContent = pending.length;
+    document.getElementById('adminPendingTable').innerHTML = pending.length ? pending.map(r => `
+      <tr>
+        <td><b>${r.name}</b><br><span style="font-size:0.75rem; color:var(--muted);">${r.phone}</span></td>
+        <td>${r.faceImage ? `<img src="${r.faceImage}" class="face-thumb" onclick="zoomFace('${r.faceImage}', '${r.name}')">` : '—'}</td>
+        <td><span class="pill ${r.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${r.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}</span></td>
+        <td>🕒 ${r.slot}${r.role === 'leader' ? `<br>👥 ${r.groupSize} người` : ''}</td>
+        <td style="font-weight:800; color:var(--primary-dark);">+${r.points} pt</td>
+        <td style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="approveRequest('${r.id}')">✓ Duyệt</button> <button class="btn btn-danger btn-sm" onclick="rejectRequest('${r.id}')">Từ chối</button></td>
+      </tr>
+    `).join('') : `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:16px;">Không có yêu cầu nào đang chờ duyệt.</td></tr>`;
+
+    const pendingRedeem = redReqArr.filter(r => r.status === 'pending');
+    const rBadge = document.getElementById('adminRedeemReqBadge');
+    rBadge.textContent = pendingRedeem.length;
+    rBadge.classList.toggle('hidden', pendingRedeem.length === 0);
+    document.getElementById('adminRedeemReqTable').innerHTML = pendingRedeem.length ? pendingRedeem.map(r => `
+      <tr>
+        <td><span style="font-size:0.76rem; color:var(--muted);">${r.createdAt}</span></td>
+        <td><b>${r.name}</b><br><span style="font-size:0.75rem; color:var(--muted);">${r.phone}</span></td>
+        <td><b>${r.rewardIcon || '🎁'} ${r.rewardName}</b></td>
+        <td style="font-weight:800; color:var(--danger);">−${r.points} pt</td>
+        <td style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="approveRedeemRequest('${r.id}')">✓ Duyệt đổi</button> <button class="btn btn-danger btn-sm" onclick="rejectRedeemRequest('${r.id}')">Từ chối</button></td>
+      </tr>
+    `).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:14px;">Chưa có yêu cầu đổi quà nào chờ duyệt.</td></tr>`;
+
+    // WHEEL ADMIN
+    const btnToggle = document.getElementById('btnToggleWheelEvent');
+    document.getElementById('wheelStatusText').textContent = wheelConfig.isOpen ? 'Trạng thái: 🟢 ĐANG MỞ' : 'Trạng thái: 🔴 ĐANG ĐÓNG';
+    btnToggle.className = 'toggle-btn ' + (wheelConfig.isOpen ? 'on' : 'off');
+    btnToggle.textContent = wheelConfig.isOpen ? 'TẮT NGAY' : 'BẬT NGAY';
+
+    const fInput = document.getElementById('wheelFortunesInput');
+    if (fInput && document.activeElement !== fInput) {
+      fInput.value = (wheelConfig.fortunes || DEFAULT_FORTUNES).join('\n');
     }
+
+    const segs = getWheelSegmentsList();
+    document.getElementById('adminWheelSegList').innerHTML = segs.map(s => `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; background:#f8fafc; border:1px solid var(--border); border-radius:10px;">
+        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+          <span style="width:14px; height:14px; border-radius:50%; background:${s.color}; flex-shrink:0;"></span>
+          <div style="min-width:0;"><b style="font-size:0.84rem;">${s.label}</b><div style="font-size:0.72rem; color:var(--muted);">${s.type === 'fortune' ? 'Quẻ chúc' : (s.type === 'points' ? `+${s.points} pt` : 'Quà hiện vật')} • Tỉ lệ: ${s.weight}${s.limitStock ? ` • Còn ${s.stock}` : ''}</div></div>
+        </div>
+        <div style="display:flex; gap:4px; flex-shrink:0;"><button type="button" class="btn btn-secondary btn-sm" onclick="editWheelSeg('${s.id}')">Sửa</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteWheelSeg('${s.id}')">Xóa</button></div>
+      </div>
+    `).join('');
+
     renderAdminWheelWins();
     renderWheelPickList();
-    renderAdminRewardList();
-    document.getElementById('redeemUserSelect').innerHTML = uArr.map(u => `<option value="${u.uid}">${getDisplayName(u)} (${u.phone}) — ${u.points || 0} pt</option>`).join('');
-    populateRedeemRewards(); renderAdminCustomersTable();
-    document.getElementById('adminRedeemHistoryTable').innerHTML = redeemArr.length ? redeemArr.map(r => `<tr><td><span style="font-size:0.78rem; color:var(--muted);">${r.createdAt}</span></td><td><b>${r.name}</b><br><span style="font-size:0.76rem; color:var(--muted);">${r.phone}</span></td><td>${r.rewardIcon || '🎁'} ${r.rewardName}</td><td><b style="color:var(--danger);">−${r.points} pt</b></td></tr>`).join('') : '<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:16px;">Chưa có lịch sử đổi quà nào.</td></tr>';
+    renderAdminRewardsList();
+    renderAdminCustomersTable();
+
+    const uSel = document.getElementById('redeemUserSelect'), prevU = uSel.value;
+    uSel.innerHTML = Object.entries(usersMap).map(([uid, u]) => `<option value="${uid}">${getDisplayName(u)} (${u.phone || uid}) — ${u.points || 0} pt</option>`).join('');
+    if (prevU && usersMap[prevU]) uSel.value = prevU;
+    window.populateRedeemRewards();
+
+    document.getElementById('adminRedeemHistoryTable').innerHTML = redArr.length ? redArr.map(r => `
+      <tr><td>${r.createdAt}</td><td><b>${r.name}</b><br><span style="font-size:0.75rem; color:var(--muted);">${r.phone}</span></td><td>${r.rewardIcon || '🎁'} ${r.rewardName}</td><td style="font-weight:800; color:var(--danger);">−${r.points} pt</td><td><button type="button" class="btn btn-danger btn-sm" onclick="deleteRedemptionFeed('${r.id}')">✕</button></td></tr>
+    `).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:14px;">Chưa có lịch sử đổi quà.</td></tr>`;
   }
-
-  window.switchMode = (mode) => {
-    const isCust = mode === 'customer';
-    document.getElementById('customerView').classList.toggle('hidden', !isCust);
-    document.getElementById('adminView').classList.toggle('hidden', isCust);
-    document.getElementById('btnExitAdmin').classList.toggle('hidden', isCust);
-  };
-  window.openAdminGate = () => {
-    if (isAdminAuthenticated) return window.switchMode('admin');
-    document.getElementById('pinInput').value = ''; document.getElementById('pinModal').classList.add('open');
-    setTimeout(() => document.getElementById('pinInput').focus(), 100);
-  };
-  window.closePinModal = () => document.getElementById('pinModal').classList.remove('open');
-  window.verifyPin = () => {
-    if (document.getElementById('pinInput').value.trim() === ADMIN_PASS) { isAdminAuthenticated = true; window.closePinModal(); window.switchMode('admin'); toast('Đã đăng nhập quyền Admin'); }
-    else toast('Sai mật khẩu quản trị!', true);
-  };
-  window.switchAdminTab = (tab, btn) => {
-    ['Pending', 'Wheel', 'Rewards', 'Customers'].forEach(t => document.getElementById('adminTab' + t).classList.add('hidden'));
-    document.getElementById('adminTab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('hidden');
-    btn.parentElement.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  };
-
-  let logoClicks = 0, logoTimer;
-  document.getElementById('brandLogoBtn').addEventListener('click', () => {
-    logoClicks++; clearTimeout(logoTimer);
-    if (logoClicks >= 5) { logoClicks = 0; window.openAdminGate(); }
-    else logoTimer = setTimeout(() => { logoClicks = 0; }, 1200);
-  });
 </script>
 </body>
 </html>
