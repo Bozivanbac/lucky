@@ -406,9 +406,6 @@
     .suggest-dropdown.open { display: block; }
     .suggest-item { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.84rem; }
     .suggest-item:hover { background: #ecfdf5; }
-    .pts-stepper-inline { display: inline-flex; align-items: center; gap: 4px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 2px; }
-    .pts-stepper-inline button { width: 24px; height: 24px; border: none; border-radius: 6px; background: var(--slate); color: #fff; font-weight: 800; cursor: pointer; font-size: 0.85rem; }
-    .pts-stepper-inline input { width: 44px; text-align: center; border: none; background: transparent; font-weight: 800; font-size: 0.84rem; color: var(--primary-dark); padding: 2px 0; }
 
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .admin-tab { background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
@@ -486,7 +483,7 @@
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.72); z-index: 1200; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 18px; padding: 22px; width: 100%; max-width: 400px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+    .modal { background: #fff; border-radius: 18px; padding: 22px; width: 100%; max-width: 400px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); max-height: 92vh; overflow-y: auto; }
     .toast-wrap { position: fixed; top: 14px; right: 14px; z-index: 1300; display: flex; flex-direction: column; gap: 8px; }
     .toast { background: var(--slate); color: #fff; padding: 11px 15px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; border-left: 4px solid var(--primary); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
     .toast.error { border-left-color: var(--danger); }
@@ -855,7 +852,7 @@
         </div>
 
         <div class="card">
-          <h3 style="font-size:1rem; margin-bottom:10px;">👥 Quản Lý Khách Hàng, Rank & Gắn Mác Vòng Quay</h3>
+          <h3 style="font-size:1rem; margin-bottom:10px;">👥 Quản Lý Khách Hàng, Rank & Tag</h3>
           <div class="admin-search-box">
             <input type="text" class="admin-search-input" id="adminCustSearchInput" placeholder="🔍 Tìm nhanh theo tên, biệt danh (có/không dấu) hoặc SĐT..." oninput="handleAdminCustSearch()" onfocus="handleAdminCustSearch()">
             <button type="button" class="admin-search-clear" id="adminCustSearchClear" onclick="clearAdminCustSearch()">✕</button>
@@ -869,7 +866,7 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>SĐT</th><th>Họ Tên / Biệt Danh</th><th>Vai Trò</th><th>Hạng (Rank)</th><th>Điểm Đổi</th><th>Lượt Quay</th><th>Thao Tác</th></tr></thead>
+              <thead><tr><th>SĐT</th><th>Họ Tên / Biệt Danh</th><th>Vai Trò</th><th>Hạng (Rank) & Tag</th><th>Điểm Đổi</th><th>Lượt Quay</th><th>Thao Tác</th></tr></thead>
               <tbody id="adminCustomerTable"></tbody>
             </table>
           </div>
@@ -1027,6 +1024,7 @@
       <div class="form-group"><label>Số điện thoại</label><input type="text" id="euPhone" disabled style="background:#f1f5f9; color:#64748b;"></div>
       <div class="form-group"><label>Họ và tên</label><input type="text" id="euName" required></div>
       <div class="form-group"><label>Biệt danh (hiển thị trên bảng điểm)</label><input type="text" id="euNickname" placeholder="Để trống nếu dùng họ tên"></div>
+      <div class="form-group"><label>Tag riêng (để trống = tự dùng Tag theo Rank)</label><input type="text" id="euCustomTag" placeholder="VD: Thánh Cà Khịa, Ông Hoàng Bỏ Nhỏ..."></div>
       <div class="grid-2">
         <div class="form-group">
           <label>Vai trò</label>
@@ -1153,6 +1151,14 @@
     return RANK_TIERS.find(t => p >= t.min) || RANK_TIERS[RANK_TIERS.length - 1];
   }
 
+  // Ưu tiên Tag riêng do Admin chỉnh, nếu để trống sẽ tự dùng Tag mặc định theo Rank
+  function getUserTag(u, tierObj) {
+    const custom = (u && u.customTag ? u.customTag : '').trim();
+    if (custom) return custom;
+    const t = tierObj || getTier(getRankPts(u));
+    return t.tag;
+  }
+
   async function pruneOldRecords(path, dataMap, maxRows = MAX_HISTORY_ROWS) {
     const entries = Object.entries(dataMap || {})
       .map(([id, item]) => ({ id, ts: item?.timestamp || 0 }))
@@ -1220,7 +1226,7 @@
     const q = normalizeVN(rawQuery);
     if (!q) return true;
     const phoneDigits = cleanPhone(rawQuery);
-    const haystack = normalizeVN(`${u.name || ''} ${u.nickname || ''} ${u.phone || ''}`);
+    const haystack = normalizeVN(`${u.name || ''} ${u.nickname || ''} ${u.customTag || ''} ${u.phone || ''}`);
     return haystack.includes(q) || (phoneDigits && cleanPhone(u.phone || u.uid || '').includes(phoneDigits));
   }
   function formatNowVN() { return new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }); }
@@ -1341,7 +1347,7 @@
       return showAuthErrorModal('Số điện thoại đã tồn tại', `SĐT <b>${rawPhone}</b> đã được đăng ký trước đó.<br>Vui lòng chuyển sang tab <b>Đăng nhập</b> và nhập mã PIN.`, 'loginPin');
     }
     const pinHash = await hashPin(pin, key);
-    await set(ref(db, 'badminton/users/' + key), { phone: rawPhone, name, nickname, role: selectedAuthRole, points: 0, lifetimePoints: 0, spinEligible: false, spinCount: 0, pinHash, lastUpdated: getTodayVN() });
+    await set(ref(db, 'badminton/users/' + key), { phone: rawPhone, name, nickname, customTag: '', role: selectedAuthRole, points: 0, lifetimePoints: 0, spinEligible: false, spinCount: 0, pinHash, lastUpdated: getTodayVN() });
     localStorage.setItem(SAVED_PHONE_KEY, rawPhone);
     currentPhone = key; currentRewardTab = 'own';
     document.getElementById('registerForm').reset();
@@ -1403,7 +1409,7 @@
   });
   onValue(ref(db, 'badminton/wheelWins'), snap => { wheelWinsMap = snap.val() || {}; renderAll(); });
 
-  /* =============== KHÁCH YÊU CẦU ĐỔI QUÀ (MODAL GIỮA MÀN HÌNH) =============== */
+  /* =============== KHÁCH BẤM ĐỔI QUÀ → TỰ TRỪ ĐIỂM NGAY (KHÔNG TRỪ RANK) =============== */
   window.requestRedeemReward = (rwId) => {
     const me = usersMap[currentPhone];
     const rw = rewardsMap[rwId];
@@ -1421,7 +1427,7 @@
     pendingRedeemRewardId = rwId;
     document.getElementById('rcmIcon').textContent = rw.icon || '🎁';
     document.getElementById('rcmTitle').textContent = 'Xác nhận đổi quà';
-    document.getElementById('rcmMessage').innerHTML = `Bạn muốn gửi yêu cầu đổi <b>${rw.name}</b><br>với giá <b style="color:var(--primary-dark);">${rw.points} pt</b>?<br><span style="font-size:0.78rem; color:var(--muted);">(Đổi quà không bị tụt hạng Rank)</span>`;
+    document.getElementById('rcmMessage').innerHTML = `Hệ thống sẽ <b>tạm trừ ${rw.points} pt</b> ngay để giữ quà <b>${rw.name}</b>.<br><span style="font-size:0.78rem; color:var(--muted);">(Không tụt hạng Rank • Nếu Admin từ chối, điểm sẽ tự hoàn lại.)</span>`;
     document.getElementById('redeemConfirmModal').classList.add('open');
   };
 
@@ -1437,6 +1443,15 @@
     const me = usersMap[currentPhone];
     const rw = rewardsMap[rwId];
     if (!me || !rw) return;
+    if ((me.points || 0) < rw.points) return showCenterAlert('Chưa đủ điểm', `Bạn cần <b>${rw.points} pt</b> (hiện có <b>${me.points || 0} pt</b>).`, '⚠️');
+
+    // Trừ tạm điểm đổi quà ngay (giữ nguyên điểm Rank)
+    const newPts = Math.round(((me.points || 0) - rw.points) * 10) / 10;
+    await update(ref(db, 'badminton/users/' + currentPhone), {
+      points: newPts,
+      lifetimePoints: getRankPts(me),
+      lastUpdated: getTodayVN()
+    });
 
     await push(ref(db, 'badminton/redeemRequests'), {
       uid: currentPhone,
@@ -1451,20 +1466,15 @@
       timestamp: Date.now()
     });
     pruneOldRecords('badminton/redeemRequests', redeemRequestsMap, MAX_HISTORY_ROWS);
-    showCenterAlert('Đã gửi yêu cầu đổi quà!', `Bạn vừa gửi yêu cầu đổi <b>${rw.name}</b>.<br>Vui lòng báo Admin tại quầy để duyệt & nhận quà nhé!`, '🎉');
+    showCenterAlert('Đã gửi yêu cầu đổi quà!', `Hệ thống đã tạm trừ <b>${rw.points} pt</b> (còn <b>${newPts} pt</b>).<br>Vui lòng báo Admin tại quầy để duyệt & nhận <b>${rw.name}</b>!`, '🎉');
   };
 
   window.approveRedeemRequest = async (reqId) => {
     const req = redeemRequestsMap[reqId];
     if (!req || req.status !== 'pending') return;
-    const u = usersMap[req.uid];
     const rw = rewardsMap[req.rewardId];
-    if (!u) return toast('Không tìm thấy tài khoản khách hàng!', true);
     if (rw && rw.limitStock && (rw.stock || 0) <= 0) return toast(`Quà "${req.rewardName}" đã hết hàng!`, true);
-    if ((u.points || 0) < req.points) return toast(`Khách không đủ điểm! Hiện có: ${u.points || 0} pt`, true);
 
-    const newPts = Math.round(((u.points || 0) - req.points) * 10) / 10;
-    await update(ref(db, 'badminton/users/' + req.uid), { points: newPts, lifetimePoints: getRankPts(u), lastUpdated: getTodayVN() });
     if (rw && rw.limitStock) {
       await update(ref(db, 'badminton/rewards/' + req.rewardId), { stock: Math.max(0, (rw.stock || 0) - 1) });
     }
@@ -1475,15 +1485,20 @@
     });
     pruneOldRecords('badminton/redemptions', redemptionsMap, MAX_HISTORY_ROWS);
     await update(ref(db, 'badminton/redeemRequests/' + reqId), { status: 'approved' });
-    toast(`Đã duyệt đổi "${req.rewardName}" cho ${req.name}. Còn ${newPts} pt (giữ nguyên Rank)`);
+    toast(`Đã duyệt đổi "${req.rewardName}" cho ${req.name}! (Điểm đã tạm trừ trước đó)`);
   };
 
   window.rejectRedeemRequest = async (reqId) => {
     const req = redeemRequestsMap[reqId];
-    if (!req) return;
-    if (!confirm(`Từ chối yêu cầu đổi "${req.rewardName}" của ${req.name}?`)) return;
+    if (!req || req.status !== 'pending') return;
+    if (!confirm(`Từ chối yêu cầu đổi "${req.rewardName}" và hoàn lại ${req.points} pt cho ${req.name}?`)) return;
+    const u = usersMap[req.uid];
+    if (u) {
+      const refundedPts = Math.round(((u.points || 0) + Number(req.points)) * 10) / 10;
+      await update(ref(db, 'badminton/users/' + req.uid), { points: refundedPts, lastUpdated: getTodayVN() });
+    }
     await update(ref(db, 'badminton/redeemRequests/' + reqId), { status: 'rejected' });
-    toast('Đã từ chối yêu cầu đổi quà.', true);
+    toast(`Đã từ chối & hoàn lại ${req.points} pt cho ${req.name}.`, true);
   };
 
   window.deleteRedemptionFeed = async (id) => {
@@ -2170,25 +2185,13 @@
     if (!e.target.closest('#redeemSearchInput') && !e.target.closest('#redeemSuggestList')) document.getElementById('redeemSuggestList')?.classList.remove('open');
   });
 
-  window.quickStepPoints = async (uid, delta) => {
-    const u = usersMap[uid]; if (!u) return;
-    const nextPts = Math.max(0, Math.round(((u.points || 0) + delta) * 10) / 10);
-    const nextRank = delta > 0 ? Math.round((getRankPts(u) + delta) * 10) / 10 : getRankPts(u);
-    await update(ref(db, 'badminton/users/' + uid), { points: nextPts, lifetimePoints: nextRank, lastUpdated: getTodayVN() });
-  };
-  window.quickSetPoints = async (uid, rawVal) => {
-    const u = usersMap[uid]; if (!u) return;
-    const val = parseFloat(rawVal); if (isNaN(val) || val < 0) return;
-    const nextPts = Math.round(val * 10) / 10;
-    await update(ref(db, 'badminton/users/' + uid), { points: nextPts, lifetimePoints: Math.max(getRankPts(u), nextPts), lastUpdated: getTodayVN() });
-    toast('Đã cập nhật điểm!');
-  };
   window.openEditUserModal = (uid) => {
     const u = usersMap[uid]; if (!u) return;
     document.getElementById('euUid').value = uid;
     document.getElementById('euPhone').value = u.phone || uid;
     document.getElementById('euName').value = u.name || '';
     document.getElementById('euNickname').value = u.nickname || '';
+    document.getElementById('euCustomTag').value = u.customTag || '';
     document.getElementById('euRole').value = u.role || 'guest';
     document.getElementById('euPoints').value = u.points || 0;
     document.getElementById('euRankPoints').value = getRankPts(u);
@@ -2207,12 +2210,13 @@
     await update(ref(db, 'badminton/users/' + uid), {
       name: document.getElementById('euName').value.trim(),
       nickname: document.getElementById('euNickname').value.trim(),
+      customTag: document.getElementById('euCustomTag').value.trim(),
       role: document.getElementById('euRole').value,
       points: ptsVal,
       lifetimePoints: rankVal,
       spinEligible, spinCount
     });
-    window.closeEditUserModal(); toast('Đã cập nhật thông tin tài khoản!');
+    window.closeEditUserModal(); toast('Đã cập nhật thông tin & Tag tài khoản!');
   });
   window.resetUserPin = async (uid) => {
     const u = usersMap[uid]; if (!u) return;
@@ -2284,7 +2288,8 @@
     const slot = (u, rank, medal) => {
       if (!u) return `<div class="podium-slot" style="opacity:0.45;"><div class="podium-medal">${medal}</div><div class="podium-name">—</div></div>`;
       const t = getTier(u.rankPts);
-      return `<div class="podium-slot rank-${rank}"><div class="podium-medal">${medal}</div><div class="podium-name">${getDisplayName(u)}</div><div class="podium-tag">${t.tag}</div><div class="podium-pts">${u.rankPts} pt</div><div class="podium-role">${t.badge}</div></div>`;
+      const tagText = getUserTag(u, t);
+      return `<div class="podium-slot rank-${rank}"><div class="podium-medal">${medal}</div><div class="podium-name">${getDisplayName(u)}</div><div class="podium-tag">${tagText}</div><div class="podium-pts">${u.rankPts} pt</div><div class="podium-role">${t.badge}</div></div>`;
     };
     podium.innerHTML = `${slot(uArr[1], 2, '🥈')}${slot(uArr[0], 1, '👑')}${slot(uArr[2], 3, '🥉')}`;
     const rest = uArr.slice(3, 10);
@@ -2292,7 +2297,8 @@
     document.getElementById('leaderboardRest').innerHTML = rest.map((u, idx) => {
       const rank = idx + 4, isTop5 = rank <= 5;
       const t = getTier(u.rankPts);
-      return `<div class="lb-row ${isTop5 ? 'top5' : ''}"><div style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><span class="lb-rank-badge">#${rank}</span>${getDisplayName(u)}<span class="lb-rank-tag ${t.cls}">${t.tag}</span></div><div style="font-weight:800; color:var(--primary-dark); white-space:nowrap;">${u.rankPts} pt</div></div>`;
+      const tagText = getUserTag(u, t);
+      return `<div class="lb-row ${isTop5 ? 'top5' : ''}"><div style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><span class="lb-rank-badge">#${rank}</span>${getDisplayName(u)}<span class="lb-rank-tag ${t.cls}">${tagText}</span></div><div style="font-weight:800; color:var(--primary-dark); white-space:nowrap;">${u.rankPts} pt</div></div>`;
     }).join('');
   }
 
@@ -2328,11 +2334,9 @@
       const mediaHtml = r.imageUrl ? `<img src="${r.imageUrl}" alt="${r.name}">` : `<div class="rw-emoji-fallback">${r.icon || '🎁'}</div>`;
       const tileCls = isOutOfStock ? 'locked' : (unlocked ? (isTopTier ? 'vip-unlocked' : 'unlocked') : 'locked');
       const stockPill = r.limitStock ? `<div style="font-size:0.65rem; font-weight:800; color:${isOutOfStock ? '#b91c1c' : '#0369a1'}; margin-top:3px;">${isOutOfStock ? '🚫 Hết quà' : `📦 Còn ${r.stock} suất`}</div>` : '';
-      const actionBtn = unlocked
-        ? (hasPending
-            ? `<button type="button" class="btn btn-secondary btn-sm btn-block" style="margin-top:6px;" disabled>⏳ Đang chờ duyệt</button>`
-            : `<button type="button" class="btn btn-primary btn-sm btn-block" style="margin-top:6px;" onclick="requestRedeemReward('${r.id}')">🎁 Yêu cầu đổi</button>`)
-        : '';
+      const actionBtn = hasPending
+        ? `<button type="button" class="btn btn-secondary btn-sm btn-block" style="margin-top:6px;" disabled>⏳ Đang chờ duyệt</button>`
+        : (unlocked ? `<button type="button" class="btn btn-primary btn-sm btn-block" style="margin-top:6px;" onclick="requestRedeemReward('${r.id}')">🎁 Yêu cầu đổi</button>` : '');
 
       return `<div class="rw-tile ${tileCls}">
         <div class="rw-img-wrap">
@@ -2340,13 +2344,13 @@
           ${isTopTier ? '<span class="rw-vip-badge">💎 Top Tier</span>' : ''}
           <span class="rw-pts-badge">${r.points} pt</span>
           ${isOutOfStock ? `<div class="rw-lock-overlay"><div class="rw-lock-icon">🚫</div><div class="rw-lock-text">Đã hết quà</div></div>`
-            : (!unlocked ? `<div class="rw-lock-overlay"><div class="rw-lock-icon">🔒</div><div class="rw-lock-text">${isTopTier && myRankPts < TOP_TIER_MIN_POINTS ? 'Cần Kim Cương' : `Thiếu ${lack} pt`}</div></div>` : '')}
+            : (!unlocked && !hasPending ? `<div class="rw-lock-overlay"><div class="rw-lock-icon">🔒</div><div class="rw-lock-text">${isTopTier && myRankPts < TOP_TIER_MIN_POINTS ? 'Cần Kim Cương' : `Thiếu ${lack} pt`}</div></div>` : '')}
         </div>
         <div class="rw-body">
           <div><div class="rw-title">${r.name}</div>${r.desc ? `<div class="rw-desc">${r.desc}</div>` : ''}${stockPill}</div>
           <div>
             <div class="rw-foot ${isOutOfStock ? 'lack' : (unlocked ? (isTopTier ? 'vip' : 'ok') : 'lack')}">
-              ${isOutOfStock ? 'Đã hết số lượng' : (unlocked ? (isTopTier ? '✨ Mở khóa Kim Cương' : '✅ Đủ điểm đổi') : (isTopTier && myRankPts < TOP_TIER_MIN_POINTS ? '🔒 Cần Rank Kim Cương (≥100)' : `Cần thêm ${lack} pt`))}
+              ${isOutOfStock ? 'Đã hết số lượng' : (hasPending ? '⏳ Đã tạm trừ điểm — chờ duyệt' : (unlocked ? (isTopTier ? '✨ Mở khóa Kim Cương' : '✅ Đủ điểm đổi') : (isTopTier && myRankPts < TOP_TIER_MIN_POINTS ? '🔒 Cần Rank Kim Cương (≥100)' : `Cần thêm ${lack} pt`)))}
             </div>
             ${actionBtn}
           </div>
@@ -2384,21 +2388,16 @@
     tbody.innerHTML = filtered.length ? filtered.map(u => {
       const hasSpin = u.spinEligible && (u.spinCount || 0) > 0;
       const rTier = getTier(u.rankPts);
+      const tagText = getUserTag(u, rTier);
       return `<tr>
         <td><b>${u.phone || u.uid}</b></td>
         <td><b>${u.name}</b>${u.nickname ? `<br><span style="font-size:0.76rem; color:var(--primary-dark);">Biệt danh: ${u.nickname}</span>` : ''}</td>
         <td><span class="pill ${u.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${u.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}</span></td>
         <td style="white-space:nowrap;">
           <span class="pill pill-vip">${rTier.badge}</span>
-          <div style="font-size:0.7rem; color:#475569; margin-top:2px;"><b>${rTier.tag}</b> • ${u.rankPts} pt</div>
+          <div style="font-size:0.7rem; color:#475569; margin-top:2px;"><b>${tagText}</b>${u.customTag ? ' <span style="color:#059669;">(tùy chỉnh)</span>' : ''} • ${u.rankPts} pt</div>
         </td>
-        <td>
-          <div class="pts-stepper-inline">
-            <button type="button" onclick="quickStepPoints('${u.uid}', -1)">−</button>
-            <input type="number" step="0.5" value="${u.points || 0}" onchange="quickSetPoints('${u.uid}', this.value)">
-            <button type="button" onclick="quickStepPoints('${u.uid}', 1)">+</button>
-          </div>
-        </td>
+        <td style="white-space:nowrap;"><b style="color:var(--primary-dark); font-size:0.95rem;">${u.points || 0} pt</b></td>
         <td style="white-space:nowrap;">
           <span class="pill ${hasSpin ? 'pill-spin' : ''}" style="${hasSpin ? '' : 'background:#f1f5f9;color:#64748b;'}">🎟️ ${u.spinCount || 0}</span>
           <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px;" onclick="quickAddSpin('${u.uid}', 1)">+1</button>
@@ -2443,7 +2442,7 @@
       document.getElementById('vipTierBadge').textContent = tier.badge;
       document.getElementById('vipName').textContent = getDisplayName(me);
       const tagEl = document.getElementById('vipRankTag');
-      tagEl.textContent = tier.tag;
+      tagEl.textContent = getUserTag(me, tier);
       tagEl.className = `vip-rank-tag ${tier.cls}`;
       document.getElementById('vipMeta').textContent = `${me.phone || currentPhone} • ${me.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'} • Rank: ${rankPts} pt`;
       document.getElementById('vipPoints').textContent = pts;
@@ -2514,8 +2513,8 @@
         <td><span style="font-size:0.76rem; color:var(--muted);">${r.createdAt}</span></td>
         <td><b>${r.name}</b><br><span style="font-size:0.75rem; color:var(--muted);">${r.phone}</span></td>
         <td><b>${r.rewardIcon || '🎁'} ${r.rewardName}</b></td>
-        <td style="font-weight:800; color:var(--danger);">−${r.points} pt</td>
-        <td style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="approveRedeemRequest('${r.id}')">✓ Duyệt đổi</button> <button class="btn btn-danger btn-sm" onclick="rejectRedeemRequest('${r.id}')">Từ chối</button></td>
+        <td style="font-weight:800; color:var(--danger);">−${r.points} pt<div style="font-size:0.68rem; color:var(--muted);">(đã tạm trừ)</div></td>
+        <td style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="approveRedeemRequest('${r.id}')">✓ Duyệt đổi</button> <button class="btn btn-danger btn-sm" onclick="rejectRedeemRequest('${r.id}')">Từ chối & Hoàn điểm</button></td>
       </tr>
     `).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:14px;">Chưa có yêu cầu đổi quà nào chờ duyệt.</td></tr>`;
 
