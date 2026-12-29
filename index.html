@@ -25,60 +25,33 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     html { overflow-x: hidden; }
-    body {
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-      background-color: #020617;
-    }
+    body { color: var(--text); min-height: 100vh; overflow-x: hidden; background-color: #020617; }
     body:not(.intro-active) {
       background-color: #0b2239;
-      background-image:
-        linear-gradient(rgba(7, 23, 40, 0.50), rgba(7, 23, 40, 0.60)),
-        url('./logo.jpg');
+      background-image: linear-gradient(rgba(7, 23, 40, 0.50), rgba(7, 23, 40, 0.60)), url('./logo.jpg');
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
       background-attachment: fixed;
     }
-    body.intro-active {
-      overflow: hidden !important;
-      height: 100dvh !important;
-      touch-action: none;
-      background: #020617 !important;
-    }
+    body.intro-active { overflow: hidden !important; height: 100dvh !important; touch-action: none; background: #020617 !important; }
     .hidden { display: none !important; }
 
-    /* ================= 1. INTRO ẢNH ĐỘNG WEBP (8.19 GIÂY) ================= */
+    /* 1. INTRO WEBP (8.19 GIÂY) */
     #introScreen {
-      position: fixed; inset: 0; z-index: 1000;
-      width: 100%; height: 100dvh;
-      background: #020617;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      overflow: hidden;
+      position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100dvh; background: #020617;
+      display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
-    #introScreen.fade-out {
-      opacity: 0;
-      transform: scale(1.03);
-      pointer-events: none;
-    }
+    #introScreen.fade-out { opacity: 0; transform: scale(1.03); pointer-events: none; }
     #introMedia {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      z-index: 1;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-      transform: translateZ(0);
-      will-change: transform;
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+      pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+      transform: translateZ(0); will-change: transform;
     }
     .intro-overlay {
-      position: absolute; inset: 0; z-index: 2;
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
       background: linear-gradient(180deg, rgba(2,6,23,0) 0%, rgba(2,6,23,0) 58%, rgba(2,6,23,0.72) 86%, rgba(2,6,23,0.92) 100%);
-      pointer-events: none;
     }
     .intro-content {
       position: relative; z-index: 3; padding: 32px 24px max(44px, env(safe-area-inset-bottom));
@@ -88,175 +61,117 @@
       display: inline-flex; align-items: center; gap: 6px;
       background: rgba(16,185,129,0.22); border: 1px solid rgba(52,211,153,0.45);
       color: #6ee7b7; padding: 5px 14px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-      margin-bottom: 14px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 14px;
     }
     .intro-title { font-size: 2rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 10px; }
     .intro-title span { color: var(--neon); }
     .intro-sub { font-size: 0.94rem; color: #cbd5e1; margin-bottom: 18px; line-height: 1.45; }
-
-    .intro-progress-wrap {
-      width: 100%; height: 4px; background: rgba(255,255,255,0.22);
-      border-radius: 999px; overflow: hidden; margin-bottom: 16px;
-    }
+    .intro-progress-wrap { width: 100%; height: 4px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
     .intro-progress-bar {
-      height: 100%; width: 100%;
-      background: linear-gradient(90deg, #10b981, #34d399, #fde047);
-      border-radius: 999px;
-      transform-origin: left center;
-      transform: scaleX(0);
-      will-change: transform;
+      height: 100%; width: 100%; background: linear-gradient(90deg, #10b981, #34d399, #fde047);
+      border-radius: 999px; transform-origin: left center; transform: scaleX(0); will-change: transform;
     }
-    .intro-progress-bar.intro-playing {
-      animation: introLoadBar 8.19s linear forwards;
-    }
-    @keyframes introLoadBar {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-
+    .intro-progress-bar.intro-playing { animation: introLoadBar 8.19s linear forwards; }
+    @keyframes introLoadBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     .btn-intro-start {
       width: 100%; padding: 15px 24px; border: none; border-radius: 14px;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: white; font-size: 1.05rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 10px 28px rgba(16,185,129,0.45);
-      transition: transform 0.15s;
+      background: linear-gradient(135deg, #10b981, #059669); color: white;
+      font-size: 1.05rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(16,185,129,0.45); transition: transform 0.15s;
     }
     .btn-intro-start:active { transform: scale(0.98); }
 
-    /* ================= 2. GLASSMORPHISM LOGIN/REGISTER (2 TAB + PIN) ================= */
+    /* 2. LOGIN / REGISTER */
     #authScreen {
-      position: fixed; inset: 0; z-index: 900;
-      background-color: #0b2239;
-      background-image:
-        linear-gradient(145deg, rgba(2,6,23,0.68) 0%, rgba(15,23,42,0.72) 55%, rgba(6,78,59,0.64) 100%),
-        url('./logo.jpg');
-      background-position: center center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      display: flex; align-items: center; justify-content: center; padding: 20px;
-      overflow-y: auto;
+      position: fixed; inset: 0; z-index: 900; background-color: #0b2239;
+      background-image: linear-gradient(145deg, rgba(2,6,23,0.68) 0%, rgba(15,23,42,0.72) 55%, rgba(6,78,59,0.64) 100%), url('./logo.jpg');
+      background-position: center center; background-size: cover; background-repeat: no-repeat;
+      display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
     }
     .glass-card {
-      width: 100%; max-width: 420px;
-      background: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 22px; padding: 26px 22px; color: #fff;
+      width: 100%; max-width: 420px; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 22px; padding: 26px 22px; color: #fff;
       box-shadow: 0 24px 60px rgba(0,0,0,0.48);
     }
     .auth-logo { text-align: center; margin-bottom: 16px; }
     .auth-logo .icon {
-      width: 52px; height: 52px; margin: 0 auto 8px;
-      background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.5);
-      border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem;
+      width: 52px; height: 52px; margin: 0 auto 8px; background: rgba(16,185,129,0.2);
+      border: 1px solid rgba(52,211,153,0.5); border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.7rem;
     }
     .auth-logo h2 { font-size: 1.3rem; font-weight: 800; }
     .auth-logo p { font-size: 0.82rem; color: #94a3b8; margin-top: 3px; }
-
     .auth-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: rgba(255,255,255,0.08); padding: 4px; border-radius: 12px;
-      margin-bottom: 16px;
+      background: rgba(255,255,255,0.08); padding: 4px; border-radius: 12px; margin-bottom: 16px;
     }
     .auth-tab {
-      border: none; background: transparent; color: #cbd5e1;
-      padding: 9px 8px; border-radius: 9px; font-size: 0.88rem; font-weight: 700;
-      cursor: pointer; transition: 0.2s;
+      border: none; background: transparent; color: #cbd5e1; padding: 9px 8px;
+      border-radius: 9px; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
-    .auth-tab.active {
-      background: var(--primary); color: #fff;
-      box-shadow: 0 4px 12px rgba(16,185,129,0.35);
-    }
-
+    .auth-tab.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(16,185,129,0.35); }
     .glass-group { margin-bottom: 12px; }
     .glass-group label { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 600; color: #cbd5e1; margin-bottom: 5px; }
     .glass-input {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.55);
-      color: #fff; font-size: 0.96rem; outline: none;
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(15,23,42,0.55); color: #fff; font-size: 0.96rem; outline: none;
     }
     .glass-input::placeholder { color: #64748b; }
     .glass-input:focus { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(16,185,129,0.25); }
-    .glass-link-btn {
-      background: none; border: none; color: #6ee7b7; font-size: 0.76rem; font-weight: 700;
-      cursor: pointer; text-decoration: underline; padding: 0;
-    }
-    .auth-note {
-      font-size: 0.75rem; color: #94a3b8; text-align: center; margin-top: 10px; line-height: 1.4;
-    }
-
+    .glass-link-btn { background: none; border: none; color: #6ee7b7; font-size: 0.76rem; font-weight: 700; cursor: pointer; text-decoration: underline; padding: 0; }
+    .auth-note { font-size: 0.75rem; color: #94a3b8; text-align: center; margin-top: 10px; line-height: 1.4; }
     .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .role-card {
       padding: 12px 10px; border-radius: 12px; text-align: center; cursor: pointer;
-      background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.14);
-      color: #cbd5e1; transition: 0.2s;
+      background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.14); color: #cbd5e1; transition: 0.2s;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     }
-    .role-card.active {
-      background: rgba(16,185,129,0.22); border-color: var(--neon); color: #fff;
-    }
+    .role-card.active { background: rgba(16,185,129,0.22); border-color: var(--neon); color: #fff; }
     .role-card .r-icon { font-size: 1.35rem; }
     .role-card .r-name { font-size: 0.88rem; font-weight: 700; }
 
-    /* ================= 3. MAIN APP ================= */
+    /* 3. MAIN APP */
     .topbar {
       background-color: rgba(10, 25, 47, 0.72);
-      background-image:
-        linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.78)),
-        url('./logo.jpg');
-      background-position: center center;
-      background-size: cover;
-      backdrop-filter: blur(12px);
+      background-image: linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.78)), url('./logo.jpg');
+      background-position: center center; background-size: cover; backdrop-filter: blur(12px);
       color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 50;
-      border-bottom: 1px solid rgba(255,255,255,0.14);
-      box-shadow: 0 4px 16px rgba(2,6,23,0.35);
+      border-bottom: 1px solid rgba(255,255,255,0.14); box-shadow: 0 4px 16px rgba(2,6,23,0.35);
     }
     .topbar-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
     .brand-icon {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.4);
-      display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+      width: 38px; height: 38px; border-radius: 10px; background: rgba(16,185,129,0.2);
+      border: 1px solid rgba(52,211,153,0.4); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
     }
     .brand h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.1; }
-
     .top-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
     .btn-top {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
-      color: #fff; padding: 7px 10px; border-radius: 9px; font-size: 0.76rem; font-weight: 700;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); color: #fff;
+      padding: 7px 10px; border-radius: 9px; font-size: 0.76rem; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
-
     .container { max-width: 960px; margin: 0 auto; padding: 16px 14px 64px; }
 
-    /* GLOBAL REDEMPTION FEED (KHÔNG KÈM NGÀY GIỜ, KHÔNG LỘ SĐT) */
+    /* GLOBAL FEED */
     .global-feed {
       background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(10px);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; color: #f8fafc;
+      border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; color: #f8fafc;
     }
     .global-feed-title {
-      font-size: 0.72rem; font-weight: 800; color: #fde047;
-      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;
-      display: flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 800; color: #fde047; text-transform: uppercase; letter-spacing: 0.04em;
+      margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
     }
-    .global-feed-list {
-      display: flex; flex-direction: column; gap: 4px; max-height: 92px; overflow-y: auto;
-    }
-    .global-feed-item {
-      font-size: 0.82rem; line-height: 1.35; color: #e2e8f0;
-    }
+    .global-feed-list { display: flex; flex-direction: column; gap: 4px; max-height: 92px; overflow-y: auto; }
+    .global-feed-item { font-size: 0.82rem; line-height: 1.35; color: #e2e8f0; }
     .global-feed-item b { color: #6ee7b7; }
     .global-feed-item .rw-hl { color: #fde68a; font-weight: 700; }
 
-    /* VIP MEMBER CARD */
+    /* VIP CARD */
     .vip-card {
       background: linear-gradient(135deg, rgba(15,23,42,0.90) 0%, rgba(6,95,70,0.90) 58%, rgba(4,120,87,0.90) 100%);
-      backdrop-filter: blur(12px);
-      border-radius: 20px; padding: 20px; color: #fff; position: relative; overflow: hidden;
-      box-shadow: 0 12px 30px rgba(6, 78, 59, 0.42);
-      margin-bottom: 16px; border: 1px solid rgba(52,211,153,0.35);
+      backdrop-filter: blur(12px); border-radius: 20px; padding: 20px; color: #fff; position: relative; overflow: hidden;
+      box-shadow: 0 12px 30px rgba(6, 78, 59, 0.42); margin-bottom: 16px; border: 1px solid rgba(52,211,153,0.35);
     }
     .vip-card::before {
       content: ""; position: absolute; right: -30px; top: -40px; width: 160px; height: 160px;
@@ -264,13 +179,17 @@
     }
     .vip-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2; }
     .vip-tier {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: rgba(251,191,36,0.2); border: 1px solid rgba(251,191,36,0.5);
-      color: #fde68a; font-size: 0.72rem; font-weight: 800; padding: 3px 10px;
-      border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em;
+      display: inline-flex; align-items: center; gap: 5px; background: rgba(251,191,36,0.2);
+      border: 1px solid rgba(251,191,36,0.5); color: #fde68a; font-size: 0.72rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em;
     }
     .vip-name { font-size: 1.3rem; font-weight: 800; margin-top: 8px; }
     .vip-meta { font-size: 0.8rem; color: #a7f3d0; margin-top: 2px; }
+    .vip-spin-badge {
+      display: inline-flex; align-items: center; gap: 4px; margin-top: 6px;
+      background: rgba(239,68,68,0.25); border: 1px solid rgba(248,113,113,0.65);
+      color: #fecaca; font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+    }
     .vip-points-box { text-align: right; }
     .vip-points-num { font-size: 2.3rem; font-weight: 900; line-height: 1; color: #fef08a; }
     .vip-points-label { font-size: 0.74rem; color: #a7f3d0; font-weight: 600; margin-top: 2px; }
@@ -279,65 +198,66 @@
     .vip-prog-track { height: 8px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; }
     .vip-prog-fill { height: 100%; background: linear-gradient(90deg, #34d399, #fde047); border-radius: 999px; transition: width 0.35s; }
 
-    /* ONE-TAP CHECKIN CTA */
+    /* CHECKIN & LUCKY WHEEL CTA */
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 8px 24px rgba(249,115,22,0.45); }
       50% { box-shadow: 0 10px 34px rgba(249,115,22,0.78); }
     }
+    @keyframes pulseWheel {
+      0%, 100% { box-shadow: 0 8px 24px rgba(220,38,38,0.45); }
+      50% { box-shadow: 0 10px 34px rgba(250,204,21,0.75); }
+    }
     .btn-checkin-hero {
       width: 100%; padding: 16px 20px; border: none; border-radius: 16px;
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      color: #fff; font-size: 1.08rem; font-weight: 900; letter-spacing: 0.01em;
+      background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; font-size: 1.08rem; font-weight: 900;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
       animation: pulseGlow 2.4s infinite; margin-bottom: 10px; transition: transform 0.15s;
     }
     .btn-checkin-hero:active { transform: scale(0.98); }
+    .btn-wheel-hero {
+      width: 100%; padding: 14px 18px; border: 2px solid #fde047; border-radius: 16px;
+      background: linear-gradient(135deg, #b91c1c, #dc2626, #ea580c); color: #fef08a;
+      font-size: 1rem; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      animation: pulseWheel 2.2s infinite; margin-bottom: 10px; transition: transform 0.15s;
+    }
+    .btn-wheel-hero:active { transform: scale(0.98); }
+    .wheel-cta-tag {
+      background: #fef08a; color: #7f1d1d; font-size: 0.72rem; font-weight: 900;
+      padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
     .latest-status-bar {
-      background: var(--card); backdrop-filter: blur(10px);
-      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 12px;
       padding: 10px 14px; font-size: 0.82rem; color: var(--muted);
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 18px;
     }
 
-    /* Section Headers & Cards */
     .section-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 10px; }
     .section-head h3 { font-size: 1.04rem; font-weight: 800; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.45); }
     .section-head span { font-size: 0.76rem; color: #e2e8f0; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
-
     .card {
-      background: var(--card); backdrop-filter: blur(12px);
-      border-radius: var(--radius); padding: 16px;
+      background: var(--card); backdrop-filter: blur(12px); border-radius: var(--radius); padding: 16px;
       border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(15,23,42,0.16); margin-bottom: 14px;
     }
 
-    /* LEADERBOARD TABS & PODIUM (TOP 1-10, NỔI BẬT TOP 5+) */
+    /* LEADERBOARD */
     .lb-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
     .lb-tab {
-      flex: 1; border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(15,23,42,0.68); color: #e2e8f0; backdrop-filter: blur(10px);
-      padding: 9px 12px; border-radius: 12px; font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; transition: 0.2s;
+      flex: 1; border: 1px solid rgba(255,255,255,0.28); background: rgba(15,23,42,0.68); color: #e2e8f0;
+      backdrop-filter: blur(10px); padding: 9px 12px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
     .lb-tab.active {
       background: linear-gradient(135deg, #10b981, #059669); border-color: #34d399; color: #fff;
       box-shadow: 0 4px 12px rgba(16,185,129,0.45);
     }
-    .podium {
-      display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 8px; align-items: end;
-      margin-bottom: 12px;
-    }
+    .podium { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 8px; align-items: end; margin-bottom: 12px; }
     .podium-slot {
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
-      border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 8px; text-align: center; position: relative;
-      box-shadow: 0 6px 18px rgba(15,23,42,0.16);
-      min-width: 0;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 8px; text-align: center; box-shadow: 0 6px 18px rgba(15,23,42,0.16); min-width: 0;
     }
     .podium-slot.rank-1 {
       background: linear-gradient(180deg, rgba(254,252,232,0.96) 0%, rgba(255,255,255,0.96) 100%);
-      border: 2px solid #facc15; padding-top: 18px; padding-bottom: 16px;
-      box-shadow: 0 10px 26px rgba(250,204,21,0.32);
+      border: 2px solid #facc15; padding-top: 18px; padding-bottom: 16px; box-shadow: 0 10px 26px rgba(250,204,21,0.32);
     }
     .podium-slot.rank-2 { border: 2px solid #cbd5e1; }
     .podium-slot.rank-3 { border: 2px solid #fdba74; }
@@ -345,92 +265,58 @@
     .podium-name { font-size: 0.84rem; font-weight: 800; color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .podium-pts { font-size: 0.9rem; font-weight: 900; color: var(--primary-dark); margin-top: 3px; }
     .podium-role { font-size: 0.68rem; color: var(--muted); }
-
     .lb-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 9px 10px; border-radius: 10px; margin-bottom: 6px;
-      font-size: 0.86rem; background: #f8fafc; border: 1px solid transparent;
+      display: flex; justify-content: space-between; align-items: center; padding: 9px 10px;
+      border-radius: 10px; margin-bottom: 6px; font-size: 0.86rem; background: #f8fafc; border: 1px solid transparent;
     }
     .lb-row:last-child { margin-bottom: 0; }
     .lb-row.top5 {
       background: linear-gradient(90deg, rgba(236,253,245,0.96), rgba(254,252,232,0.85));
-      border: 1.5px solid #34d399;
-      box-shadow: 0 3px 10px rgba(16,185,129,0.12);
-      font-weight: 700;
+      border: 1.5px solid #34d399; box-shadow: 0 3px 10px rgba(16,185,129,0.12); font-weight: 700;
     }
     .lb-rank-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 28px; height: 22px; border-radius: 6px; font-size: 0.76rem; font-weight: 800;
-      margin-right: 8px; background: #e2e8f0; color: #475569;
+      display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 22px;
+      border-radius: 6px; font-size: 0.76rem; font-weight: 800; margin-right: 8px; background: #e2e8f0; color: #475569;
     }
     .lb-row.top5 .lb-rank-badge { background: var(--primary); color: #fff; }
 
-    /* REWARD TABS & IMAGE GRID */
-    .reward-tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    }
+    /* REWARDS */
+    .reward-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .reward-tabs::-webkit-scrollbar { display: none; }
     .reward-tab {
-      flex-shrink: 0; border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(15,23,42,0.68); color: #e2e8f0; backdrop-filter: blur(10px);
-      padding: 7px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-      cursor: pointer; transition: 0.2s; white-space: nowrap;
+      flex-shrink: 0; border: 1px solid rgba(255,255,255,0.28); background: rgba(15,23,42,0.68); color: #e2e8f0;
+      backdrop-filter: blur(10px); padding: 7px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .reward-tab.active {
-      background: var(--primary); border-color: var(--primary); color: #fff;
-      box-shadow: 0 4px 12px rgba(16,185,129,0.45);
-    }
-    .reward-tab.vip-tab.active {
-      background: linear-gradient(135deg, #f59e0b, #eab308); border-color: #fde047; color: #0f172a;
-      box-shadow: 0 4px 14px rgba(234,179,8,0.5);
-    }
-
-    .reward-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
-      width: 100%;
-    }
-    @media (min-width: 640px) {
-      .reward-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    }
+    .reward-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(16,185,129,0.45); }
+    .reward-tab.vip-tab.active { background: linear-gradient(135deg, #f59e0b, #eab308); border-color: #fde047; color: #0f172a; }
+    .reward-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+    @media (min-width: 640px) { .reward-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
     .rw-tile {
-      min-width: 0;
-      background: var(--card); border-radius: 14px; overflow: hidden;
-      border: 2px solid var(--border); box-shadow: 0 6px 16px rgba(15,23,42,0.16);
-      display: flex; flex-direction: column; transition: transform 0.15s;
+      min-width: 0; background: var(--card); border-radius: 14px; overflow: hidden; border: 2px solid var(--border);
+      box-shadow: 0 6px 16px rgba(15,23,42,0.16); display: flex; flex-direction: column;
     }
     .rw-tile.unlocked { border-color: var(--primary); }
     .rw-tile.vip-unlocked { border-color: #facc15; box-shadow: 0 8px 24px rgba(250,204,21,0.35); }
     .rw-img-wrap {
-      position: relative; width: 100%; aspect-ratio: 4 / 3;
-      background: linear-gradient(135deg, #e2e8f0, #f8fafc);
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden;
+      position: relative; width: 100%; aspect-ratio: 4 / 3; background: linear-gradient(135deg, #e2e8f0, #f8fafc);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .rw-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.25s; }
     .rw-img-wrap .rw-emoji-fallback { font-size: 2.6rem; }
-    .rw-tile.locked .rw-img-wrap img,
-    .rw-tile.locked .rw-img-wrap .rw-emoji-fallback {
-      filter: blur(4px) grayscale(65%) brightness(0.75);
-      transform: scale(1.06);
-    }
+    .rw-tile.locked .rw-img-wrap img, .rw-tile.locked .rw-img-wrap .rw-emoji-fallback { filter: blur(4px) grayscale(65%) brightness(0.75); transform: scale(1.06); }
     .rw-lock-overlay {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: rgba(15, 23, 42, 0.38); color: #fff; text-align: center; padding: 6px;
     }
-    .rw-lock-icon { font-size: 1.5rem; margin-bottom: 2px; text-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+    .rw-lock-icon { font-size: 1.5rem; margin-bottom: 2px; }
     .rw-lock-text { font-size: 0.66rem; font-weight: 800; background: rgba(15,23,42,0.75); padding: 2px 7px; border-radius: 999px; }
     .rw-pts-badge {
-      position: absolute; top: 6px; right: 6px; z-index: 2;
-      background: rgba(15,23,42,0.82); color: #fef08a; font-size: 0.68rem; font-weight: 900;
-      padding: 2px 7px; border-radius: 999px;
+      position: absolute; top: 6px; right: 6px; z-index: 2; background: rgba(15,23,42,0.82); color: #fef08a;
+      font-size: 0.68rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
     }
     .rw-vip-badge {
-      position: absolute; top: 6px; left: 6px; z-index: 2;
-      background: linear-gradient(135deg, #f59e0b, #eab308); color: #0f172a;
-      font-size: 0.6rem; font-weight: 900; padding: 2px 6px; border-radius: 999px;
-      text-transform: uppercase;
+      position: absolute; top: 6px; left: 6px; z-index: 2; background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #0f172a; font-size: 0.6rem; font-weight: 900; padding: 2px 6px; border-radius: 999px; text-transform: uppercase;
     }
     .rw-body { padding: 8px 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
     .rw-title { font-size: 0.82rem; font-weight: 800; color: var(--slate); line-height: 1.25; overflow-wrap: break-word; }
@@ -440,14 +326,10 @@
     .rw-foot.lack { color: var(--accent-dark); }
     .rw-foot.vip { color: #b45309; }
 
-    /* History List */
-    .history-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 4px; border-bottom: 1px solid var(--border); font-size: 0.84rem;
-    }
+    .history-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 4px; border-bottom: 1px solid var(--border); font-size: 0.84rem; }
     .history-item:last-child { border-bottom: none; }
 
-    /* Tables & Pills */
+    /* TABLES, PILLS, BUTTONS */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; min-width: 600px; }
     th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
@@ -455,30 +337,19 @@
     .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
     .pill-leader { background: #fef3c7; color: #b45309; }
     .pill-guest { background: #e0f2fe; color: #0369a1; }
-    .pill-both { background: #f3e8ff; color: #7e22ce; }
     .pill-vip { background: #fef08a; color: #854d0e; }
     .pill-pending { background: #fef9c3; color: #a16207; }
     .pill-approved { background: #dcfce7; color: #15803d; }
     .pill-rejected { background: #fee2e2; color: #b91c1c; }
+    .pill-stock { background: #e0f2fe; color: #0369a1; }
+    .pill-out { background: #fee2e2; color: #b91c1c; }
+    .pill-spin { background: #fee2e2; color: #b91c1c; }
 
-    .face-thumb {
-      width: 52px; height: 52px; border-radius: 10px; object-fit: cover;
-      border: 2px solid var(--primary); cursor: pointer;
-    }
-    .rw-admin-thumb {
-      width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
-      border: 1px solid var(--border); flex-shrink: 0;
-    }
-    .rw-admin-upload-box {
-      border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 10px;
-      background: #f8fafc; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    }
+    .face-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; border: 2px solid var(--primary); cursor: pointer; }
+    .rw-admin-thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+    .rw-admin-upload-box { border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 10px; background: #f8fafc; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    /* Buttons & Forms */
-    .btn {
-      border: none; border-radius: 10px; padding: 10px 15px; font-weight: 700; font-size: 0.88rem;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
+    .btn { border: none; border-radius: 10px; padding: 10px 15px; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-block { width: 100%; }
     .btn-primary { background: var(--primary); color: #fff; }
@@ -490,143 +361,116 @@
 
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; color: #334155; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.92rem; background: #fff;
-    }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.92rem; background: #fff; }
 
-    /* Admin Tabs */
+    .admin-search-box { position: relative; margin-bottom: 10px; }
+    .admin-search-input { width: 100%; padding: 10px 36px 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; background: #fff; outline: none; }
+    .admin-search-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: #e2e8f0; color: #475569; width: 22px; height: 22px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer; display: none; align-items: center; justify-content: center; }
+    .admin-search-clear.show { display: inline-flex; }
+    .suggest-dropdown { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 60; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; box-shadow: 0 12px 28px rgba(15,23,42,0.18); max-height: 240px; overflow-y: auto; display: none; }
+    .suggest-dropdown.open { display: block; }
+    .suggest-item { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.84rem; }
+    .suggest-item:hover { background: #ecfdf5; }
+    .pts-stepper-inline { display: inline-flex; align-items: center; gap: 4px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 2px; }
+    .pts-stepper-inline button { width: 24px; height: 24px; border: none; border-radius: 6px; background: var(--slate); color: #fff; font-weight: 800; cursor: pointer; font-size: 0.85rem; }
+    .pts-stepper-inline input { width: 44px; text-align: center; border: none; background: transparent; font-weight: 800; font-size: 0.84rem; color: var(--primary-dark); padding: 2px 0; }
+
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .admin-tab {
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
-      border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px;
-      font-size: 0.84rem; font-weight: 700; cursor: pointer; color: var(--text);
-    }
+    .admin-tab { background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
     .admin-tab.active { background: var(--slate); color: #fff; border-color: var(--slate); }
-
+    .badge-red { background: #ef4444; color: #fff; font-size: 0.7rem; font-weight: 900; padding: 1px 6px; border-radius: 999px; }
     .admin-rw-subtabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-    .admin-rw-subtab {
-      flex: 1; background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569;
-      padding: 7px 8px; border-radius: 9px; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
+    .admin-rw-subtab { flex: 1; background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; padding: 7px 8px; border-radius: 9px; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .admin-rw-subtab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    /* Bottom Sheet (Khai Báo 1 Chạm) */
-    .sheet-backdrop {
-      position: fixed; inset: 0; background: rgba(2,6,23,0.62); z-index: 200;
-      display: none; align-items: flex-end; justify-content: center;
-    }
+    .sheet-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.62); z-index: 200; display: none; align-items: flex-end; justify-content: center; }
     .sheet-backdrop.open { display: flex; }
-    .sheet {
-      background: #fff; width: 100%; max-width: 520px; border-radius: 24px 24px 0 0;
-      padding: 20px 20px 28px; animation: slideUp 0.22s ease; max-height: 92vh; overflow-y: auto;
-    }
+    .sheet { background: #fff; width: 100%; max-width: 520px; border-radius: 24px 24px 0 0; padding: 20px 20px 28px; animation: slideUp 0.22s ease; max-height: 92vh; overflow-y: auto; }
     @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
     .sheet-handle { width: 42px; height: 5px; background: #cbd5e1; border-radius: 999px; margin: 0 auto 14px; }
-    .auto-time-box {
-      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px;
-      padding: 10px 14px; font-size: 0.94rem; font-weight: 800; color: var(--slate);
-      display: flex; align-items: center; gap: 8px;
-    }
-    .stepper {
-      display: flex; align-items: center; justify-content: space-between;
-      border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px; background: #f8fafc;
-    }
-    .stepper button {
-      width: 38px; height: 38px; border: none; border-radius: 9px;
-      background: var(--slate); color: #fff; font-size: 1.2rem; font-weight: 800; cursor: pointer;
-    }
+    .auto-time-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 14px; font-size: 0.94rem; font-weight: 800; color: var(--slate); display: flex; align-items: center; gap: 8px; }
+    .stepper { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px; background: #f8fafc; }
+    .stepper button { width: 38px; height: 38px; border: none; border-radius: 9px; background: var(--slate); color: #fff; font-size: 1.2rem; font-weight: 800; cursor: pointer; }
     .stepper span { font-size: 1.15rem; font-weight: 900; }
+    .camera-box { border: 2px dashed #94a3b8; border-radius: 14px; padding: 14px; text-align: center; background: #f8fafc; }
+    .camera-preview { width: 120px; height: 120px; object-fit: cover; border-radius: 12px; border: 3px solid var(--primary); margin: 0 auto 10px; display: block; }
 
-    /* Camera Box */
-    .camera-box {
-      border: 2px dashed #94a3b8; border-radius: 14px; padding: 14px;
-      text-align: center; background: #f8fafc;
+    /* LUCKY WHEEL MODAL & FORTUNE CARD */
+    .wheel-modal-box {
+      background: linear-gradient(160deg, #0f172a 0%, #450a0a 55%, #0f172a 100%);
+      border: 2px solid #facc15; color: #fff; text-align: center;
+      border-radius: 22px; padding: 20px 16px; width: 100%; max-width: 420px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65); max-height: 94vh; overflow-y: auto;
     }
-    .camera-preview {
-      width: 120px; height: 120px; object-fit: cover; border-radius: 12px;
-      border: 3px solid var(--primary); margin: 0 auto 10px; display: block;
+    .wheel-stage { position: relative; width: 280px; height: 280px; margin: 12px auto 14px; }
+    .wheel-pointer {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%); z-index: 10;
+      width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent;
+      border-top: 26px solid #fde047; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
+    }
+    #wheelCanvas {
+      width: 100%; height: 100%; border-radius: 50%;
+      border: 6px solid #fde047; box-shadow: 0 0 25px rgba(250,204,21,0.45);
+      background: #1e293b;
+    }
+    .wheel-center-cap {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, #fde047, #f59e0b); border: 3px solid #7f1d1d;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45); pointer-events: none;
+    }
+    .fortune-card {
+      background: linear-gradient(145deg, #991b1b 0%, #7f1d1d 60%, #450a0a 100%);
+      border: 3px solid #fde047; border-radius: 20px; padding: 22px 18px; color: #fef08a;
+      text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.65); position: relative; overflow: hidden;
+    }
+    .fortune-badge {
+      display: inline-block; background: #fde047; color: #7f1d1d; font-size: 0.72rem; font-weight: 900;
+      padding: 3px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;
+    }
+    .fortune-title { font-size: 1.25rem; font-weight: 900; color: #fef08a; margin-bottom: 10px; line-height: 1.3; }
+    .fortune-text { font-size: 0.96rem; color: #fff7ed; line-height: 1.55; font-style: italic; margin-bottom: 14px; }
+    .fortune-meta {
+      background: rgba(254,240,138,0.14); border: 1px dashed rgba(254,240,138,0.55);
+      border-radius: 12px; padding: 8px 12px; font-size: 0.8rem; color: #fde68a; margin-bottom: 14px;
     }
 
-    /* Modal & Toast */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2,6,23,0.72); z-index: 1200;
-      display: none; align-items: center; justify-content: center; padding: 16px;
+    /* EVENT TOGGLE SWITCH */
+    .switch-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #cbd5e1; margin-bottom: 12px;
     }
+    .toggle-btn {
+      padding: 8px 16px; border: none; border-radius: 999px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    }
+    .toggle-btn.on { background: #10b981; color: #fff; }
+    .toggle-btn.off { background: #ef4444; color: #fff; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.72); z-index: 1200; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
     .modal { background: #fff; border-radius: 18px; padding: 22px; width: 100%; max-width: 400px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
     .toast-wrap { position: fixed; top: 14px; right: 14px; z-index: 1300; display: flex; flex-direction: column; gap: 8px; }
-    .toast {
-      background: var(--slate); color: #fff; padding: 11px 15px; border-radius: 10px;
-      font-size: 0.84rem; font-weight: 700; border-left: 4px solid var(--primary);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-    }
+    .toast { background: var(--slate); color: #fff; padding: 11px 15px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; border-left: 4px solid var(--primary); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
     .toast.error { border-left-color: var(--danger); }
-
-    .admin-search-box { position: relative; margin-bottom: 10px; }
-    .admin-search-input {
-      width: 100%; padding: 10px 36px 10px 12px; border: 1.5px solid #cbd5e1;
-      border-radius: 10px; font-size: 0.9rem; background: #fff; outline: none;
-    }
-    .admin-search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(16,185,129,0.16); }
-    .admin-search-clear {
-      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-      border: none; background: #e2e8f0; color: #475569; width: 22px; height: 22px;
-      border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
-      display: none; align-items: center; justify-content: center;
-    }
-    .admin-search-clear.show { display: inline-flex; }
-    .suggest-dropdown {
-      position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 60;
-      background: #fff; border: 1px solid #cbd5e1; border-radius: 12px;
-      box-shadow: 0 12px 28px rgba(15,23,42,0.18); max-height: 240px; overflow-y: auto;
-      display: none;
-    }
-    .suggest-dropdown.open { display: block; }
-    .suggest-item {
-      padding: 9px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.84rem;
-    }
-    .suggest-item:last-child { border-bottom: none; }
-    .suggest-item:hover { background: #ecfdf5; }
-    .pts-stepper-inline {
-      display: inline-flex; align-items: center; gap: 4px; background: #f1f5f9;
-      border: 1px solid #cbd5e1; border-radius: 8px; padding: 2px;
-    }
-    .pts-stepper-inline button {
-      width: 24px; height: 24px; border: none; border-radius: 6px;
-      background: var(--slate); color: #fff; font-weight: 800; cursor: pointer; font-size: 0.85rem;
-    }
-    .pts-stepper-inline input {
-      width: 44px; text-align: center; border: none; background: transparent;
-      font-weight: 800; font-size: 0.84rem; color: var(--primary-dark); padding: 2px 0;
-    }
-    .pill-stock { background: #e0f2fe; color: #0369a1; }
-    .pill-out { background: #fee2e2; color: #b91c1c; }
-
   </style>
 </head>
 <body class="intro-active">
 
-<!-- ==================== 1. INTRO ẢNH ĐỘNG WEBP (8.19 GIÂY) ==================== -->
 <div id="introScreen">
   <img id="introMedia" src="./intro.webp" alt="Intro Phúc An Badminton">
   <div class="intro-overlay"></div>
-
   <div class="intro-content">
     <div class="intro-badge">🏸 Phúc An Badminton Club</div>
     <h1 class="intro-title">Đánh Hết Mình<br><span>Tích Điểm Xịn</span></h1>
     <p class="intro-sub">Khai báo đến sân chỉ bằng 1 chạm — Theo dõi Bảng Vàng & đổi quà hấp dẫn trực tiếp tại quầy.</p>
-    <div class="intro-progress-wrap">
-      <div class="intro-progress-bar"></div>
-    </div>
+    <div class="intro-progress-wrap"><div class="intro-progress-bar"></div></div>
     <button id="btnIntroStart" class="btn-intro-start" onclick="finishIntro()">Bắt Đầu Ngay →</button>
   </div>
 </div>
 
-<!-- ==================== 2. ĐĂNG NHẬP / ĐĂNG KÝ BẢO MẬT (SĐT + PIN) ==================== -->
 <div id="authScreen" class="hidden">
   <div class="glass-card">
     <div class="auth-logo">
@@ -634,12 +478,10 @@
       <h2>Phúc An Badminton</h2>
       <p>Bảo mật bằng SĐT & Mã PIN cá nhân</p>
     </div>
-
     <div class="auth-tabs">
       <button type="button" class="auth-tab active" id="tabBtnLogin" onclick="switchAuthTab('login')">Đăng nhập</button>
       <button type="button" class="auth-tab" id="tabBtnRegister" onclick="switchAuthTab('register')">Đăng ký</button>
     </div>
-
     <form id="loginForm">
       <div class="glass-group">
         <label>
@@ -653,40 +495,18 @@
         <input type="password" inputmode="numeric" maxlength="6" class="glass-input" id="loginPin" placeholder="Nhập mã PIN của bạn" required>
       </div>
       <button type="submit" class="btn-intro-start" id="btnLoginSubmit">Vào Sân & Xem Điểm</button>
-      <div class="auth-note">
-        Máy chỉ nhớ số điện thoại để tiện hơn — luôn cần nhập mã PIN.<br>
-        Quên mã PIN? Vui lòng báo <b>Admin tại quầy</b> để đặt lại.
-      </div>
+      <div class="auth-note">Máy chỉ nhớ số điện thoại để tiện hơn — luôn cần nhập mã PIN.<br>Quên mã PIN? Vui lòng báo <b>Admin tại quầy</b> để đặt lại.</div>
     </form>
-
     <form id="registerForm" class="hidden">
-      <div class="glass-group">
-        <label>Số điện thoại <span style="color:#f87171;">*</span></label>
-        <input type="tel" class="glass-input" id="regPhone" placeholder="VD: 0901234567" required>
-      </div>
-      <div class="glass-group">
-        <label>Họ và tên <span style="color:#f87171;">*</span></label>
-        <input type="text" class="glass-input" id="regName" placeholder="VD: Nguyễn Văn Minh" required>
-      </div>
-      <div class="glass-group">
-        <label>Biệt danh hiển thị trên Bảng Vàng <span style="color:#94a3b8; font-weight:400;">(tùy chọn)</span></label>
-        <input type="text" class="glass-input" id="regNickname" placeholder="VD: Minh Smash">
-      </div>
-      <div class="glass-group">
-        <label>Tự đặt Mã PIN bảo mật (4–6 chữ số) <span style="color:#f87171;">*</span></label>
-        <input type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" class="glass-input" id="regPin" placeholder="VD: 1234 hoặc 2580" required>
-      </div>
+      <div class="glass-group"><label>Số điện thoại <span style="color:#f87171;">*</span></label><input type="tel" class="glass-input" id="regPhone" placeholder="VD: 0901234567" required></div>
+      <div class="glass-group"><label>Họ và tên <span style="color:#f87171;">*</span></label><input type="text" class="glass-input" id="regName" placeholder="VD: Nguyễn Văn Minh" required></div>
+      <div class="glass-group"><label>Biệt danh hiển thị trên Bảng Vàng <span style="color:#94a3b8; font-weight:400;">(tùy chọn)</span></label><input type="text" class="glass-input" id="regNickname" placeholder="VD: Minh Smash"></div>
+      <div class="glass-group"><label>Tự đặt Mã PIN bảo mật (4–6 chữ số) <span style="color:#f87171;">*</span></label><input type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" class="glass-input" id="regPin" placeholder="VD: 1234 hoặc 2580" required></div>
       <div class="glass-group">
         <label>Bạn tham gia với vai trò nào?</label>
         <div class="role-grid">
-          <div class="role-card active" id="roleGuestCard" onclick="selectAuthRole('guest')">
-            <div class="r-icon">🏃</div>
-            <div class="r-name">Cá nhân</div>
-          </div>
-          <div class="role-card" id="roleLeaderCard" onclick="selectAuthRole('leader')">
-            <div class="r-icon">👑</div>
-            <div class="r-name">Trưởng nhóm</div>
-          </div>
+          <div class="role-card active" id="roleGuestCard" onclick="selectAuthRole('guest')"><div class="r-icon">🏃</div><div class="r-name">Cá nhân</div></div>
+          <div class="role-card" id="roleLeaderCard" onclick="selectAuthRole('leader')"><div class="r-icon">👑</div><div class="r-name">Trưởng nhóm</div></div>
         </div>
       </div>
       <button type="submit" class="btn-intro-start">Tạo Tài Khoản & Vào Sân</button>
@@ -694,16 +514,10 @@
   </div>
 </div>
 
-<!-- ==================== 3. ỨNG DỤNG CHÍNH ==================== -->
 <div id="mainApp" class="hidden">
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" id="brandLogoBtn">
-        <div class="brand-icon">🏸</div>
-        <div>
-          <h1>Phúc An Badminton</h1>
-        </div>
-      </div>
+      <div class="brand" id="brandLogoBtn"><div class="brand-icon">🏸</div><div><h1>Phúc An Badminton</h1></div></div>
       <div class="top-actions">
         <button class="btn-top hidden" id="btnExitAdmin" onclick="switchMode('customer')">← Về trang khách</button>
         <button class="btn-top" onclick="openChangePinModal()" title="Đổi mã PIN">🔑 Đổi PIN</button>
@@ -713,20 +527,18 @@
   </header>
 
   <div class="container">
-    <!-- ========== GIAO DIỆN KHÁCH HÀNG ========== -->
     <div id="customerView">
-      <!-- THÔNG BÁO TOÀN THỂ (KHÔNG KÈM NGÀY GIỜ, KHÔNG LỘ SĐT) -->
       <div class="global-feed hidden" id="globalFeedBox">
-        <div class="global-feed-title">📢 Thông báo đổi quà toàn sân</div>
+        <div class="global-feed-title">📢 Thông báo đổi quà & trúng thưởng</div>
         <div class="global-feed-list" id="globalFeedList"></div>
       </div>
-
       <div class="vip-card">
         <div class="vip-top">
           <div>
             <span class="vip-tier" id="vipTierBadge">🥉 Hạng Đồng</span>
             <div class="vip-name" id="vipName">Xin chào!</div>
             <div class="vip-meta" id="vipMeta">SĐT • Vai trò</div>
+            <div class="vip-spin-badge hidden" id="vipSpinBadge">🎟️ Còn 0 lượt quay</div>
           </div>
           <div class="vip-points-box">
             <div class="vip-points-num" id="vipPoints">0</div>
@@ -734,82 +546,162 @@
           </div>
         </div>
         <div class="vip-progress">
-          <div class="vip-prog-text">
-            <span id="vipProgLabel">Mục tiêu quà kế tiếp</span>
-            <span id="vipProgPct">0%</span>
-          </div>
+          <div class="vip-prog-text"><span id="vipProgLabel">Mục tiêu quà kế tiếp</span><span id="vipProgPct">0%</span></div>
           <div class="vip-prog-track"><div class="vip-prog-fill" id="vipProgFill" style="width:0%"></div></div>
         </div>
       </div>
-
-      <button class="btn-checkin-hero" onclick="openCheckinSheet()">
-        🏸 Check-in - Tích điểm
+      <button class="btn-checkin-hero" onclick="openCheckinSheet()">🏸 Check-in - Tích điểm</button>
+      <button class="btn-wheel-hero hidden" id="btnOpenWheelHero" onclick="openLuckyWheelModal()">
+        <span>🎡 Vòng Quay May Mắn & Bóc Quẻ</span>
+        <span class="wheel-cta-tag" id="wheelCtaCount">0 lượt</span>
       </button>
-      <div class="latest-status-bar" id="latestStatusBar">
-        <span>Bạn chưa có yêu cầu khai báo nào hôm nay.</span>
-      </div>
+      <div class="latest-status-bar" id="latestStatusBar"><span>Bạn chưa có yêu cầu khai báo nào hôm nay.</span></div>
 
-      <!-- BẢNG VÀNG TÁCH 2 TAB (CẢ 2 BÊN CÙNG XEM CHUNG ĐƯỢC) -->
-      <div class="section-head">
-        <h3>🏆 Bảng Vàng Người Chơi</h3>
-        <span>Top 1–10 • Nổi bật Top 5+</span>
-      </div>
+      <div class="section-head"><h3>🏆 Bảng Vàng Người Chơi</h3><span>Top 1–10 • Nổi bật Top 5+</span></div>
       <div class="lb-tabs">
         <button class="lb-tab active" id="lbTabGuest" onclick="setLeaderboardTab('guest')">🏃 Top Cá Nhân</button>
         <button class="lb-tab" id="lbTabLeader" onclick="setLeaderboardTab('leader')">👑 Top Trưởng Nhóm</button>
       </div>
       <div class="podium" id="podiumWrap"></div>
-      <div class="card" id="leaderboardRestCard" style="padding:10px 12px;">
-        <div id="leaderboardRest"></div>
-      </div>
+      <div class="card" id="leaderboardRestCard" style="padding:10px 12px;"><div id="leaderboardRest"></div></div>
 
-      <!-- TRƯNG BÀY & ĐỔI QUÀ (ẨN CHÉO THEO VAI TRÒ + QUÀ CHUNG) -->
-      <div class="section-head">
-        <h3>🎁 Trưng Bày & Đổi Quà</h3>
-        <span>Sắp xếp điểm thấp → cao</span>
-      </div>
+      <div class="section-head"><h3>🎁 Trưng Bày & Đổi Quà</h3><span>Sắp xếp điểm thấp → cao</span></div>
       <div class="reward-tabs" id="customerRewardTabs"></div>
       <div class="reward-grid" id="customerRewardGrid"></div>
 
-      <!-- LỊCH SỬ ĐỔI ĐIỂM CỦA KHÁCH -->
-      <div class="section-head">
-        <h3>📜 Lịch Sử Đổi Quà Của Bạn</h3>
-        <span>Minh bạch điểm đã dùng</span>
-      </div>
-      <div class="card" id="customerRedeemHistoryCard" style="padding:8px 14px;">
-        <div id="customerRedeemHistory"></div>
-      </div>
+      <div class="section-head"><h3>📜 Lịch Sử Đổi Quà & Trúng Thưởng</h3><span>Minh bạch điểm & quà của bạn</span></div>
+      <div class="card" id="customerRedeemHistoryCard" style="padding:8px 14px;"><div id="customerRedeemHistory"></div></div>
     </div>
 
-    <!-- ========== GIAO DIỆN ADMIN ========== -->
+    <!-- ==================== ADMIN VIEW ==================== -->
     <div id="adminView" class="hidden">
       <div class="admin-tabs">
         <button class="admin-tab active" onclick="switchAdminTab('pending', this)">⏳ Duyệt Điểm (<span id="adminPendingCount">0</span>)</button>
+        <button class="admin-tab" onclick="switchAdminTab('wheel', this)">🎡 Vòng Quay <span id="adminWheelWinBadge" class="badge-red hidden">0</span></button>
         <button class="admin-tab" onclick="switchAdminTab('rewards', this)">🛠️ Quản Lý Quà</button>
         <button class="admin-tab" onclick="switchAdminTab('customers', this)">👥 Khách & Đổi Quà</button>
       </div>
 
+      <!-- TAB 1: DUYỆT CHECK-IN -->
       <div id="adminTabPending">
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:12px;">⏳ Yêu Cầu Chờ Admin Duyệt</h3>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Khách Hàng</th>
-                  <th>Ảnh Xác Thực</th>
-                  <th>Vai Trò</th>
-                  <th>Chi Tiết</th>
-                  <th>Điểm</th>
-                  <th>Thao Tác</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Khách Hàng</th><th>Ảnh Xác Thực</th><th>Vai Trò</th><th>Chi Tiết</th><th>Điểm</th><th>Thao Tác</th></tr></thead>
               <tbody id="adminPendingTable"></tbody>
             </table>
           </div>
         </div>
       </div>
 
+      <!-- TAB 2: VÒNG QUAY MAY MẮN & THÔNG BÁO TRÚNG THƯỞNG -->
+      <div id="adminTabWheel" class="hidden">
+        <!-- BẬT/TẮT SỰ KIỆN & CẤP LƯỢT HÀNG LOẠT -->
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:10px;">⚙️ Điều Khiển Sự Kiện Vòng Quay</h3>
+          <div class="switch-row">
+            <div>
+              <b id="wheelStatusText">Trạng thái: ĐANG ĐÓNG</b>
+              <div style="font-size:0.78rem; color:var(--muted);">Khi MỞ, khách được gắn mác & có lượt quay sẽ thấy nút Vòng Quay.</div>
+            </div>
+            <button type="button" id="btnToggleWheelEvent" class="toggle-btn off" onclick="toggleWheelEvent()">BẬT NGAY</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <span style="font-size:0.82rem; font-weight:700; color:#334155;">Cấp nhanh +1 lượt cho:</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="bulkGrantSpins('leader')">👑 Tất cả Trưởng nhóm</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="bulkGrantSpins('guest')">🏃 Tất cả Cá nhân</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="bulkGrantSpins('top10')">🏆 Top 10 Bảng Vàng</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="bulkClearAllSpins()">Thu hồi hết lượt</button>
+          </div>
+        </div>
+
+        <!-- MỤC THÔNG BÁO TRÚNG THƯỞNG RIÊNG CHO ADMIN -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3 style="font-size:1rem;">🔔 Thông Báo Trúng Thưởng (Chỉ hiện Quà & Điểm)</h3>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="admin-rw-subtab active" id="winFilterPending" onclick="setWinFilter('pending')">Chờ trao</button>
+              <button type="button" class="admin-rw-subtab" id="winFilterAll" onclick="setWinFilter('all')">Tất cả</button>
+              <button type="button" class="admin-rw-subtab" id="winFilterDone" onclick="setWinFilter('claimed')">Đã trao</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Thời Gian</th><th>Khách Hàng</th><th>Giải Trúng</th><th>Trạng Thái</th><th>Thao Tác</th></tr></thead>
+              <tbody id="adminWheelWinsTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CẤU HÌNH Ô QUÀ & KHO CÂU CHÚC BÓC QUẺ -->
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="font-size:1rem;" id="wheelSegFormTitle">➕ Thêm Ô Vòng Quay</h3>
+              <button type="button" class="btn btn-secondary btn-sm hidden" id="btnCancelWheelSeg" onclick="resetWheelSegForm()">Hủy</button>
+            </div>
+            <form id="wheelSegForm">
+              <input type="hidden" id="editWheelSegId">
+              <div class="form-group">
+                <label>Nhãn hiển thị trên vòng quay</label>
+                <input type="text" id="wsLabel" placeholder="VD: 1 Chai Revive" required>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Loại ô</label>
+                  <select id="wsType" onchange="toggleWsFields()">
+                    <option value="fortune">🧧 Quẻ / Câu chúc</option>
+                    <option value="points">⭐ Điểm thưởng</option>
+                    <option value="gift">🎁 Hiện vật (Quà)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Màu ô</label>
+                  <input type="color" id="wsColor" value="#10b981" style="height:40px; padding:4px;">
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Tỉ lệ trúng (trọng số)</label>
+                  <input type="number" id="wsWeight" min="1" step="1" value="20" required>
+                </div>
+                <div class="form-group" id="wsPointsWrap">
+                  <label>Số điểm cộng</label>
+                  <input type="number" id="wsPoints" min="0" step="0.5" value="5">
+                </div>
+              </div>
+              <div class="form-group" id="wsStockWrap">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                  <input type="checkbox" id="wsLimitStock" style="width:auto;" onchange="document.getElementById('wsStockInput').classList.toggle('hidden', !this.checked)">
+                  <span>Giới hạn số lượng giải</span>
+                </label>
+                <input type="number" id="wsStockInput" class="hidden" min="0" step="1" value="5" placeholder="Số lượng còn lại" style="margin-top:6px;">
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="btnSaveWheelSeg">Lưu Ô Vòng Quay</button>
+            </form>
+            <div style="margin-top:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <b style="font-size:0.84rem;">Danh sách ô hiện tại</b>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="restoreDefaultWheel()">Khôi phục mặc định</button>
+              </div>
+              <div id="adminWheelSegList" style="display:flex; flex-direction:column; gap:6px;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1rem; margin-bottom:8px;">🧧 Kho Câu Chúc / Quẻ Lông Thủ</h3>
+            <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Mỗi dòng là 1 lời chúc. Khách quay trúng ô <b>Quẻ / Câu chúc</b> sẽ bốc ngẫu nhiên 1 câu để hiện thiệp chúc.</p>
+            <textarea id="wheelFortunesInput" rows="12" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:10px; font-size:0.84rem; line-height:1.45;"></textarea>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="resetDefaultFortunes()">Mẫu Tết lông thủ</button>
+              <button type="button" class="btn btn-primary btn-block" onclick="saveWheelFortunes()">💾 Lưu Kho Câu Chúc</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: QUẢN LÝ QUÀ -->
       <div id="adminTabRewards" class="hidden">
         <div class="grid-2">
           <div class="card">
@@ -820,27 +712,16 @@
             <form id="rewardManageForm">
               <input type="hidden" id="editRewardId">
               <div class="grid-2">
-                <div class="form-group">
-                  <label>Emoji dự phòng</label>
-                  <input type="text" id="rwIcon" value="🎁" required>
-                </div>
-                <div class="form-group">
-                  <label>Điểm cần đổi</label>
-                  <input type="number" id="rwPoints" min="1" step="0.5" placeholder="VD: 10" required>
-                </div>
+                <div class="form-group"><label>Emoji dự phòng</label><input type="text" id="rwIcon" value="🎁" required></div>
+                <div class="form-group"><label>Điểm cần đổi</label><input type="number" id="rwPoints" min="1" step="0.5" placeholder="VD: 10" required></div>
               </div>
-              <div class="form-group">
-                <label>Tên phần thưởng</label>
-                <input type="text" id="rwName" placeholder="VD: 1 Chai Revive" required>
-              </div>
+              <div class="form-group"><label>Tên phần thưởng</label><input type="text" id="rwName" placeholder="VD: 1 Chai Revive" required></div>
               <div class="form-group">
                 <label>Hình ảnh quà (chọn từ máy / chụp trực tiếp)</label>
                 <div class="rw-admin-upload-box">
                   <img id="rwImgPreview" class="rw-admin-thumb hidden" alt="Xem trước ảnh quà">
                   <input type="file" id="rwImgFileInput" accept="image/*" class="hidden" onchange="handleRewardImageUpload(event)">
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('rwImgFileInput').click()">
-                    📷 Chọn / Chụp Ảnh
-                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('rwImgFileInput').click()">📷 Chọn / Chụp Ảnh</button>
                   <button type="button" class="btn btn-danger btn-sm hidden" id="btnClearRwImg" onclick="clearRewardImage()">Xóa ảnh</button>
                 </div>
                 <input type="url" id="rwImageUrl" placeholder="Hoặc dán link ảnh https://... (nếu có)" style="margin-top:6px;" oninput="syncRewardUrlPreview()">
@@ -871,10 +752,7 @@
                   <input type="number" id="rwStock" min="0" step="1" value="5" placeholder="Nhập số lượng còn lại (VD: 5)">
                 </div>
               </div>
-              <div class="form-group">
-                <label>Mô tả ngắn</label>
-                <textarea id="rwDesc" rows="2" placeholder="VD: Nhận tại quầy nước sân Phúc An"></textarea>
-              </div>
+              <div class="form-group"><label>Mô tả ngắn</label><textarea id="rwDesc" rows="2" placeholder="VD: Nhận tại quầy nước sân Phúc An"></textarea></div>
               <button type="submit" class="btn btn-primary btn-block" id="btnSaveReward">Lưu Phần Thưởng</button>
             </form>
           </div>
@@ -893,6 +771,7 @@
         </div>
       </div>
 
+      <!-- TAB 4: KHÁCH & ĐỔI QUÀ -->
       <div id="adminTabCustomers" class="hidden">
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:12px;">🎁 Đổi Quà Trực Tiếp Tại Quầy</h3>
@@ -915,7 +794,7 @@
         </div>
 
         <div class="card">
-          <h3 style="font-size:1rem; margin-bottom:10px;">👥 Quản Lý Khách Hàng</h3>
+          <h3 style="font-size:1rem; margin-bottom:10px;">👥 Quản Lý Khách Hàng & Gắn Mác Vòng Quay</h3>
           <div class="admin-search-box">
             <input type="text" class="admin-search-input" id="adminCustSearchInput" placeholder="🔍 Tìm nhanh theo tên, biệt danh (có/không dấu) hoặc SĐT..." oninput="handleAdminCustSearch()" onfocus="handleAdminCustSearch()">
             <button type="button" class="admin-search-clear" id="adminCustSearchClear" onclick="clearAdminCustSearch()">✕</button>
@@ -925,18 +804,11 @@
             <button type="button" class="admin-rw-subtab active" id="admCustFilterAll" onclick="setAdminCustFilter('all')">Tất cả</button>
             <button type="button" class="admin-rw-subtab" id="admCustFilterGuest" onclick="setAdminCustFilter('guest')">🏃 Cá nhân</button>
             <button type="button" class="admin-rw-subtab" id="admCustFilterLeader" onclick="setAdminCustFilter('leader')">👑 Trưởng nhóm</button>
+            <button type="button" class="admin-rw-subtab" id="admCustFilterSpin" onclick="setAdminCustFilter('spin')">🎟️ Có lượt quay</button>
           </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>SĐT</th>
-                  <th>Họ Tên / Biệt Danh</th>
-                  <th>Vai Trò</th>
-                  <th>Điểm</th>
-                  <th>Thao Tác</th>
-                </tr>
-              </thead>
+              <thead><tr><th>SĐT</th><th>Họ Tên / Biệt Danh</th><th>Vai Trò</th><th>Điểm</th><th>Lượt Quay</th><th>Thao Tác</th></tr></thead>
               <tbody id="adminCustomerTable"></tbody>
             </table>
           </div>
@@ -946,14 +818,7 @@
           <h3 style="font-size:1rem; margin-bottom:10px;">📜 Lịch Sử Đổi Quà Toàn Sân</h3>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Thời Gian</th>
-                  <th>Khách Hàng</th>
-                  <th>Phần Thưởng</th>
-                  <th>Điểm Trừ</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Thời Gian</th><th>Khách Hàng</th><th>Phần Thưởng</th><th>Điểm Trừ</th></tr></thead>
               <tbody id="adminRedeemHistoryTable"></tbody>
             </table>
           </div>
@@ -963,18 +828,44 @@
   </div>
 </div>
 
-<!-- ==================== BOTTOM SHEET: KHAI BÁO 1 CHẠM ==================== -->
+<!-- MODAL VÒNG QUAY MAY MẮN -->
+<div class="modal-backdrop" id="luckyWheelModal" onclick="if(event.target===this && !isWheelSpinning) closeLuckyWheelModal()">
+  <div class="wheel-modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:0.78rem; font-weight:800; color:#fde047; background:rgba(250,204,21,0.18); padding:4px 10px; border-radius:999px;">🎟️ Còn: <b id="modalSpinsLeft">0</b> lượt</span>
+      <button type="button" class="btn-top" onclick="if(!isWheelSpinning) closeLuckyWheelModal()">Đóng ✕</button>
+    </div>
+    <h3 style="font-size:1.25rem; font-weight:900; color:#fef08a; margin-top:8px;">🎡 Vòng Quay May Mắn</h3>
+    <p style="font-size:0.78rem; color:#fecaca; margin-top:2px;">Phúc An Badminton • Quà xịn & Bóc quẻ đầu năm</p>
+    <div class="wheel-stage">
+      <div class="wheel-pointer"></div>
+      <canvas id="wheelCanvas" width="320" height="320"></canvas>
+      <div class="wheel-center-cap">🏸</div>
+    </div>
+    <button type="button" id="btnSpinNow" class="btn btn-block" style="background:linear-gradient(135deg,#fde047,#f59e0b); color:#7f1d1d; font-size:1.05rem; font-weight:900; padding:14px;" onclick="spinLuckyWheel()">QUAY NGAY!</button>
+  </div>
+</div>
+
+<!-- MODAL KẾT QUẢ QUAY / THIỆP BÓC QUẺ -->
+<div class="modal-backdrop" id="wheelResultModal" onclick="if(event.target===this) closeWheelResultModal()">
+  <div style="width:100%; max-width:360px;">
+    <div class="fortune-card" id="wheelResultCard">
+      <div class="fortune-badge" id="wrBadge">🧧 Quẻ Đầu Năm</div>
+      <div class="fortune-title" id="wrTitle">Chúc Mừng!</div>
+      <div class="fortune-text" id="wrText"></div>
+      <div class="fortune-meta" id="wrMeta"></div>
+      <button type="button" class="btn btn-block" style="background:#fde047; color:#7f1d1d; font-weight:900;" onclick="closeWheelResultModal()">Tuyệt Vời!</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM SHEET: CHECK-IN -->
 <div class="sheet-backdrop" id="checkinSheet" onclick="if(event.target===this) closeCheckinSheet()">
   <div class="sheet">
     <div class="sheet-handle"></div>
     <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:4px;">🏸 Check-in - Tích điểm</h3>
     <p style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;" id="sheetUserHint"></p>
-
-    <div class="form-group">
-      <label>Thời gian ghi nhận tự động</label>
-      <div class="auto-time-box">🕒 <span id="ciAutoTime">--:-- • --/--/----</span></div>
-    </div>
-
+    <div class="form-group"><label>Thời gian ghi nhận tự động</label><div class="auto-time-box">🕒 <span id="ciAutoTime">--:-- • --/--/----</span></div></div>
     <div class="form-group hidden" id="sheetGroupWrap">
       <label>Số lượng người đến hôm nay (để Admin đối chiếu) <span style="color:var(--danger);">*</span></label>
       <div class="stepper">
@@ -983,28 +874,23 @@
         <button type="button" onclick="changeGroupSize(1)">+</button>
       </div>
     </div>
-
     <div class="form-group" id="sheetFaceWrap">
       <label id="sheetCameraLabel">Chụp ảnh xác thực tại sân (bắt buộc) <span style="color:var(--danger);">*</span></label>
       <div class="camera-box">
         <img id="facePreviewImg" class="camera-preview hidden" alt="Ảnh xác thực">
         <input type="file" id="faceCameraInput" accept="image/*" capture="user" class="hidden" onchange="handleFaceCapture(event)">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('faceCameraInput').click()">
-          📷 Mở Camera Chụp Ảnh
-        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('faceCameraInput').click()">📷 Mở Camera Chụp Ảnh</button>
         <p style="font-size:0.74rem; color:var(--muted); margin-top:6px;">Ảnh tự động xóa khỏi hệ thống sau khi Admin duyệt/từ chối.</p>
       </div>
     </div>
-
     <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
       <span style="font-size:0.82rem; font-weight:600; color:#065f46;">Điểm tích lũy sẽ được Admin duyệt & cộng sau buổi chơi.</span>
     </div>
-
     <button class="btn btn-accent btn-block" id="btnSubmitCheckin" style="padding:14px; font-size:1rem;" onclick="submitCheckin()">Gửi Yêu Cầu Chờ Admin Duyệt</button>
   </div>
 </div>
 
-<!-- ==================== MODAL BÁO LỖI ĐĂNG NHẬP (CHẠM NGOÀI / XÁC NHẬN ĐỂ ĐÓNG) ==================== -->
+<!-- MODALS PHỤ -->
 <div class="modal-backdrop" id="authErrorModal" onclick="if(event.target===this) closeAuthErrorModal()">
   <div class="modal" style="text-align:center;">
     <div style="font-size:2.4rem; margin-bottom:8px;">⚠️</div>
@@ -1014,24 +900,14 @@
   </div>
 </div>
 
-<!-- ==================== MODAL ĐỔI MÃ PIN CÁ NHÂN ==================== -->
 <div class="modal-backdrop" id="changePinModal" onclick="if(event.target===this) closeChangePinModal()">
   <div class="modal">
     <h3 style="margin-bottom:6px;">🔑 Đổi Mã PIN Cá Nhân</h3>
     <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">Nhập mã PIN hiện tại và chọn mã PIN mới (4–6 chữ số).</p>
     <form id="changePinForm">
-      <div class="form-group">
-        <label>Mã PIN hiện tại</label>
-        <input type="password" inputmode="numeric" maxlength="6" id="cpOldPin" placeholder="Nhập PIN đang dùng" required>
-      </div>
-      <div class="form-group">
-        <label>Mã PIN mới (4–6 chữ số)</label>
-        <input type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" id="cpNewPin" placeholder="VD: 2580" required>
-      </div>
-      <div class="form-group">
-        <label>Nhập lại mã PIN mới</label>
-        <input type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" id="cpConfirmPin" placeholder="Nhập lại cho khớp" required>
-      </div>
+      <div class="form-group"><label>Mã PIN hiện tại</label><input type="password" inputmode="numeric" maxlength="6" id="cpOldPin" placeholder="Nhập PIN đang dùng" required></div>
+      <div class="form-group"><label>Mã PIN mới (4–6 chữ số)</label><input type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" id="cpNewPin" placeholder="VD: 2580" required></div>
+      <div class="form-group"><label>Nhập lại mã PIN mới</label><input type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" id="cpConfirmPin" placeholder="Nhập lại cho khớp" required></div>
       <div style="display:flex; gap:8px;">
         <button type="button" class="btn btn-secondary btn-block" onclick="closeChangePinModal()">Hủy</button>
         <button type="submit" class="btn btn-primary btn-block">Lưu PIN Mới</button>
@@ -1040,7 +916,6 @@
   </div>
 </div>
 
-<!-- ==================== MODAL XEM ẢNH LỚN (ADMIN) ==================== -->
 <div class="modal-backdrop" id="faceZoomModal" onclick="this.classList.remove('open')">
   <div class="modal" style="text-align:center; max-width:340px;" onclick="event.stopPropagation()">
     <h3 style="margin-bottom:10px;" id="faceZoomTitle">Ảnh Xác Thực</h3>
@@ -1049,14 +924,11 @@
   </div>
 </div>
 
-<!-- ==================== MODAL MẬT KHẨU ADMIN ==================== -->
 <div class="modal-backdrop" id="pinModal">
   <div class="modal">
     <h3 style="margin-bottom:8px;">🔐 Đăng Nhập Admin</h3>
     <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Nhập mật khẩu quản trị để tiếp tục.</p>
-    <div class="form-group">
-      <input type="password" id="pinInput" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter') verifyPin()">
-    </div>
+    <div class="form-group"><input type="password" id="pinInput" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter') verifyPin()"></div>
     <div style="display:flex; gap:8px;">
       <button class="btn btn-secondary btn-block" onclick="closePinModal()">Hủy</button>
       <button class="btn btn-primary btn-block" onclick="verifyPin()">Xác Nhận</button>
@@ -1064,36 +936,27 @@
   </div>
 </div>
 
-<!-- ==================== MODAL SỬA THÔNG TIN KHÁCH (ADMIN) ==================== -->
 <div class="modal-backdrop" id="editUserModal">
   <div class="modal">
     <h3 style="margin-bottom:12px;">✏️ Sửa Thông Tin Tài Khoản</h3>
     <form id="editUserForm">
       <input type="hidden" id="euUid">
-      <div class="form-group">
-        <label>Số điện thoại</label>
-        <input type="text" id="euPhone" disabled style="background:#f1f5f9; color:#64748b;">
-      </div>
-      <div class="form-group">
-        <label>Họ và tên</label>
-        <input type="text" id="euName" required>
-      </div>
-      <div class="form-group">
-        <label>Biệt danh (hiển thị trên bảng điểm)</label>
-        <input type="text" id="euNickname" placeholder="Để trống nếu dùng họ tên">
-      </div>
+      <div class="form-group"><label>Số điện thoại</label><input type="text" id="euPhone" disabled style="background:#f1f5f9; color:#64748b;"></div>
+      <div class="form-group"><label>Họ và tên</label><input type="text" id="euName" required></div>
+      <div class="form-group"><label>Biệt danh (hiển thị trên bảng điểm)</label><input type="text" id="euNickname" placeholder="Để trống nếu dùng họ tên"></div>
       <div class="grid-2">
         <div class="form-group">
           <label>Vai trò</label>
-          <select id="euRole">
-            <option value="guest">Cá nhân</option>
-            <option value="leader">Trưởng nhóm</option>
-          </select>
+          <select id="euRole"><option value="guest">Cá nhân</option><option value="leader">Trưởng nhóm</option></select>
         </div>
+        <div class="form-group"><label>Điểm hiện tại</label><input type="number" step="0.1" id="euPoints" required></div>
+      </div>
+      <div class="grid-2">
         <div class="form-group">
-          <label>Điểm hiện tại</label>
-          <input type="number" step="0.1" id="euPoints" required>
+          <label>Gắn mác được quay</label>
+          <select id="euSpinTag"><option value="0">Chưa gắn mác</option><option value="1">🎟️ Được quay</option></select>
         </div>
+        <div class="form-group"><label>Số lượt quay còn lại</label><input type="number" min="0" step="1" id="euSpinCount" value="0"></div>
       </div>
       <div style="display:flex; gap:8px; margin-top:6px;">
         <button type="button" class="btn btn-secondary btn-block" onclick="closeEditUserModal()">Hủy</button>
@@ -1157,6 +1020,7 @@
     }
   })();
 </script>
+
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getDatabase, ref, set, update, remove, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -1177,7 +1041,7 @@
 
   const ADMIN_PASS = 'PhucAn2026$';
   const TOP_TIER_MIN_POINTS = 100;
-  const CHECKIN_POINTS = 2; // Cá nhân +2 và Trưởng nhóm +2
+  const CHECKIN_POINTS = 2;
   const DEFAULT_RESET_PIN = '1234';
   const SAVED_PHONE_KEY = 'pa_saved_phone_only';
 
@@ -1188,198 +1052,59 @@
     rw_4: { icon: '👑', name: 'Miễn phí 1 tháng sân cố định', points: 100, targetRole: 'both', tierReq: 'diamond', imageUrl: '', desc: 'Mở khóa khi đạt Hạng Kim Cương (≥ 100 điểm).' }
   };
 
-  let usersMap = {};
-  let rewardsMap = {};
-  let requestsMap = {};
-  let redemptionsMap = {};
+  const DEFAULT_WHEEL_SEGMENTS = {
+    ws_1: { label: 'Quẻ Đầu Năm 🧧', type: 'fortune', color: '#dc2626', weight: 30, points: 0, limitStock: false, stock: null },
+    ws_2: { label: '+2 Điểm Thưởng', type: 'points', color: '#10b981', weight: 25, points: 2, limitStock: false, stock: null },
+    ws_3: { label: '1 Chai Revive', type: 'gift', color: '#0284c7', weight: 20, points: 0, limitStock: true, stock: 10 },
+    ws_4: { label: 'Lời Chúc May Mắn', type: 'fortune', color: '#d97706', weight: 20, points: 0, limitStock: false, stock: null },
+    ws_5: { label: '+5 Điểm VIP', type: 'points', color: '#7c3aed', weight: 10, points: 5, limitStock: false, stock: null },
+    ws_6: { label: '1 Quấn Cán Vợt', type: 'gift', color: '#059669', weight: 5, points: 0, limitStock: true, stock: 5 }
+  };
 
+  const DEFAULT_FORTUNES = [
+    "Chúc bạn năm mới smash cắm sân, cầu qua lưới là ghi điểm, đối thủ nhìn theo chỉ biết cười trừ!",
+    "Năm mới tay dẻo chân nhanh, lưới cao không ngại, phông cầu tới cuối sân, đánh đâu thắng đó!",
+    "Chúc lông thủ luôn giữ phong độ đỉnh cao, đánh 3 sét không mệt, đứt dây ít — trúng cầu xịn nhiều!",
+    "Quẻ Thượng Thượng: Hôm nay vía sân cực đẹp, rủ đồng đội đánh là dễ ăn chầu nước miễn phí lắm nha!",
+    "Chúc bạn một năm bình an, khỏe mạnh, giao lưu vui vẻ — thắng không kiêu, thua không quạu, ra sân là cười!",
+    "Tay cầm vợt vững, tâm thế ung dung, cầu bay chuẩn xác, điểm về ào ào!",
+    "Năm mới chúc bạn bỏ nhỏ sát lưới, đập cầu sấm sét, đánh đôi ăn ý như tri kỷ!",
+    "Quẻ Đại Cát: Sân rộng đường quang, gặp toàn kèo vui, cười suốt buổi tối, ngủ ngon tới sáng!",
+    "Chúc bạn năm mới sức khỏe dồi dào, chạy sân như gió, giữ vững ngôi đầu Bảng Vàng Phúc An!",
+    "Đầu năm bóc quẻ: Ra sân đủ mặt, đồng đội bao sân, cầu bền không gãy, tiền thưởng rủng rỉnh!"
+  ];
 
-  let adminCustFilter = 'all';
-  let adminCustQuery = '';
+  const FORTUNE_TITLES = [
+    "Quẻ Thượng Thượng — Smash Thần Sầu",
+    "Quẻ Đại Cát — Chân Chạy Như Gió",
+    "Quẻ May Mắn — Bỏ Nhỏ Sát Lưới",
+    "Quẻ Vui Vẻ — Đánh Đâu Thắng Đó",
+    "Quẻ Bình An — Ra Sân Là Cười"
+  ];
 
-  function normalizeVN(str) {
-    return (str || '')
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/đ/g, 'd')
-      .trim();
-  }
+  let usersMap = {}, rewardsMap = {}, requestsMap = {}, redemptionsMap = {};
+  let wheelConfig = { isOpen: false, segments: {}, fortunes: [] };
+  let wheelWinsMap = {};
+  let adminCustFilter = 'all', adminCustQuery = '', winFilter = 'pending';
+  let currentPhone = '', selectedAuthRole = 'guest', selectedGroupSize = 5;
+  let capturedFaceBase64 = '', uploadedRewardBase64 = '';
+  let currentLeaderboardTab = 'guest', currentRewardTab = 'own', adminRewardFilter = 'guest';
+  let isAdminAuthenticated = false, errorFocusTargetId = '';
+  let currentWheelAngle = 0;
+  window.isWheelSpinning = false;
 
+  function cleanPhone(p) { return (p || '').replace(/\D/g, ''); }
+  function normalizeVN(str) { return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim(); }
   function matchUserQuery(u, rawQuery) {
     const q = normalizeVN(rawQuery);
     if (!q) return true;
     const phoneDigits = cleanPhone(rawQuery);
     const haystack = normalizeVN(`${u.name || ''} ${u.nickname || ''} ${u.phone || ''}`);
-    if (haystack.includes(q)) return true;
-    if (phoneDigits && cleanPhone(u.phone || u.uid || '').includes(phoneDigits)) return true;
-    return false;
+    return haystack.includes(q) || (phoneDigits && cleanPhone(u.phone || u.uid || '').includes(phoneDigits));
   }
-
-  window.toggleRewardStockInput = () => {
-    const checked = document.getElementById('rwLimitStock').checked;
-    document.getElementById('rwStockWrap').classList.toggle('hidden', !checked);
-  };
-
-  window.adjustPendingPoints = (reqId, delta) => {
-    const input = document.getElementById('pendingPts_' + reqId);
-    if (!input) return;
-    const next = Math.max(0, Math.round(((parseFloat(input.value) || 0) + delta) * 10) / 10);
-    input.value = next;
-  };
-
-  window.setAdminCustFilter = (f) => {
-    adminCustFilter = f;
-    document.getElementById('admCustFilterAll').classList.toggle('active', f === 'all');
-    document.getElementById('admCustFilterGuest').classList.toggle('active', f === 'guest');
-    document.getElementById('admCustFilterLeader').classList.toggle('active', f === 'leader');
-    renderAdminCustomersTable();
-  };
-
-  window.handleAdminCustSearch = () => {
-    const input = document.getElementById('adminCustSearchInput');
-    const q = (input.value || '').trim();
-    adminCustQuery = q;
-    document.getElementById('adminCustSearchClear').classList.toggle('show', !!q);
-
-    const drop = document.getElementById('adminCustSuggestList');
-    if (!q) {
-      drop.classList.remove('open');
-      renderAdminCustomersTable();
-      return;
-    }
-
-    const matches = Object.entries(usersMap)
-      .map(([uid, u]) => ({ uid, ...u }))
-      .filter(u => matchUserQuery(u, q))
-      .slice(0, 8);
-
-    if (!matches.length) {
-      drop.innerHTML = `<div class="suggest-item" style="color:var(--muted); cursor:default;">Không tìm thấy tài khoản khớp "${q}"</div>`;
-    } else {
-      drop.innerHTML = matches.map(u => `
-        <div class="suggest-item" onclick="pickAdminCustSuggest('${u.uid}')">
-          <div><b>${getDisplayName(u)}</b> <span style="color:var(--muted); font-size:0.78rem;">(${u.phone || u.uid})</span></div>
-          <b style="color:var(--primary-dark);">${u.points || 0} pt</b>
-        </div>
-      `).join('');
-    }
-    drop.classList.add('open');
-    renderAdminCustomersTable();
-  };
-
-  window.pickAdminCustSuggest = (uid) => {
-    const u = usersMap[uid];
-    if (!u) return;
-    document.getElementById('adminCustSearchInput').value = u.phone || getDisplayName(u);
-    adminCustQuery = u.phone || getDisplayName(u);
-    document.getElementById('adminCustSuggestList').classList.remove('open');
-    renderAdminCustomersTable();
-  };
-
-  window.clearAdminCustSearch = () => {
-    document.getElementById('adminCustSearchInput').value = '';
-    adminCustQuery = '';
-    document.getElementById('adminCustSearchClear').classList.remove('show');
-    document.getElementById('adminCustSuggestList').classList.remove('open');
-    renderAdminCustomersTable();
-  };
-
-  function renderAdminCustomersTable() {
-    const uArr = Object.entries(usersMap)
-      .map(([uid, u]) => ({ uid, ...u }))
-      .filter(u => adminCustFilter === 'all' || (u.role || 'guest') === adminCustFilter)
-      .filter(u => matchUserQuery(u, adminCustQuery))
-      .sort((a, b) => (b.points || 0) - (a.points || 0));
-
-    const displayArr = adminCustQuery ? uArr : uArr.slice(0, 30);
-    const bodyEl = document.getElementById('adminCustomerTable');
-    if (!bodyEl) return;
-    bodyEl.innerHTML = displayArr.length ? displayArr.map(u => `
-      <tr>
-        <td><b>${u.phone || u.uid}</b></td>
-        <td>
-          <b>${u.name}</b>
-          ${u.nickname ? `<br><span style="font-size:0.76rem; color:var(--primary-dark);">Biệt danh: ${u.nickname}</span>` : ''}
-        </td>
-        <td><span class="pill ${u.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${u.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}</span></td>
-        <td><b style="color:var(--primary-dark);">${u.points || 0} pt</b></td>
-        <td style="white-space:nowrap;">
-          <button class="btn btn-secondary btn-sm" onclick="openEditUser('${u.uid}')">Sửa</button>
-          <button class="btn btn-warning btn-sm" onclick="resetUserPin('${u.uid}')">Reset PIN</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteUser('${u.uid}')">Xóa</button>
-        </td>
-      </tr>
-    `).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:16px;">Không tìm thấy khách hàng phù hợp.</td></tr>`;
-  }
-
-  window.handleRedeemSearch = () => {
-    const q = (document.getElementById('redeemSearchInput').value || '').trim();
-    document.getElementById('redeemSearchClear').classList.toggle('show', !!q);
-    const drop = document.getElementById('redeemSuggestList');
-    if (!q) { drop.classList.remove('open'); return; }
-
-    const matches = Object.entries(usersMap)
-      .map(([uid, u]) => ({ uid, ...u }))
-      .filter(u => matchUserQuery(u, q))
-      .slice(0, 8);
-
-    if (!matches.length) {
-      drop.innerHTML = `<div class="suggest-item" style="color:var(--muted); cursor:default;">Không tìm thấy khách khớp "${q}"</div>`;
-    } else {
-      drop.innerHTML = matches.map(u => `
-        <div class="suggest-item" onclick="pickRedeemCustomer('${u.uid}')">
-          <div><b>${getDisplayName(u)}</b> <span style="color:var(--muted); font-size:0.78rem;">(${u.phone || u.uid})</span></div>
-          <b style="color:var(--primary-dark);">${u.points || 0} pt</b>
-        </div>
-      `).join('');
-    }
-    drop.classList.add('open');
-  };
-
-  window.pickRedeemCustomer = (uid) => {
-    const sel = document.getElementById('redeemUserSelect');
-    sel.value = uid;
-    const u = usersMap[uid];
-    if (u) document.getElementById('redeemSearchInput').value = `${getDisplayName(u)} (${u.phone || uid})`;
-    document.getElementById('redeemSuggestList').classList.remove('open');
-    window.populateRedeemRewards();
-  };
-
-  window.clearRedeemSearch = () => {
-    document.getElementById('redeemSearchInput').value = '';
-    document.getElementById('redeemSearchClear').classList.remove('show');
-    document.getElementById('redeemSuggestList').classList.remove('open');
-  };
-
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.admin-search-box')) {
-      document.querySelectorAll('.suggest-dropdown').forEach(d => d.classList.remove('open'));
-    }
-  });
-
-  let currentPhone = '';
-  let selectedAuthRole = 'guest';
-  let selectedGroupSize = 5;
-  let capturedFaceBase64 = '';
-  let uploadedRewardBase64 = '';
-  let currentLeaderboardTab = 'guest';
-  let currentRewardTab = 'own'; // 'own' | 'both' | 'top_tier'
-  let adminRewardFilter = 'guest'; // 'guest' | 'leader' | 'both'
-  let isAdminAuthenticated = false;
-  let introDone = false;
-  let errorFocusTargetId = '';
-
-  function cleanPhone(p) { return (p || '').replace(/\D/g, ''); }
-  function formatNowVN() {
-    return new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
-  }
+  function formatNowVN() { return new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }); }
   function getTodayVN() { return new Date().toLocaleDateString('vi-VN'); }
-  function getDisplayName(u) {
-    if (!u) return 'Khách';
-    const nick = (u.nickname || '').trim();
-    return nick ? nick : (u.name || 'Khách');
-  }
+  function getDisplayName(u) { if (!u) return 'Khách'; const nick = (u.nickname || '').trim(); return nick ? nick : (u.name || 'Khách'); }
   function toast(msg, isError = false) {
     const el = document.createElement('div');
     el.className = 'toast' + (isError ? ' error' : '');
@@ -1388,13 +1113,11 @@
     setTimeout(() => el.remove(), 3500);
   }
   async function hashPin(pin, phoneKey) {
-    const text = `PA_SALT_2026:${phoneKey}:${pin}`;
-    const enc = new TextEncoder().encode(text);
+    const enc = new TextEncoder().encode(`PA_SALT_2026:${phoneKey}:${pin}`);
     const buf = await crypto.subtle.digest('SHA-256', enc);
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
-  /* =============== POPUP BÁO LỖI ĐĂNG NHẬP (X/5 LẦN) =============== */
   function showAuthErrorModal(title, htmlMsg, focusId = '') {
     errorFocusTargetId = focusId;
     document.getElementById('authErrorTitle').textContent = title;
@@ -1410,48 +1133,15 @@
     }
   };
 
-  /* =============== INTRO 8.19 GIÂY =============== */
-  window.__afterIntroPrefill = prefillSavedPhone;
-  const _oldIntroDisabled = true;
-  const INTRO_DURATION_MS = 8190;
-  let introTimer = null;
-  let introStarted = false;
-
-  function startIntroSequence() {
-    if (introStarted || introDone) return;
-    introStarted = true;
-    const bar = document.querySelector('.intro-progress-bar');
-    if (bar) {
-      bar.classList.remove('intro-playing');
-      void bar.offsetWidth;
-      bar.classList.add('intro-playing');
-    }
-    clearTimeout(introTimer);
-    introTimer = setTimeout(() => {
-      if (!introDone) window.finishIntro();
-    }, INTRO_DURATION_MS);
-  }
-
-  // finishIntro đã được tách sang script độc lập phía trên để tránh kẹt intro
-
-  const introImg = document.getElementById('introMedia');
-  if (introImg) {
-    // Intro đã chạy ở script độc lập
-  }
-
-  /* =============== ĐĂNG NHẬP / ĐĂNG KÝ =============== */
   function prefillSavedPhone() {
     const saved = localStorage.getItem(SAVED_PHONE_KEY) || '';
     const loginPhoneEl = document.getElementById('loginPhone');
     const clearBtn = document.getElementById('btnClearSavedPhone');
-    if (saved) {
-      loginPhoneEl.value = saved;
-      clearBtn.classList.remove('hidden');
-      document.getElementById('loginPin').focus();
-    } else {
-      clearBtn.classList.add('hidden');
-    }
+    if (saved) { loginPhoneEl.value = saved; clearBtn.classList.remove('hidden'); document.getElementById('loginPin').focus(); }
+    else { clearBtn.classList.add('hidden'); }
   }
+  window.__afterIntroPrefill = prefillSavedPhone;
+
   window.clearSavedPhone = () => {
     localStorage.removeItem(SAVED_PHONE_KEY);
     document.getElementById('loginPhone').value = '';
@@ -1472,60 +1162,34 @@
     document.getElementById('roleLeaderCard').classList.toggle('active', role === 'leader');
   };
 
-  function getLockInfo(phoneKey) {
-    try { return JSON.parse(localStorage.getItem(`pa_pin_lock_${phoneKey}`) || '{"fails":0,"until":0}'); }
-    catch { return { fails: 0, until: 0 }; }
-  }
-  function setLockInfo(phoneKey, info) {
-    localStorage.setItem(`pa_pin_lock_${phoneKey}`, JSON.stringify(info));
-  }
+  function getLockInfo(phoneKey) { try { return JSON.parse(localStorage.getItem(`pa_pin_lock_${phoneKey}`) || '{"fails":0,"until":0}'); } catch { return { fails: 0, until: 0 }; } }
+  function setLockInfo(phoneKey, info) { localStorage.setItem(`pa_pin_lock_${phoneKey}`, JSON.stringify(info)); }
 
   document.getElementById('loginForm').addEventListener('submit', async e => {
     e.preventDefault();
     const rawPhone = document.getElementById('loginPhone').value.trim();
     const key = cleanPhone(rawPhone);
     const pin = document.getElementById('loginPin').value.trim();
-
-    if (!key) {
-      return showAuthErrorModal('Số điện thoại không hợp lệ', 'Vui lòng nhập đúng số điện thoại của bạn.', 'loginPhone');
-    }
-    if (!/^\d{4,6}$/.test(pin)) {
-      return showAuthErrorModal('Mã PIN chưa đúng định dạng', 'Mã PIN phải gồm từ <b>4 đến 6 chữ số</b>.', 'loginPin');
-    }
-
-    const lock = getLockInfo(key);
-    const now = Date.now();
-    if (lock.until > now) {
-      const secs = Math.ceil((lock.until - now) / 1000);
-      return showAuthErrorModal('Tài khoản tạm khóa', `Bạn đã nhập sai mã PIN <b>5/5 lần</b>.<br>Vui lòng thử lại sau <b>${secs} giây</b>.`, 'loginPin');
-    }
-
+    if (!key) return showAuthErrorModal('Số điện thoại không hợp lệ', 'Vui lòng nhập đúng số điện thoại của bạn.', 'loginPhone');
+    if (!/^\d{4,6}$/.test(pin)) return showAuthErrorModal('Mã PIN chưa đúng định dạng', 'Mã PIN phải gồm từ <b>4 đến 6 chữ số</b>.', 'loginPin');
+    const lock = getLockInfo(key), now = Date.now();
+    if (lock.until > now) return showAuthErrorModal('Tài khoản tạm khóa', `Bạn đã nhập sai mã PIN <b>5/5 lần</b>.<br>Vui lòng thử lại sau <b>${Math.ceil((lock.until - now) / 1000)} giây</b>.`, 'loginPin');
     const user = usersMap[key];
-    if (!user) {
-      return showAuthErrorModal('Không tìm thấy tài khoản', `Số điện thoại <b>${rawPhone}</b> chưa được đăng ký.<br>Vui lòng kiểm tra lại hoặc chuyển sang tab <b>Đăng ký</b>.`, 'loginPhone');
-    }
-
+    if (!user) return showAuthErrorModal('Không tìm thấy tài khoản', `Số điện thoại <b>${rawPhone}</b> chưa được đăng ký.<br>Vui lòng kiểm tra lại hoặc chuyển sang tab <b>Đăng ký</b>.`, 'loginPhone');
     const inputHash = await hashPin(pin, key);
     if (!user.pinHash) {
       await update(ref(db, 'badminton/users/' + key), { pinHash: inputHash });
       toast('Đã thiết lập mã PIN bảo mật cho tài khoản cũ của bạn!');
     } else if (user.pinHash !== inputHash) {
       const newFails = (lock.fails || 0) + 1;
-      if (newFails >= 5) {
-        setLockInfo(key, { fails: 0, until: now + 60000 });
-        document.getElementById('loginPin').value = '';
-        return showAuthErrorModal('Tạm khóa 1 phút', `Bạn đã nhập sai mã PIN <b>5/5 lần</b> liên tiếp.<br>Vui lòng chờ <b>60 giây</b> rồi thử lại.`, 'loginPin');
-      } else {
-        setLockInfo(key, { fails: newFails, until: 0 });
-        document.getElementById('loginPin').value = '';
-        return showAuthErrorModal('Sai mã PIN', `Bạn đã nhập sai <b>${newFails}/5 lần</b>.<br>Còn <b>${5 - newFails}</b> lần thử trước khi bị tạm khóa 1 phút.`, 'loginPin');
-      }
+      document.getElementById('loginPin').value = '';
+      if (newFails >= 5) { setLockInfo(key, { fails: 0, until: now + 60000 }); return showAuthErrorModal('Tạm khóa 1 phút', `Bạn đã nhập sai mã PIN <b>5/5 lần</b> liên tiếp.<br>Vui lòng chờ <b>60 giây</b> rồi thử lại.`, 'loginPin'); }
+      setLockInfo(key, { fails: newFails, until: 0 });
+      return showAuthErrorModal('Sai mã PIN', `Bạn đã nhập sai <b>${newFails}/5 lần</b>.<br>Còn <b>${5 - newFails}</b> lần thử trước khi bị tạm khóa 1 phút.`, 'loginPin');
     }
-
     setLockInfo(key, { fails: 0, until: 0 });
     localStorage.setItem(SAVED_PHONE_KEY, rawPhone);
-    currentPhone = key;
-    currentRewardTab = 'own';
+    currentPhone = key; currentRewardTab = 'own';
     document.getElementById('loginPin').value = '';
     document.getElementById('authScreen').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
@@ -1540,7 +1204,6 @@
     const name = document.getElementById('regName').value.trim();
     const nickname = document.getElementById('regNickname').value.trim();
     const pin = document.getElementById('regPin').value.trim();
-
     if (!key) return showAuthErrorModal('Số điện thoại không hợp lệ', 'Vui lòng nhập đúng số điện thoại của bạn.', 'regPhone');
     if (!/^\d{4,6}$/.test(pin)) return showAuthErrorModal('Mã PIN chưa hợp lệ', 'Mã PIN phải gồm từ <b>4 đến 6 chữ số</b>.', 'regPin');
     if (usersMap[key]) {
@@ -1548,21 +1211,10 @@
       document.getElementById('loginPhone').value = rawPhone;
       return showAuthErrorModal('Số điện thoại đã tồn tại', `SĐT <b>${rawPhone}</b> đã được đăng ký trước đó.<br>Vui lòng chuyển sang tab <b>Đăng nhập</b> và nhập mã PIN.`, 'loginPin');
     }
-
     const pinHash = await hashPin(pin, key);
-    await set(ref(db, 'badminton/users/' + key), {
-      phone: rawPhone,
-      name,
-      nickname,
-      role: selectedAuthRole,
-      points: 0,
-      pinHash,
-      lastUpdated: getTodayVN()
-    });
-
+    await set(ref(db, 'badminton/users/' + key), { phone: rawPhone, name, nickname, role: selectedAuthRole, points: 0, spinEligible: false, spinCount: 0, pinHash, lastUpdated: getTodayVN() });
     localStorage.setItem(SAVED_PHONE_KEY, rawPhone);
-    currentPhone = key;
-    currentRewardTab = 'own';
+    currentPhone = key; currentRewardTab = 'own';
     document.getElementById('registerForm').reset();
     document.getElementById('authScreen').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
@@ -1571,166 +1223,534 @@
   });
 
   window.logoutCustomer = () => {
-    currentPhone = '';
-    isAdminAuthenticated = false;
+    currentPhone = ''; isAdminAuthenticated = false;
     window.switchMode('customer');
     document.getElementById('mainApp').classList.add('hidden');
-    prefillSavedPhone();
-    window.switchAuthTab('login');
+    prefillSavedPhone(); window.switchAuthTab('login');
     document.getElementById('authScreen').classList.remove('hidden');
   };
 
-  /* =============== ĐỔI MÃ PIN CÁ NHÂN =============== */
-  window.openChangePinModal = () => {
-    document.getElementById('changePinForm').reset();
-    document.getElementById('changePinModal').classList.add('open');
-  };
+  window.openChangePinModal = () => { document.getElementById('changePinForm').reset(); document.getElementById('changePinModal').classList.add('open'); };
   window.closeChangePinModal = () => document.getElementById('changePinModal').classList.remove('open');
-
   document.getElementById('changePinForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const u = usersMap[currentPhone];
-    if (!u) return;
+    const u = usersMap[currentPhone]; if (!u) return;
     const oldPin = document.getElementById('cpOldPin').value.trim();
     const newPin = document.getElementById('cpNewPin').value.trim();
     const confirmPin = document.getElementById('cpConfirmPin').value.trim();
-
     if (!/^\d{4,6}$/.test(newPin)) return toast('Mã PIN mới phải gồm 4–6 chữ số!', true);
     if (newPin !== confirmPin) return toast('Nhập lại mã PIN mới chưa khớp!', true);
-
     const oldHash = await hashPin(oldPin, currentPhone);
-    if (u.pinHash && u.pinHash !== oldHash) {
-      return toast('Mã PIN hiện tại không đúng!', true);
-    }
-
-    const newHash = await hashPin(newPin, currentPhone);
-    await update(ref(db, 'badminton/users/' + currentPhone), { pinHash: newHash });
-    window.closeChangePinModal();
-    toast('Đã đổi mã PIN thành công!');
+    if (u.pinHash && u.pinHash !== oldHash) return toast('Mã PIN hiện tại không đúng!', true);
+    await update(ref(db, 'badminton/users/' + currentPhone), { pinHash: await hashPin(newPin, currentPhone) });
+    window.closeChangePinModal(); toast('Đã đổi mã PIN thành công!');
   });
 
   /* =============== FIREBASE SYNC =============== */
   onValue(ref(db, 'badminton/users'), snap => { usersMap = snap.val() || {}; renderAll(); });
   onValue(ref(db, 'badminton/rewards'), snap => {
-    if (!snap.exists()) {
-      set(ref(db, 'badminton/rewards'), DEFAULT_REWARDS);
-      rewardsMap = { ...DEFAULT_REWARDS };
-    } else {
-      rewardsMap = snap.val() || {};
-    }
+    if (!snap.exists()) { set(ref(db, 'badminton/rewards'), DEFAULT_REWARDS); rewardsMap = { ...DEFAULT_REWARDS }; }
+    else { rewardsMap = snap.val() || {}; }
     renderAll();
   });
   onValue(ref(db, 'badminton/requests'), snap => { requestsMap = snap.val() || {}; renderAll(); });
   onValue(ref(db, 'badminton/redemptions'), snap => { redemptionsMap = snap.val() || {}; renderAll(); });
+  onValue(ref(db, 'badminton/wheelConfig'), snap => {
+    if (!snap.exists()) {
+      const def = { isOpen: false, segments: DEFAULT_WHEEL_SEGMENTS, fortunes: DEFAULT_FORTUNES };
+      set(ref(db, 'badminton/wheelConfig'), def);
+      wheelConfig = def;
+    } else {
+      const val = snap.val() || {};
+      wheelConfig = {
+        isOpen: !!val.isOpen,
+        segments: val.segments || DEFAULT_WHEEL_SEGMENTS,
+        fortunes: Array.isArray(val.fortunes) && val.fortunes.length ? val.fortunes : DEFAULT_FORTUNES
+      };
+    }
+    renderAll();
+    drawWheelCanvas();
+  });
+  onValue(ref(db, 'badminton/wheelWins'), snap => { wheelWinsMap = snap.val() || {}; renderAll(); });
 
-  /* =============== KHAI BÁO 1 CHẠM (+2 ĐIỂM CẢ CÁ NHÂN & TRƯỞNG NHÓM) =============== */
+  /* =============== LUCKY WHEEL LOGIC =============== */
+  function getWheelSegmentsList() {
+    return Object.entries(wheelConfig.segments || {}).map(([id, s]) => ({ id, ...s }));
+  }
+
+  function drawWheelCanvas() {
+    const canvas = document.getElementById('wheelCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const segs = getWheelSegmentsList();
+    const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, r = w / 2 - 4;
+    ctx.clearRect(0, 0, w, h);
+    if (!segs.length) return;
+    const slice = (Math.PI * 2) / segs.length;
+    segs.forEach((s, i) => {
+      const start = currentWheelAngle + i * slice;
+      const end = start + slice;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, start, end);
+      ctx.closePath();
+      ctx.fillStyle = s.color || (i % 2 === 0 ? '#10b981' : '#f59e0b');
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(start + slice / 2);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 13px Segoe UI, sans-serif';
+      const label = (s.label || '').length > 16 ? (s.label.slice(0, 15) + '…') : (s.label || '');
+      ctx.fillText(label, r - 14, 5);
+      ctx.restore();
+    });
+  }
+
+  window.openLuckyWheelModal = () => {
+    const me = usersMap[currentPhone];
+    if (!wheelConfig.isOpen) return toast('Sự kiện Vòng Quay hiện đang tạm đóng!', true);
+    if (!me || !me.spinEligible || (me.spinCount || 0) <= 0) {
+      return toast('Bạn chưa được gắn mác / hết lượt quay! Vui lòng liên hệ Admin.', true);
+    }
+    document.getElementById('modalSpinsLeft').textContent = me.spinCount || 0;
+    document.getElementById('btnSpinNow').disabled = false;
+    document.getElementById('luckyWheelModal').classList.add('open');
+    drawWheelCanvas();
+  };
+  window.closeLuckyWheelModal = () => document.getElementById('luckyWheelModal').classList.remove('open');
+  window.closeWheelResultModal = () => document.getElementById('wheelResultModal').classList.remove('open');
+
+  function pickWeightedSegment(segs) {
+    const avail = segs.map((s, idx) => ({ s, idx, w: (s.limitStock && (s.stock || 0) <= 0) ? 0 : Math.max(0, Number(s.weight) || 0) }));
+    const total = avail.reduce((sum, item) => sum + item.w, 0);
+    if (total <= 0) {
+      const fIdx = segs.findIndex(s => s.type === 'fortune');
+      return fIdx >= 0 ? fIdx : 0;
+    }
+    let rnd = Math.random() * total;
+    for (const item of avail) {
+      if (item.w <= 0) continue;
+      rnd -= item.w;
+      if (rnd <= 0) return item.idx;
+    }
+    return avail[0].idx;
+  }
+
+  window.spinLuckyWheel = async () => {
+    if (window.isWheelSpinning) return;
+    const me = usersMap[currentPhone];
+    if (!me || !wheelConfig.isOpen) return toast('Vòng quay hiện không khả dụng!', true);
+    const curSpins = me.spinCount || 0;
+    if (!me.spinEligible || curSpins <= 0) return toast('Bạn đã hết lượt quay!', true);
+
+    const segs = getWheelSegmentsList();
+    if (!segs.length) return toast('Chưa có ô quà nào trên vòng quay!', true);
+
+    window.isWheelSpinning = true;
+    document.getElementById('btnSpinNow').disabled = true;
+
+    const winIdx = pickWeightedSegment(segs);
+    const winSeg = segs[winIdx];
+    const nextSpins = Math.max(0, curSpins - 1);
+
+    // Trừ lượt ngay để chống F5 quay lại
+    await update(ref(db, 'badminton/users/' + currentPhone), {
+      spinCount: nextSpins,
+      spinEligible: nextSpins > 0
+    });
+    document.getElementById('modalSpinsLeft').textContent = nextSpins;
+
+    const slice = (Math.PI * 2) / segs.length;
+    const pointerAngle = -Math.PI / 2;
+    const targetMod = pointerAngle - (winIdx * slice + slice / 2);
+    const extraSpins = (5 + Math.floor(Math.random() * 2)) * Math.PI * 2;
+    const startAngle = currentWheelAngle;
+    const normalizedDiff = ((targetMod - startAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    const endAngle = startAngle + extraSpins + normalizedDiff;
+    const duration = 4200;
+    const startTime = performance.now();
+
+    function animate(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      currentWheelAngle = startAngle + (endAngle - startAngle) * ease;
+      drawWheelCanvas();
+      if (t < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        window.isWheelSpinning = false;
+        handleWheelSpinResult(me, winSeg, nextSpins);
+      }
+    }
+    requestAnimationFrame(animate);
+  };
+
+  async function handleWheelSpinResult(me, seg, spinsLeft) {
+    document.getElementById('btnSpinNow').disabled = spinsLeft <= 0;
+    const nowText = formatNowVN();
+
+    if (seg.type === 'fortune') {
+      const pool = (wheelConfig.fortunes && wheelConfig.fortunes.length) ? wheelConfig.fortunes : DEFAULT_FORTUNES;
+      const wish = pool[Math.floor(Math.random() * pool.length)];
+      const title = FORTUNE_TITLES[Math.floor(Math.random() * FORTUNE_TITLES.length)];
+      const luckNum = String(Math.floor(Math.random() * 90) + 10);
+      document.getElementById('wrBadge').textContent = '🧧 Bóc Quẻ Đầu Năm';
+      document.getElementById('wrTitle').textContent = title;
+      document.getElementById('wrText').textContent = `"${wish}"`;
+      document.getElementById('wrMeta').innerHTML = `✨ Số may mắn hôm nay: <b>${luckNum}</b> • Chúc ${getDisplayName(me)} ra sân thật vui!`;
+      document.getElementById('wheelResultModal').classList.add('open');
+      return;
+    }
+
+    // Trừ tồn kho nếu có giới hạn
+    if (seg.limitStock) {
+      await update(ref(db, 'badminton/wheelConfig/segments/' + seg.id), {
+        stock: Math.max(0, (seg.stock || 0) - 1)
+      });
+    }
+
+    // Ghi vào MỤC THÔNG BÁO TRÚNG THƯỞNG riêng của Admin (không lẫn câu chúc)
+    await push(ref(db, 'badminton/wheelWins'), {
+      uid: currentPhone,
+      phone: me.phone || currentPhone,
+      name: getDisplayName(me),
+      rewardLabel: seg.label,
+      rewardType: seg.type,
+      points: seg.type === 'points' ? (Number(seg.points) || 0) : 0,
+      status: 'pending',
+      createdAt: nowText,
+      timestamp: Date.now()
+    });
+
+    document.getElementById('wrBadge').textContent = seg.type === 'points' ? '⭐ Trúng Điểm Thưởng' : '🎁 Trúng Quà Hiện Vật';
+    document.getElementById('wrTitle').textContent = `Chúc Mừng ${getDisplayName(me)}!`;
+    document.getElementById('wrText').textContent = `Bạn vừa quay trúng: ${seg.label}`;
+    document.getElementById('wrMeta').innerHTML = seg.type === 'points'
+      ? `Điểm sẽ được cộng ngay khi <b>Admin duyệt thông báo trúng thưởng</b>.`
+      : `Vui lòng đưa màn hình này cho <b>Admin tại quầy</b> để nhận quà nhé!`;
+    document.getElementById('wheelResultModal').classList.add('open');
+  }
+
+  /* =============== ADMIN: VÒNG QUAY & THÔNG BÁO TRÚNG THƯỞNG =============== */
+  window.toggleWheelEvent = async () => {
+    const next = !wheelConfig.isOpen;
+    await update(ref(db, 'badminton/wheelConfig'), { isOpen: next });
+    toast(next ? 'Đã MỞ sự kiện Vòng Quay May Mắn!' : 'Đã ĐÓNG sự kiện Vòng Quay.');
+  };
+
+  window.bulkGrantSpins = async (target) => {
+    const uArr = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).sort((a, b) => (b.points || 0) - (a.points || 0));
+    let targets = [];
+    if (target === 'leader') targets = uArr.filter(u => u.role === 'leader');
+    else if (target === 'guest') targets = uArr.filter(u => (u.role || 'guest') === 'guest');
+    else if (target === 'top10') targets = uArr.slice(0, 10);
+    if (!targets.length) return toast('Không có tài khoản nào trong nhóm này.', true);
+    if (!confirm(`Cấp +1 lượt quay & gắn mác cho ${targets.length} người?`)) return;
+    const updates = {};
+    targets.forEach(u => {
+      updates[`badminton/users/${u.uid}/spinEligible`] = true;
+      updates[`badminton/users/${u.uid}/spinCount`] = (u.spinCount || 0) + 1;
+    });
+    await update(ref(db), updates);
+    toast(`Đã cấp +1 lượt quay cho ${targets.length} tài khoản!`);
+  };
+
+  window.bulkClearAllSpins = async () => {
+    if (!confirm('Thu hồi TẤT CẢ lượt quay & gỡ mác của mọi người?')) return;
+    const updates = {};
+    Object.keys(usersMap).forEach(uid => {
+      updates[`badminton/users/${uid}/spinEligible`] = false;
+      updates[`badminton/users/${uid}/spinCount`] = 0;
+    });
+    await update(ref(db), updates);
+    toast('Đã thu hồi toàn bộ lượt quay.');
+  };
+
+  window.quickAddSpin = async (uid, delta) => {
+    const u = usersMap[uid]; if (!u) return;
+    const next = Math.max(0, (u.spinCount || 0) + delta);
+    await update(ref(db, 'badminton/users/' + uid), { spinCount: next, spinEligible: next > 0 });
+    toast(`${getDisplayName(u)}: còn ${next} lượt quay`);
+  };
+
+  window.setWinFilter = (f) => {
+    winFilter = f;
+    document.getElementById('winFilterPending').classList.toggle('active', f === 'pending');
+    document.getElementById('winFilterAll').classList.toggle('active', f === 'all');
+    document.getElementById('winFilterDone').classList.toggle('active', f === 'claimed');
+    renderAdminWheelWins();
+  };
+
+  function renderAdminWheelWins() {
+    const winsArr = Object.entries(wheelWinsMap).map(([id, w]) => ({ id, ...w })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    const pendingCount = winsArr.filter(w => w.status === 'pending').length;
+    const badge = document.getElementById('adminWheelWinBadge');
+    badge.textContent = pendingCount;
+    badge.classList.toggle('hidden', pendingCount === 0);
+
+    const filtered = winsArr.filter(w => winFilter === 'all' || w.status === winFilter);
+    const tbody = document.getElementById('adminWheelWinsTable');
+    if (!tbody) return;
+    tbody.innerHTML = filtered.length ? filtered.map(w => `
+      <tr>
+        <td><span style="font-size:0.76rem; color:var(--muted);">${w.createdAt}</span></td>
+        <td><b>${w.name}</b><br><span style="font-size:0.75rem; color:var(--muted);">${w.phone}</span></td>
+        <td><b>${w.rewardType === 'points' ? '⭐' : '🎁'} ${w.rewardLabel}</b></td>
+        <td><span class="pill ${w.status === 'pending' ? 'pill-pending' : 'pill-approved'}">${w.status === 'pending' ? 'Chờ trao' : 'Đã trao'}</span></td>
+        <td style="white-space:nowrap;">
+          ${w.status === 'pending' ? `<button class="btn btn-primary btn-sm" onclick="claimWheelWin('${w.id}')">✓ Đã trao / Duyệt</button>` : ''}
+          <button class="btn btn-danger btn-sm" onclick="deleteWheelWin('${w.id}')">✕</button>
+        </td>
+      </tr>
+    `).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:16px;">Chưa có thông báo trúng thưởng nào.</td></tr>`;
+  }
+
+  window.claimWheelWin = async (id) => {
+    const w = wheelWinsMap[id]; if (!w || w.status === 'claimed') return;
+    if (w.rewardType === 'points' && (w.points || 0) > 0) {
+      const u = usersMap[w.uid];
+      if (u) {
+        const nextPts = Math.round(((u.points || 0) + Number(w.points)) * 10) / 10;
+        await update(ref(db, 'badminton/users/' + w.uid), { points: nextPts, lastUpdated: getTodayVN() });
+      }
+    }
+    await update(ref(db, 'badminton/wheelWins/' + id), { status: 'claimed' });
+    toast(w.rewardType === 'points' ? `Đã duyệt +${w.points} pt cho ${w.name}!` : `Đã đánh dấu trao "${w.rewardLabel}" cho ${w.name}!`);
+  };
+
+  window.deleteWheelWin = async (id) => {
+    if (!confirm('Xóa thông báo trúng thưởng này?')) return;
+    await remove(ref(db, 'badminton/wheelWins/' + id));
+    toast('Đã xóa thông báo.');
+  };
+
+  window.toggleWsFields = () => {
+    const t = document.getElementById('wsType').value;
+    document.getElementById('wsPointsWrap').classList.toggle('hidden', t !== 'points');
+    document.getElementById('wsStockWrap').classList.toggle('hidden', t === 'fortune');
+  };
+
+  document.getElementById('wheelSegForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const id = document.getElementById('editWheelSegId').value;
+    const type = document.getElementById('wsType').value;
+    const limitStock = type !== 'fortune' && document.getElementById('wsLimitStock').checked;
+    const data = {
+      label: document.getElementById('wsLabel').value.trim(),
+      type,
+      color: document.getElementById('wsColor').value,
+      weight: Math.max(1, parseInt(document.getElementById('wsWeight').value, 10) || 10),
+      points: type === 'points' ? Math.max(0, parseFloat(document.getElementById('wsPoints').value) || 0) : 0,
+      limitStock,
+      stock: limitStock ? Math.max(0, parseInt(document.getElementById('wsStockInput').value, 10) || 0) : null
+    };
+    if (id) { await set(ref(db, 'badminton/wheelConfig/segments/' + id), data); toast('Đã cập nhật ô vòng quay!'); }
+    else { await push(ref(db, 'badminton/wheelConfig/segments'), data); toast('Đã thêm ô vòng quay mới!'); }
+    resetWheelSegForm();
+  });
+
+  window.editWheelSeg = (id) => {
+    const s = (wheelConfig.segments || {})[id]; if (!s) return;
+    document.getElementById('editWheelSegId').value = id;
+    document.getElementById('wsLabel').value = s.label || '';
+    document.getElementById('wsType').value = s.type || 'fortune';
+    document.getElementById('wsColor').value = s.color || '#10b981';
+    document.getElementById('wsWeight').value = s.weight || 10;
+    document.getElementById('wsPoints').value = s.points || 0;
+    document.getElementById('wsLimitStock').checked = !!s.limitStock;
+    document.getElementById('wsStockInput').value = s.stock ?? 5;
+    document.getElementById('wsStockInput').classList.toggle('hidden', !s.limitStock);
+    toggleWsFields();
+    document.getElementById('wheelSegFormTitle').textContent = '✏️ Sửa Ô Vòng Quay';
+    document.getElementById('btnSaveWheelSeg').textContent = 'Cập Nhật Ô';
+    document.getElementById('btnCancelWheelSeg').classList.remove('hidden');
+  };
+
+  window.resetWheelSegForm = () => {
+    document.getElementById('wheelSegForm').reset();
+    document.getElementById('editWheelSegId').value = '';
+    document.getElementById('wsColor').value = '#10b981';
+    document.getElementById('wsStockInput').classList.add('hidden');
+    toggleWsFields();
+    document.getElementById('wheelSegFormTitle').textContent = '➕ Thêm Ô Vòng Quay';
+    document.getElementById('btnSaveWheelSeg').textContent = 'Lưu Ô Vòng Quay';
+    document.getElementById('btnCancelWheelSeg').classList.add('hidden');
+  };
+
+  window.deleteWheelSeg = async (id) => {
+    if (!confirm('Xóa ô này khỏi vòng quay?')) return;
+    await remove(ref(db, 'badminton/wheelConfig/segments/' + id));
+    toast('Đã xóa ô.');
+  };
+
+  window.restoreDefaultWheel = async () => {
+    await set(ref(db, 'badminton/wheelConfig/segments'), DEFAULT_WHEEL_SEGMENTS);
+    toast('Đã khôi phục vòng quay mặc định.');
+  };
+
+  window.saveWheelFortunes = async () => {
+    const raw = document.getElementById('wheelFortunesInput').value || '';
+    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return toast('Cần ít nhất 1 câu chúc!', true);
+    await update(ref(db, 'badminton/wheelConfig'), { fortunes: lines });
+    toast(`Đã lưu ${lines.length} câu chúc bóc quẻ!`);
+  };
+
+  window.resetDefaultFortunes = () => {
+    document.getElementById('wheelFortunesInput').value = DEFAULT_FORTUNES.join('\n');
+    toast('Đã nạp mẫu câu chúc lông thủ (bấm Lưu để áp dụng).');
+  };
+
+  /* =============== ADMIN SEARCH & CUSTOMERS =============== */
+  window.toggleRewardStockInput = () => { document.getElementById('rwStockWrap').classList.toggle('hidden', !document.getElementById('rwLimitStock').checked); };
+  window.adjustPendingPoints = (reqId, delta) => {
+    const input = document.getElementById('pendingPts_' + reqId); if (!input) return;
+    input.value = Math.max(0, Math.round(((parseFloat(input.value) || 0) + delta) * 10) / 10);
+  };
+  window.setAdminCustFilter = (f) => {
+    adminCustFilter = f;
+    document.getElementById('admCustFilterAll').classList.toggle('active', f === 'all');
+    document.getElementById('admCustFilterGuest').classList.toggle('active', f === 'guest');
+    document.getElementById('admCustFilterLeader').classList.toggle('active', f === 'leader');
+    document.getElementById('admCustFilterSpin').classList.toggle('active', f === 'spin');
+    renderAdminCustomersTable();
+  };
+  window.handleAdminCustSearch = () => {
+    const q = (document.getElementById('adminCustSearchInput').value || '').trim();
+    adminCustQuery = q;
+    document.getElementById('adminCustSearchClear').classList.toggle('show', !!q);
+    const drop = document.getElementById('adminCustSuggestList');
+    if (!q) { drop.classList.remove('open'); renderAdminCustomersTable(); return; }
+    const matches = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).filter(u => matchUserQuery(u, q)).slice(0, 8);
+    drop.innerHTML = matches.length ? matches.map(u => `<div class="suggest-item" onclick="pickAdminCustSuggest('${u.uid}')"><div><b>${getDisplayName(u)}</b> <span style="color:var(--muted); font-size:0.78rem;">(${u.phone || u.uid})</span></div><b style="color:var(--primary-dark);">${u.points || 0} pt</b></div>`).join('') : `<div class="suggest-item" style="color:var(--muted); cursor:default;">Không tìm thấy "${q}"</div>`;
+    drop.classList.add('open'); renderAdminCustomersTable();
+  };
+  window.pickAdminCustSuggest = (uid) => {
+    const u = usersMap[uid]; if (!u) return;
+    document.getElementById('adminCustSearchInput').value = u.phone || getDisplayName(u);
+    adminCustQuery = u.phone || getDisplayName(u);
+    document.getElementById('adminCustSuggestList').classList.remove('open'); renderAdminCustomersTable();
+  };
+  window.clearAdminCustSearch = () => {
+    document.getElementById('adminCustSearchInput').value = ''; adminCustQuery = '';
+    document.getElementById('adminCustSearchClear').classList.remove('show');
+    document.getElementById('adminCustSuggestList').classList.remove('open'); renderAdminCustomersTable();
+  };
+  function renderAdminCustomersTable() {
+    const uArr = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u }))
+      .filter(u => {
+        if (adminCustFilter === 'all') return true;
+        if (adminCustFilter === 'spin') return (u.spinCount || 0) > 0;
+        return (u.role || 'guest') === adminCustFilter;
+      })
+      .filter(u => matchUserQuery(u, adminCustQuery))
+      .sort((a, b) => (b.points || 0) - (a.points || 0));
+    const displayArr = adminCustQuery ? uArr : uArr.slice(0, 30);
+    const bodyEl = document.getElementById('adminCustomerTable'); if (!bodyEl) return;
+    bodyEl.innerHTML = displayArr.length ? displayArr.map(u => `
+      <tr>
+        <td><b>${u.phone || u.uid}</b></td>
+        <td><b>${u.name}</b>${u.nickname ? `<br><span style="font-size:0.76rem; color:var(--primary-dark);">Biệt danh: ${u.nickname}</span>` : ''}</td>
+        <td><span class="pill ${u.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${u.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}</span></td>
+        <td><b style="color:var(--primary-dark);">${u.points || 0} pt</b></td>
+        <td style="white-space:nowrap;">
+          <span class="pill ${u.spinCount > 0 ? 'pill-spin' : ''}" style="${u.spinCount > 0 ? '' : 'background:#f1f5f9;color:#64748b;'}">🎟️ ${u.spinCount || 0}</span>
+          <button class="btn btn-secondary btn-sm" style="padding:3px 7px;" onclick="quickAddSpin('${u.uid}', 1)">+</button>
+          <button class="btn btn-secondary btn-sm" style="padding:3px 7px;" onclick="quickAddSpin('${u.uid}', -1)">−</button>
+        </td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-secondary btn-sm" onclick="openEditUser('${u.uid}')">Sửa</button>
+          <button class="btn btn-warning btn-sm" onclick="resetUserPin('${u.uid}')">Reset PIN</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteUser('${u.uid}')">Xóa</button>
+        </td>
+      </tr>`).join('') : `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:16px;">Không tìm thấy khách hàng phù hợp.</td></tr>`;
+  }
+  window.handleRedeemSearch = () => {
+    const q = (document.getElementById('redeemSearchInput').value || '').trim();
+    document.getElementById('redeemSearchClear').classList.toggle('show', !!q);
+    const drop = document.getElementById('redeemSuggestList');
+    if (!q) { drop.classList.remove('open'); return; }
+    const matches = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).filter(u => matchUserQuery(u, q)).slice(0, 8);
+    drop.innerHTML = matches.length ? matches.map(u => `<div class="suggest-item" onclick="pickRedeemCustomer('${u.uid}')"><div><b>${getDisplayName(u)}</b> <span style="color:var(--muted); font-size:0.78rem;">(${u.phone || u.uid})</span></div><b style="color:var(--primary-dark);">${u.points || 0} pt</b></div>`).join('') : `<div class="suggest-item" style="color:var(--muted); cursor:default;">Không tìm thấy "${q}"</div>`;
+    drop.classList.add('open');
+  };
+  window.pickRedeemCustomer = (uid) => {
+    document.getElementById('redeemUserSelect').value = uid;
+    const u = usersMap[uid]; if (u) document.getElementById('redeemSearchInput').value = `${getDisplayName(u)} (${u.phone || uid})`;
+    document.getElementById('redeemSuggestList').classList.remove('open'); window.populateRedeemRewards();
+  };
+  window.clearRedeemSearch = () => {
+    document.getElementById('redeemSearchInput').value = '';
+    document.getElementById('redeemSearchClear').classList.remove('show');
+    document.getElementById('redeemSuggestList').classList.remove('open');
+  };
+  document.addEventListener('click', (e) => { if (!e.target.closest('.admin-search-box')) document.querySelectorAll('.suggest-dropdown').forEach(d => d.classList.remove('open')); });
+
+  /* =============== CHECK-IN =============== */
   window.openCheckinSheet = () => {
-    const u = usersMap[currentPhone] || { name: 'Khách', role: 'guest' };
-    const isLeader = u.role === 'leader';
-
+    const u = usersMap[currentPhone] || { name: 'Khách', role: 'guest' }, isLeader = u.role === 'leader';
     document.getElementById('sheetUserHint').textContent = `${getDisplayName(u)} (${u.phone || currentPhone}) • ${isLeader ? '👑 Trưởng nhóm' : '🏃 Cá nhân'}`;
     document.getElementById('ciAutoTime').textContent = formatNowVN();
     document.getElementById('sheetGroupWrap').classList.toggle('hidden', !isLeader);
-    document.getElementById('sheetCameraLabel').innerHTML = isLeader
-      ? 'Chụp ảnh nhóm / đại diện tại sân (bắt buộc) <span style="color:var(--danger);">*</span>'
-      : 'Chụp ảnh khuôn mặt tại sân (bắt buộc) <span style="color:var(--danger);">*</span>';
-
-    capturedFaceBase64 = '';
-    document.getElementById('faceCameraInput').value = '';
-    document.getElementById('facePreviewImg').classList.add('hidden');
-    document.getElementById('facePreviewImg').src = '';
-
-    updatePreviewPoints();
+    document.getElementById('sheetCameraLabel').innerHTML = isLeader ? 'Chụp ảnh nhóm / đại diện tại sân (bắt buộc) <span style="color:var(--danger);">*</span>' : 'Chụp ảnh khuôn mặt tại sân (bắt buộc) <span style="color:var(--danger);">*</span>';
+    capturedFaceBase64 = ''; document.getElementById('faceCameraInput').value = '';
+    document.getElementById('facePreviewImg').classList.add('hidden'); document.getElementById('facePreviewImg').src = '';
+    document.getElementById('btnSubmitCheckin').disabled = true;
     document.getElementById('checkinSheet').classList.add('open');
   };
   window.closeCheckinSheet = () => document.getElementById('checkinSheet').classList.remove('open');
-
-  window.changeGroupSize = (delta) => {
-    selectedGroupSize = Math.max(1, selectedGroupSize + delta);
-    document.getElementById('sheetGroupSize').textContent = selectedGroupSize;
-    updatePreviewPoints();
-  };
-
-  function updatePreviewPoints() {
-    document.getElementById('btnSubmitCheckin').disabled = !capturedFaceBase64;
-  }
-
+  window.changeGroupSize = (delta) => { selectedGroupSize = Math.max(1, selectedGroupSize + delta); document.getElementById('sheetGroupSize').textContent = selectedGroupSize; };
   window.handleFaceCapture = (event) => {
-    const file = event.target.files[0];
-    if (!file) return;
+    const file = event.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const maxW = 320;
-        const scale = Math.min(1, maxW / img.width);
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas'), scale = Math.min(1, 320 / img.width);
+        canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
         canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
         capturedFaceBase64 = canvas.toDataURL('image/jpeg', 0.65);
-
-        const preview = document.getElementById('facePreviewImg');
-        preview.src = capturedFaceBase64;
-        preview.classList.remove('hidden');
-        updatePreviewPoints();
+        const preview = document.getElementById('facePreviewImg'); preview.src = capturedFaceBase64; preview.classList.remove('hidden');
+        document.getElementById('btnSubmitCheckin').disabled = false;
         toast('Đã chụp ảnh xác thực! Sẵn sàng gửi duyệt.');
       };
       img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   };
-
   window.submitCheckin = async () => {
-    const u = usersMap[currentPhone];
-    if (!u) return toast('Vui lòng đăng nhập lại!', true);
+    const u = usersMap[currentPhone]; if (!u) return toast('Vui lòng đăng nhập lại!', true);
     if (!capturedFaceBase64) return toast('Bạn bắt buộc phải chụp ảnh xác thực tại sân!', true);
-
     const today = getTodayVN();
-    const alreadyToday = Object.values(requestsMap).some(r => r.uid === currentPhone && r.dateKey === today && r.status !== 'rejected');
-    if (alreadyToday) return toast('Bạn đã khai báo hôm nay rồi! (Mỗi tài khoản tối đa 1 lần/ngày)', true);
-
-    const isLeader = u.role === 'leader';
-    const nowText = formatNowVN();
-
+    if (Object.values(requestsMap).some(r => r.uid === currentPhone && r.dateKey === today && r.status !== 'rejected')) return toast('Bạn đã khai báo hôm nay rồi! (Mỗi tài khoản tối đa 1 lần/ngày)', true);
+    const isLeader = u.role === 'leader', nowText = formatNowVN();
     await push(ref(db, 'badminton/requests'), {
-      uid: currentPhone,
-      phone: u.phone || currentPhone,
-      name: u.name,
-      nickname: u.nickname || '',
-      role: u.role,
-      groupSize: isLeader ? selectedGroupSize : 1,
-      slot: nowText,
-      dateKey: today,
-      points: CHECKIN_POINTS,
-      faceImg: capturedFaceBase64,
-      status: 'pending',
-      createdAt: nowText,
-      timestamp: Date.now()
+      uid: currentPhone, phone: u.phone || currentPhone, name: u.name, nickname: u.nickname || '',
+      role: u.role, groupSize: isLeader ? selectedGroupSize : 1, slot: nowText, dateKey: today,
+      points: CHECKIN_POINTS, faceImg: capturedFaceBase64, status: 'pending', createdAt: nowText, timestamp: Date.now()
     });
-    closeCheckinSheet();
-    toast(`Đã gửi khai báo +${CHECKIN_POINTS} pt! Chờ Admin duyệt.`);
+    closeCheckinSheet(); toast('Đã gửi yêu cầu Check-in! Chờ Admin duyệt & cộng điểm.');
   };
 
-  /* =============== ADMIN: UPLOAD ẢNH QUÀ + QUẢN LÝ 3 MỤC =============== */
+  /* =============== REWARDS ADMIN =============== */
   window.handleRewardImageUpload = (event) => {
-    const file = event.target.files[0];
-    if (!file) return;
+    const file = event.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const maxW = 420;
-        const scale = Math.min(1, maxW / img.width);
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas'), scale = Math.min(1, 420 / img.width);
+        canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
         canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
         uploadedRewardBase64 = canvas.toDataURL('image/jpeg', 0.72);
         document.getElementById('rwImageUrl').value = '';
-        const prev = document.getElementById('rwImgPreview');
-        prev.src = uploadedRewardBase64;
-        prev.classList.remove('hidden');
+        const prev = document.getElementById('rwImgPreview'); prev.src = uploadedRewardBase64; prev.classList.remove('hidden');
         document.getElementById('btnClearRwImg').classList.remove('hidden');
         toast('Đã chọn & nén ảnh quà gọn nhẹ!');
       };
@@ -1738,30 +1758,16 @@
     };
     reader.readAsDataURL(file);
   };
-
   window.syncRewardUrlPreview = () => {
-    const url = document.getElementById('rwImageUrl').value.trim();
-    const prev = document.getElementById('rwImgPreview');
-    if (url) {
-      uploadedRewardBase64 = '';
-      prev.src = url;
-      prev.classList.remove('hidden');
-      document.getElementById('btnClearRwImg').classList.remove('hidden');
-    } else if (!uploadedRewardBase64) {
-      prev.classList.add('hidden');
-      document.getElementById('btnClearRwImg').classList.add('hidden');
-    }
+    const url = document.getElementById('rwImageUrl').value.trim(), prev = document.getElementById('rwImgPreview');
+    if (url) { uploadedRewardBase64 = ''; prev.src = url; prev.classList.remove('hidden'); document.getElementById('btnClearRwImg').classList.remove('hidden'); }
+    else if (!uploadedRewardBase64) { prev.classList.add('hidden'); document.getElementById('btnClearRwImg').classList.add('hidden'); }
   };
-
   window.clearRewardImage = () => {
-    uploadedRewardBase64 = '';
-    document.getElementById('rwImgFileInput').value = '';
-    document.getElementById('rwImageUrl').value = '';
-    document.getElementById('rwImgPreview').src = '';
-    document.getElementById('rwImgPreview').classList.add('hidden');
+    uploadedRewardBase64 = ''; document.getElementById('rwImgFileInput').value = ''; document.getElementById('rwImageUrl').value = '';
+    document.getElementById('rwImgPreview').src = ''; document.getElementById('rwImgPreview').classList.add('hidden');
     document.getElementById('btnClearRwImg').classList.add('hidden');
   };
-
   window.setAdminRewardFilter = (filter) => {
     adminRewardFilter = filter;
     document.getElementById('admRwTabGuest').classList.toggle('active', filter === 'guest');
@@ -1769,74 +1775,40 @@
     document.getElementById('admRwTabBoth').classList.toggle('active', filter === 'both');
     renderAdminRewardList();
   };
-
   function renderAdminRewardList() {
-    const rwArr = Object.entries(rewardsMap)
-      .map(([id, r]) => ({ id, ...r }))
-      .filter(r => (r.targetRole || 'both') === adminRewardFilter)
-      .sort((a, b) => a.points - b.points);
-
+    const rwArr = Object.entries(rewardsMap).map(([id, r]) => ({ id, ...r })).filter(r => (r.targetRole || 'both') === adminRewardFilter).sort((a, b) => a.points - b.points);
     const listEl = document.getElementById('adminRewardList');
-    if (!rwArr.length) {
-      listEl.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:0.84rem; padding:16px;">Chưa có phần thưởng nào trong mục này.</div>`;
-      return;
-    }
+    if (!rwArr.length) { listEl.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:0.84rem; padding:16px;">Chưa có phần thưởng nào trong mục này.</div>`; return; }
     listEl.innerHTML = rwArr.map(r => {
-      const thumb = r.imageUrl
-        ? `<img src="${r.imageUrl}" class="rw-admin-thumb" alt="${r.name}">`
-        : `<div class="rw-admin-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:#f1f5f9;">${r.icon || '🎁'}</div>`;
-      const vipBadge = r.tierReq === 'diamond' ? ' <span class="pill pill-vip">💎 Cấp cao nhất</span>' : '';
-      const stockBadge = r.limitStock
-        ? (r.stock > 0 ? ` <span class="pill pill-stock">Còn ${r.stock}</span>` : ` <span class="pill pill-out">Hết quà</span>`)
-        : '';
-      return `
-        <div style="border:1px solid var(--border); border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-            ${thumb}
-            <div style="min-width:0;">
-              <b style="font-size:0.88rem;">${r.name}</b> <span style="color:var(--accent-dark); font-size:0.78rem; font-weight:700;">(${r.points} pt)</span>
-              ${vipBadge}${stockBadge}
-            </div>
-          </div>
-          <div style="display:flex; gap:4px; flex-shrink:0;">
-            <button class="btn btn-secondary btn-sm" onclick="editReward('${r.id}')">Sửa</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteReward('${r.id}')">Xóa</button>
-          </div>
-        </div>
-      `;
+      const thumb = r.imageUrl ? `<img src="${r.imageUrl}" class="rw-admin-thumb" alt="${r.name}">` : `<div class="rw-admin-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:#f1f5f9;">${r.icon || '🎁'}</div>`;
+      const vipBadge = r.tierReq === 'diamond' ? ' <span class="pill pill-vip">💎 VIP</span>' : '';
+      const stockBadge = r.limitStock ? (r.stock > 0 ? ` <span class="pill pill-stock">Còn ${r.stock}</span>` : ` <span class="pill pill-out">Hết quà</span>`) : '';
+      return `<div style="border:1px solid var(--border); border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">${thumb}<div style="min-width:0;"><b style="font-size:0.88rem;">${r.name}</b> <span style="color:var(--accent-dark); font-size:0.78rem; font-weight:700;">(${r.points} pt)</span>${vipBadge}${stockBadge}</div></div>
+        <div style="display:flex; gap:4px; flex-shrink:0;"><button class="btn btn-secondary btn-sm" onclick="editReward('${r.id}')">Sửa</button><button class="btn btn-danger btn-sm" onclick="deleteReward('${r.id}')">Xóa</button></div>
+      </div>`;
     }).join('');
   }
-
   document.getElementById('rewardManageForm').addEventListener('submit', async e => {
     e.preventDefault();
     const id = document.getElementById('editRewardId').value;
-    const finalImg = uploadedRewardBase64 || document.getElementById('rwImageUrl').value.trim();
     const targetRole = document.getElementById('rwTargetRole').value;
+    const limitStock = document.getElementById('rwLimitStock').checked;
     const data = {
       icon: document.getElementById('rwIcon').value.trim() || '🎁',
       name: document.getElementById('rwName').value.trim(),
       points: parseFloat(document.getElementById('rwPoints').value),
-      imageUrl: finalImg,
-      targetRole,
-      tierReq: document.getElementById('rwTierReq').value,
-      limitStock: document.getElementById('rwLimitStock').checked,
-      stock: document.getElementById('rwLimitStock').checked ? Math.max(0, parseInt(document.getElementById('rwStock').value, 10) || 0) : null,
+      imageUrl: uploadedRewardBase64 || document.getElementById('rwImageUrl').value.trim(),
+      targetRole, tierReq: document.getElementById('rwTierReq').value, limitStock,
+      stock: limitStock ? Math.max(0, parseInt(document.getElementById('rwStock').value, 10) || 0) : null,
       desc: document.getElementById('rwDesc').value.trim()
     };
-    if (id) {
-      await set(ref(db, 'badminton/rewards/' + id), data);
-      toast('Đã cập nhật phần thưởng!');
-    } else {
-      await push(ref(db, 'badminton/rewards'), data);
-      toast('Đã thêm phần thưởng mới!');
-    }
-    window.setAdminRewardFilter(targetRole);
-    resetRewardForm();
+    if (id) { await set(ref(db, 'badminton/rewards/' + id), data); toast('Đã cập nhật phần thưởng!'); }
+    else { await push(ref(db, 'badminton/rewards'), data); toast('Đã thêm phần thưởng mới!'); }
+    window.setAdminRewardFilter(targetRole); resetRewardForm();
   });
-
   window.editReward = (id) => {
-    const r = rewardsMap[id];
-    if (!r) return;
+    const r = rewardsMap[id]; if (!r) return;
     document.getElementById('editRewardId').value = id;
     document.getElementById('rwIcon').value = r.icon || '🎁';
     document.getElementById('rwName').value = r.name || '';
@@ -1847,303 +1819,134 @@
     document.getElementById('rwLimitStock').checked = !!r.limitStock;
     document.getElementById('rwStock').value = (r.stock !== undefined && r.stock !== null) ? r.stock : 5;
     window.toggleRewardStockInput();
-
     if (r.imageUrl && r.imageUrl.startsWith('data:image')) {
-      uploadedRewardBase64 = r.imageUrl;
-      document.getElementById('rwImageUrl').value = '';
-      const prev = document.getElementById('rwImgPreview');
-      prev.src = r.imageUrl;
-      prev.classList.remove('hidden');
+      uploadedRewardBase64 = r.imageUrl; document.getElementById('rwImageUrl').value = '';
+      const prev = document.getElementById('rwImgPreview'); prev.src = r.imageUrl; prev.classList.remove('hidden');
       document.getElementById('btnClearRwImg').classList.remove('hidden');
-    } else {
-      uploadedRewardBase64 = '';
-      document.getElementById('rwImageUrl').value = r.imageUrl || '';
-      window.syncRewardUrlPreview();
-    }
-
+    } else { uploadedRewardBase64 = ''; document.getElementById('rwImageUrl').value = r.imageUrl || ''; window.syncRewardUrlPreview(); }
     document.getElementById('rewardFormTitle').textContent = '✏️ Chỉnh Sửa Phần Thưởng';
     document.getElementById('btnSaveReward').textContent = 'Cập Nhật';
     document.getElementById('btnCancelEditReward').classList.remove('hidden');
   };
-
   window.resetRewardForm = () => {
-    document.getElementById('rewardManageForm').reset();
-    document.getElementById('editRewardId').value = '';
-    document.getElementById('rwIcon').value = '🎁';
-    document.getElementById('rwTargetRole').value = adminRewardFilter;
-    document.getElementById('rwTierReq').value = 'normal';
-    document.getElementById('rwLimitStock').checked = false;
-    document.getElementById('rwStock').value = 5;
-    window.toggleRewardStockInput();
-    window.clearRewardImage();
+    document.getElementById('rewardManageForm').reset(); document.getElementById('editRewardId').value = '';
+    document.getElementById('rwIcon').value = '🎁'; document.getElementById('rwTargetRole').value = adminRewardFilter;
+    document.getElementById('rwTierReq').value = 'normal'; document.getElementById('rwLimitStock').checked = false;
+    document.getElementById('rwStock').value = 5; window.toggleRewardStockInput(); window.clearRewardImage();
     document.getElementById('rewardFormTitle').textContent = '➕ Thêm Phần Thưởng Mới';
     document.getElementById('btnSaveReward').textContent = 'Lưu Phần Thưởng';
     document.getElementById('btnCancelEditReward').classList.add('hidden');
   };
+  window.deleteReward = async (id) => { if (!confirm('Xóa phần thưởng này?')) return; await remove(ref(db, 'badminton/rewards/' + id)); toast('Đã xóa phần thưởng.'); };
+  window.restoreDefaultRewards = async () => { await set(ref(db, 'badminton/rewards'), DEFAULT_REWARDS); toast('Đã khôi phục danh sách quà mặc định.'); };
 
-  window.deleteReward = async (id) => {
-    if (!confirm('Xóa phần thưởng này?')) return;
-    await remove(ref(db, 'badminton/rewards/' + id));
-    toast('Đã xóa phần thưởng.');
-  };
-
-  window.restoreDefaultRewards = async () => {
-    await set(ref(db, 'badminton/rewards'), DEFAULT_REWARDS);
-    toast('Đã khôi phục danh sách quà mặc định.');
-  };
-
-  /* =============== ADMIN: DUYỆT / SỬA / RESET PIN / ĐỔI QUÀ =============== */
-  window.zoomFace = (src, title) => {
-    document.getElementById('faceZoomImg').src = src;
-    document.getElementById('faceZoomTitle').textContent = title;
-    document.getElementById('faceZoomModal').classList.add('open');
-  };
+  window.zoomFace = (src, title) => { document.getElementById('faceZoomImg').src = src; document.getElementById('faceZoomTitle').textContent = title; document.getElementById('faceZoomModal').classList.add('open'); };
   window.approveRequest = async (id) => {
-    const r = requestsMap[id];
-    if (!r) return;
+    const r = requestsMap[id]; if (!r) return;
     const ptsInput = document.getElementById('pendingPts_' + id);
     const finalPts = ptsInput ? Math.max(0, Math.round((parseFloat(ptsInput.value) || 0) * 10) / 10) : r.points;
-    const today = getTodayVN();
     const existing = usersMap[r.uid] || { name: r.name, nickname: r.nickname || '', phone: r.phone, role: r.role, points: 0 };
-    const newPts = Math.round(((existing.points || 0) + finalPts) * 10) / 10;
-    await update(ref(db, 'badminton/users/' + r.uid), { points: newPts, lastUpdated: today });
+    await update(ref(db, 'badminton/users/' + r.uid), { points: Math.round(((existing.points || 0) + finalPts) * 10) / 10, lastUpdated: getTodayVN() });
     await update(ref(db, 'badminton/requests/' + id), { status: 'approved', points: finalPts, faceImg: null });
     toast(`Đã duyệt +${finalPts} pt cho ${getDisplayName(existing)}`);
   };
-  window.rejectRequest = async (id) => {
-    await update(ref(db, 'badminton/requests/' + id), { status: 'rejected', faceImg: null });
-    toast('Đã từ chối yêu cầu.', true);
-  };
+  window.rejectRequest = async (id) => { await update(ref(db, 'badminton/requests/' + id), { status: 'rejected', faceImg: null }); toast('Đã từ chối yêu cầu.', true); };
   window.resetUserPin = async (uid) => {
-    const u = usersMap[uid];
-    if (!u) return;
+    const u = usersMap[uid]; if (!u) return;
     if (!confirm(`Đặt lại mã PIN cho "${getDisplayName(u)}" (${u.phone || uid}) về mặc định "${DEFAULT_RESET_PIN}"?`)) return;
-    const newHash = await hashPin(DEFAULT_RESET_PIN, uid);
-    await update(ref(db, 'badminton/users/' + uid), { pinHash: newHash });
+    await update(ref(db, 'badminton/users/' + uid), { pinHash: await hashPin(DEFAULT_RESET_PIN, uid) });
     toast(`Đã reset PIN của ${u.phone || uid} về ${DEFAULT_RESET_PIN}`);
   };
   window.openEditUser = (uid) => {
-    const u = usersMap[uid];
-    if (!u) return;
-    document.getElementById('euUid').value = uid;
-    document.getElementById('euPhone').value = u.phone || uid;
-    document.getElementById('euName').value = u.name || '';
-    document.getElementById('euNickname').value = u.nickname || '';
-    document.getElementById('euRole').value = u.role || 'guest';
-    document.getElementById('euPoints').value = u.points || 0;
+    const u = usersMap[uid]; if (!u) return;
+    document.getElementById('euUid').value = uid; document.getElementById('euPhone').value = u.phone || uid;
+    document.getElementById('euName').value = u.name || ''; document.getElementById('euNickname').value = u.nickname || '';
+    document.getElementById('euRole').value = u.role || 'guest'; document.getElementById('euPoints').value = u.points || 0;
+    document.getElementById('euSpinTag').value = u.spinEligible ? '1' : '0';
+    document.getElementById('euSpinCount').value = u.spinCount || 0;
     document.getElementById('editUserModal').classList.add('open');
   };
   window.closeEditUserModal = () => document.getElementById('editUserModal').classList.remove('open');
   document.getElementById('editUserForm').addEventListener('submit', async e => {
     e.preventDefault();
     const uid = document.getElementById('euUid').value;
+    const spinCount = Math.max(0, parseInt(document.getElementById('euSpinCount').value, 10) || 0);
+    const spinEligible = document.getElementById('euSpinTag').value === '1' && spinCount > 0;
     await update(ref(db, 'badminton/users/' + uid), {
-      name: document.getElementById('euName').value.trim(),
-      nickname: document.getElementById('euNickname').value.trim(),
-      role: document.getElementById('euRole').value,
-      points: parseFloat(document.getElementById('euPoints').value) || 0,
-      lastUpdated: getTodayVN()
+      name: document.getElementById('euName').value.trim(), nickname: document.getElementById('euNickname').value.trim(),
+      role: document.getElementById('euRole').value, points: parseFloat(document.getElementById('euPoints').value) || 0,
+      spinEligible, spinCount, lastUpdated: getTodayVN()
     });
-    window.closeEditUserModal();
-    toast('Đã cập nhật thông tin tài khoản!');
+    window.closeEditUserModal(); toast('Đã cập nhật thông tin tài khoản!');
   });
   window.deleteUser = async (uid) => {
-    const u = usersMap[uid];
-    if (!u) return;
+    const u = usersMap[uid]; if (!u) return;
     if (!confirm(`Bạn chắc chắn muốn XÓA vĩnh viễn tài khoản "${u.name}" (${u.phone || uid})?`)) return;
-    await remove(ref(db, 'badminton/users/' + uid));
-    if (currentPhone === uid) currentPhone = '';
+    await remove(ref(db, 'badminton/users/' + uid)); if (currentPhone === uid) currentPhone = '';
     toast(`Đã xóa tài khoản ${u.phone || uid}.`, true);
   };
 
   window.populateRedeemRewards = () => {
-    const uid = document.getElementById('redeemUserSelect').value;
-    const u = usersMap[uid];
+    const u = usersMap[document.getElementById('redeemUserSelect').value];
     const rwArr = Object.entries(rewardsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => a.points - b.points);
-    const filtered = u ? rwArr.filter(r => {
-      const roleOk = (r.targetRole || 'both') === 'both' || r.targetRole === u.role;
-      const tierOk = (r.tierReq || 'normal') !== 'diamond' || (u.points || 0) >= TOP_TIER_MIN_POINTS;
-      const stockOk = !r.limitStock || (r.stock || 0) > 0;
-      return roleOk && tierOk && stockOk;
-    }) : rwArr;
-    document.getElementById('redeemRewardSelect').innerHTML = filtered.length
-      ? filtered.map(r => `<option value="${r.id}">${r.icon} ${r.name} (${r.points} pt${r.limitStock ? ` • Còn ${r.stock}` : ''})</option>`).join('')
-      : '<option value="">Không có quà phù hợp / đã hết hàng</option>';
+    const filtered = u ? rwArr.filter(r => ((r.targetRole || 'both') === 'both' || r.targetRole === u.role) && ((r.tierReq || 'normal') !== 'diamond' || (u.points || 0) >= TOP_TIER_MIN_POINTS) && (!r.limitStock || (r.stock || 0) > 0)) : rwArr;
+    document.getElementById('redeemRewardSelect').innerHTML = filtered.length ? filtered.map(r => `<option value="${r.id}">${r.icon} ${r.name} (${r.points} pt${r.limitStock ? ` • Còn ${r.stock}` : ''})</option>`).join('') : '<option value="">Không có quà phù hợp / đã hết hàng</option>';
   };
-
   document.getElementById('adminRedeemForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const uid = document.getElementById('redeemUserSelect').value;
-    const rwId = document.getElementById('redeemRewardSelect').value;
-    const u = usersMap[uid];
-    const rw = rewardsMap[rwId];
-    if (!u || !rw) return;
+    const uid = document.getElementById('redeemUserSelect').value, rwId = document.getElementById('redeemRewardSelect').value;
+    const u = usersMap[uid], rw = rewardsMap[rwId]; if (!u || !rw) return;
     if (rw.limitStock && (rw.stock || 0) <= 0) return toast(`Quà "${rw.name}" đã hết số lượng!`, true);
     if ((u.points || 0) < rw.points) return toast(`Không đủ điểm! Hiện có: ${u.points || 0} pt`, true);
     const newPts = Math.round(((u.points || 0) - rw.points) * 10) / 10;
-    const nowText = formatNowVN();
-
     await update(ref(db, 'badminton/users/' + uid), { points: newPts, lastUpdated: getTodayVN() });
-    if (rw.limitStock) {
-      await update(ref(db, 'badminton/rewards/' + rwId), { stock: Math.max(0, (rw.stock || 0) - 1) });
-    }
-    await push(ref(db, 'badminton/redemptions'), {
-      uid,
-      phone: u.phone || uid,
-      name: getDisplayName(u),
-      rewardName: rw.name,
-      rewardIcon: rw.icon || '🎁',
-      points: rw.points,
-      createdAt: nowText,
-      timestamp: Date.now()
-    });
+    if (rw.limitStock) await update(ref(db, 'badminton/rewards/' + rwId), { stock: Math.max(0, (rw.stock || 0) - 1) });
+    await push(ref(db, 'badminton/redemptions'), { uid, phone: u.phone || uid, name: getDisplayName(u), rewardName: rw.name, rewardIcon: rw.icon || '🎁', points: rw.points, createdAt: formatNowVN(), timestamp: Date.now() });
     toast(`Đã đổi "${rw.name}" cho ${getDisplayName(u)}. Còn ${newPts} pt`);
   });
 
-  /* =============== LEADERBOARD & REWARDS (ẨN CHÉO) =============== */
   window.setLeaderboardTab = (tab) => {
     currentLeaderboardTab = tab;
     document.getElementById('lbTabGuest').classList.toggle('active', tab === 'guest');
     document.getElementById('lbTabLeader').classList.toggle('active', tab === 'leader');
     renderLeaderboard();
   };
-
   function renderLeaderboard() {
-    const uArr = Object.entries(usersMap)
-      .map(([uid, u]) => ({ uid, ...u }))
-      .filter(u => (u.role || 'guest') === currentLeaderboardTab)
-      .sort((a, b) => (b.points || 0) - (a.points || 0));
-
+    const uArr = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).filter(u => (u.role || 'guest') === currentLeaderboardTab).sort((a, b) => (b.points || 0) - (a.points || 0));
     const p1 = uArr[0], p2 = uArr[1], p3 = uArr[2];
     document.getElementById('podiumWrap').innerHTML = `
-      <div class="podium-slot rank-2">
-        <div class="podium-medal">🥈</div>
-        <div class="podium-name">${p2 ? getDisplayName(p2) : '—'}</div>
-        <div class="podium-pts">${p2 ? (p2.points || 0) + ' pt' : '—'}</div>
-        <div class="podium-role">${p2 ? 'Top 2' : ''}</div>
-      </div>
-      <div class="podium-slot rank-1">
-        <div class="podium-medal">👑</div>
-        <div class="podium-name">${p1 ? getDisplayName(p1) : '—'}</div>
-        <div class="podium-pts">${p1 ? (p1.points || 0) + ' pt' : '—'}</div>
-        <div class="podium-role">${p1 ? 'Top 1' : ''}</div>
-      </div>
-      <div class="podium-slot rank-3">
-        <div class="podium-medal">🥉</div>
-        <div class="podium-name">${p3 ? getDisplayName(p3) : '—'}</div>
-        <div class="podium-pts">${p3 ? (p3.points || 0) + ' pt' : '—'}</div>
-        <div class="podium-role">${p3 ? 'Top 3' : ''}</div>
-      </div>
-    `;
-
+      <div class="podium-slot rank-2"><div class="podium-medal">🥈</div><div class="podium-name">${p2 ? getDisplayName(p2) : '—'}</div><div class="podium-pts">${p2 ? (p2.points || 0) + ' pt' : '—'}</div><div class="podium-role">${p2 ? 'Top 2' : ''}</div></div>
+      <div class="podium-slot rank-1"><div class="podium-medal">👑</div><div class="podium-name">${p1 ? getDisplayName(p1) : '—'}</div><div class="podium-pts">${p1 ? (p1.points || 0) + ' pt' : '—'}</div><div class="podium-role">${p1 ? 'Top 1' : ''}</div></div>
+      <div class="podium-slot rank-3"><div class="podium-medal">🥉</div><div class="podium-name">${p3 ? getDisplayName(p3) : '—'}</div><div class="podium-pts">${p3 ? (p3.points || 0) + ' pt' : '—'}</div><div class="podium-role">${p3 ? 'Top 3' : ''}</div></div>`;
     const rest = uArr.slice(3, 10);
     document.getElementById('leaderboardRestCard').classList.toggle('hidden', rest.length === 0);
     document.getElementById('leaderboardRest').innerHTML = rest.map((u, idx) => {
-      const rank = idx + 4;
-      const isTop5 = rank <= 5;
-      return `
-        <div class="lb-row ${isTop5 ? 'top5' : ''}">
-          <span style="display:flex; align-items:center;">
-            <span class="lb-rank-badge">#${rank}</span>
-            <span>${getDisplayName(u)} ${isTop5 ? '⭐' : ''}</span>
-          </span>
-          <b style="color:${isTop5 ? 'var(--primary-dark)' : 'var(--slate)'};">${u.points || 0} pt</b>
-        </div>
-      `;
+      const rank = idx + 4, isTop5 = rank <= 5;
+      return `<div class="lb-row ${isTop5 ? 'top5' : ''}"><span style="display:flex; align-items:center;"><span class="lb-rank-badge">#${rank}</span><span>${getDisplayName(u)} ${isTop5 ? '⭐' : ''}</span></span><b style="color:${isTop5 ? 'var(--primary-dark)' : 'var(--slate)'};">${u.points || 0} pt</b></div>`;
     }).join('');
   }
 
-  window.setRewardTab = (tab) => {
-    currentRewardTab = tab;
-    renderRewardsGrid();
-  };
-
-  function getTier(pts) {
-    if (pts >= TOP_TIER_MIN_POINTS) return '💎 Hạng Kim Cương';
-    if (pts >= 50) return '🥇 Hạng Vàng';
-    if (pts >= 20) return '🥈 Hạng Bạc';
-    return '🥉 Hạng Đồng';
-  }
-
+  window.setRewardTab = (tab) => { currentRewardTab = tab; renderRewardsGrid(); };
+  function getTier(pts) { return pts >= TOP_TIER_MIN_POINTS ? '💎 Hạng Kim Cương' : pts >= 50 ? '🥇 Hạng Vàng' : pts >= 20 ? '🥈 Hạng Bạc' : '🥉 Hạng Đồng'; }
   function renderRewardsGrid() {
-    const me = usersMap[currentPhone];
-    const myPts = me ? (me.points || 0) : 0;
-    const myRole = me ? (me.role || 'guest') : 'guest';
-    const isDiamond = myPts >= TOP_TIER_MIN_POINTS;
-
-    // Ẩn chéo hoàn toàn: Cá nhân chỉ thấy Quà Cá Nhân / Quà Chung / Cấp Cao Nhất; Trưởng nhóm chỉ thấy Quà Trưởng Nhóm / Quà Chung / Cấp Cao Nhất
-    const tabsEl = document.getElementById('customerRewardTabs');
-    tabsEl.innerHTML = `
-      <button class="reward-tab ${currentRewardTab === 'own' ? 'active' : ''}" onclick="setRewardTab('own')">
-        ${myRole === 'leader' ? '👑 Quà Trưởng Nhóm' : '🏃 Quà Cá Nhân'}
-      </button>
-      <button class="reward-tab ${currentRewardTab === 'both' ? 'active' : ''}" onclick="setRewardTab('both')">
-        🎁 Quà Chung
-      </button>
-      <button class="reward-tab vip-tab ${currentRewardTab === 'top_tier' ? 'active' : ''}" onclick="setRewardTab('top_tier')">
-        💎 Cấp Cao Nhất
-      </button>
-    `;
-
-    const rwArr = Object.entries(rewardsMap)
-      .map(([id, r]) => ({ id, ...r }))
-      .sort((a, b) => a.points - b.points);
-
-    let list = [];
-    if (currentRewardTab === 'own') {
-      list = rwArr.filter(r => (r.tierReq || 'normal') !== 'diamond' && r.targetRole === myRole);
-    } else if (currentRewardTab === 'both') {
-      list = rwArr.filter(r => (r.tierReq || 'normal') !== 'diamond' && (r.targetRole || 'both') === 'both');
-    } else {
-      list = rwArr.filter(r => r.tierReq === 'diamond');
-    }
-
+    const me = usersMap[currentPhone], myPts = me ? (me.points || 0) : 0, myRole = me ? (me.role || 'guest') : 'guest', isDiamond = myPts >= TOP_TIER_MIN_POINTS;
+    document.getElementById('customerRewardTabs').innerHTML = `
+      <button class="reward-tab ${currentRewardTab === 'own' ? 'active' : ''}" onclick="setRewardTab('own')">${myRole === 'leader' ? '👑 Quà Trưởng Nhóm' : '🏃 Quà Cá Nhân'}</button>
+      <button class="reward-tab ${currentRewardTab === 'both' ? 'active' : ''}" onclick="setRewardTab('both')">🎁 Quà Chung</button>
+      <button class="reward-tab vip-tab ${currentRewardTab === 'top_tier' ? 'active' : ''}" onclick="setRewardTab('top_tier')">💎 Cấp Cao Nhất</button>`;
+    const rwArr = Object.entries(rewardsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => a.points - b.points);
+    const list = currentRewardTab === 'own' ? rwArr.filter(r => (r.tierReq || 'normal') !== 'diamond' && r.targetRole === myRole) : currentRewardTab === 'both' ? rwArr.filter(r => (r.tierReq || 'normal') !== 'diamond' && (r.targetRole || 'both') === 'both') : rwArr.filter(r => r.tierReq === 'diamond');
     const grid = document.getElementById('customerRewardGrid');
-    if (!list.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1; background:rgba(255,255,255,0.88); padding:20px; border-radius:14px; text-align:center; color:var(--muted); font-size:0.88rem;">Chưa có phần thưởng nào trong mục này.</div>`;
-      return;
-    }
-
+    if (!list.length) { grid.innerHTML = `<div style="grid-column:1/-1; background:rgba(255,255,255,0.88); padding:20px; border-radius:14px; text-align:center; color:var(--muted); font-size:0.88rem;">Chưa có phần thưởng nào trong mục này.</div>`; return; }
     grid.innerHTML = list.map(r => {
-      const isTopTier = r.tierReq === 'diamond';
-      const tierMatch = !isTopTier || isDiamond;
-      const enoughPts = myPts >= r.points;
-      const outOfStock = r.limitStock && (r.stock || 0) <= 0;
+      const isTopTier = r.tierReq === 'diamond', tierMatch = !isTopTier || isDiamond, enoughPts = myPts >= r.points, outOfStock = r.limitStock && (r.stock || 0) <= 0;
       const unlocked = tierMatch && enoughPts && !outOfStock;
-
-      let lockLabel = '';
-      if (outOfStock) lockLabel = 'Hết quà';
-      else if (!tierMatch) lockLabel = 'Cần Hạng Kim Cương';
-      else if (!enoughPts) lockLabel = `Thiếu ${(r.points - myPts).toFixed(1)} pt`;
-
-      const imgHtml = r.imageUrl
-        ? `<img src="${r.imageUrl}" alt="${r.name}">`
-        : `<div class="rw-emoji-fallback">${r.icon || '🎁'}</div>`;
-
-      return `
-        <div class="rw-tile ${unlocked ? (isTopTier ? 'vip-unlocked' : 'unlocked') : 'locked'}">
-          <div class="rw-img-wrap">
-            ${isTopTier ? '<div class="rw-vip-badge">💎 VIP</div>' : ''}
-            <div class="rw-pts-badge">${r.points} pt</div>
-            ${imgHtml}
-            ${unlocked ? '' : `
-              <div class="rw-lock-overlay">
-                <div class="rw-lock-icon">🔒</div>
-                <div class="rw-lock-text">${lockLabel}</div>
-              </div>
-            `}
-          </div>
-          <div class="rw-body">
-            <div>
-              <div class="rw-title">${r.name}</div>
-              <div class="rw-desc">${r.desc || ''}</div>
-            </div>
-            <div class="rw-foot ${unlocked ? (isTopTier ? 'vip' : 'ok') : 'lack'}">
-              ${unlocked ? '✅ Đủ điều kiện đổi tại quầy' : `🔒 ${lockLabel}`}
-            </div>
-          </div>
-        </div>
-      `;
+      const lockLabel = outOfStock ? 'Hết quà' : !tierMatch ? 'Cần Hạng Kim Cương' : !enoughPts ? `Thiếu ${(r.points - myPts).toFixed(1)} pt` : '';
+      const imgHtml = r.imageUrl ? `<img src="${r.imageUrl}" alt="${r.name}">` : `<div class="rw-emoji-fallback">${r.icon || '🎁'}</div>`;
+      return `<div class="rw-tile ${unlocked ? (isTopTier ? 'vip-unlocked' : 'unlocked') : 'locked'}">
+        <div class="rw-img-wrap">${isTopTier ? '<div class="rw-vip-badge">💎 VIP</div>' : ''}<div class="rw-pts-badge">${r.points} pt</div>${imgHtml}${unlocked ? '' : `<div class="rw-lock-overlay"><div class="rw-lock-icon">🔒</div><div class="rw-lock-text">${lockLabel}</div></div>`}</div>
+        <div class="rw-body"><div><div class="rw-title">${r.name}</div><div class="rw-desc">${r.desc || ''}</div></div><div class="rw-foot ${unlocked ? (isTopTier ? 'vip' : 'ok') : 'lack'}">${unlocked ? '✅ Đủ điều kiện đổi tại quầy' : `🔒 ${lockLabel}`}</div></div>
+      </div>`;
     }).join('');
   }
 
@@ -2152,26 +1955,35 @@
     const uArr = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).sort((a, b) => (b.points || 0) - (a.points || 0));
     const reqArr = Object.entries(requestsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
     const redeemArr = Object.entries(redemptionsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    const winsArr = Object.entries(wheelWinsMap).map(([id, w]) => ({ id, ...w })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-    // Thông báo toàn thể (KHÔNG kèm ngày giờ, KHÔNG lộ SĐT)
+    // Global feed (gộp đổi quà & trúng thưởng vòng quay)
+    const feedItems = [
+      ...redeemArr.slice(0, 4).map(r => ({ ts: r.timestamp || 0, html: `🎉 <b>${r.name}</b> vừa đổi <span class="rw-hl">${r.rewardIcon || '🎁'} ${r.rewardName}</span>` })),
+      ...winsArr.slice(0, 4).map(w => ({ ts: w.timestamp || 0, html: `🎡 <b>${w.name}</b> vừa quay trúng <span class="rw-hl">${w.rewardType === 'points' ? '⭐' : '🎁'} ${w.rewardLabel}</span>` }))
+    ].sort((a, b) => b.ts - a.ts).slice(0, 6);
+
     const feedBox = document.getElementById('globalFeedBox');
-    const feedList = document.getElementById('globalFeedList');
-    if (redeemArr.length > 0) {
+    if (feedItems.length > 0) {
       feedBox.classList.remove('hidden');
-      feedList.innerHTML = redeemArr.slice(0, 6).map(r => `
-        <div class="global-feed-item">🎉 <b>${r.name}</b> vừa đổi <span class="rw-hl">${r.rewardIcon || '🎁'} ${r.rewardName}</span></div>
-      `).join('');
-    } else {
-      feedBox.classList.add('hidden');
-    }
+      document.getElementById('globalFeedList').innerHTML = feedItems.map(i => `<div class="global-feed-item">${i.html}</div>`).join('');
+    } else { feedBox.classList.add('hidden'); }
 
-    const me = usersMap[currentPhone];
-    const myPts = me ? (me.points || 0) : 0;
-    const myRole = me ? (me.role || 'guest') : 'guest';
+    const me = usersMap[currentPhone], myPts = me ? (me.points || 0) : 0, myRole = me ? (me.role || 'guest') : 'guest';
+    const mySpins = me ? (me.spinCount || 0) : 0;
+    const canSpin = !!(wheelConfig.isOpen && me && me.spinEligible && mySpins > 0);
     document.getElementById('vipName').textContent = me ? getDisplayName(me) : 'Khách Phúc An';
     document.getElementById('vipMeta').textContent = me ? `${me.phone || currentPhone} • ${myRole === 'leader' ? '👑 Trưởng nhóm' : '🏃 Cá nhân'}` : '';
     document.getElementById('vipPoints').textContent = myPts;
     document.getElementById('vipTierBadge').textContent = getTier(myPts);
+
+    const spinBadge = document.getElementById('vipSpinBadge');
+    spinBadge.classList.toggle('hidden', !canSpin);
+    spinBadge.textContent = `🎟️ Còn ${mySpins} lượt quay`;
+
+    const btnWheelHero = document.getElementById('btnOpenWheelHero');
+    btnWheelHero.classList.toggle('hidden', !canSpin);
+    document.getElementById('wheelCtaCount').textContent = `${mySpins} lượt`;
 
     const eligibleRws = rwArr.filter(r => (r.targetRole || 'both') === 'both' || r.targetRole === myRole);
     const nextRw = eligibleRws.find(r => r.points > myPts) || eligibleRws[eligibleRws.length - 1];
@@ -2183,79 +1995,64 @@
     }
 
     const myLatest = reqArr.find(r => r.uid === currentPhone);
-    const bar = document.getElementById('latestStatusBar');
-    if (myLatest) {
-      const stTxt = myLatest.status === 'pending' ? 'Chờ duyệt' : myLatest.status === 'approved' ? 'Đã duyệt' : 'Từ chối';
-      bar.innerHTML = `<span>Gần nhất: <b>${myLatest.slot}</b> (+${myLatest.points} pt)</span><span class="pill pill-${myLatest.status}">${stTxt}</span>`;
-    } else {
-      bar.innerHTML = `<span>Bạn chưa có yêu cầu khai báo nào hôm nay.</span>`;
-    }
+    document.getElementById('latestStatusBar').innerHTML = myLatest ? `<span>Gần nhất: <b>${myLatest.slot}</b> (+${myLatest.points} pt)</span><span class="pill pill-${myLatest.status}">${myLatest.status === 'pending' ? 'Chờ duyệt' : myLatest.status === 'approved' ? 'Đã duyệt' : 'Từ chối'}</span>` : `<span>Bạn chưa có yêu cầu khai báo nào hôm nay.</span>`;
 
-    renderLeaderboard();
-    renderRewardsGrid();
+    renderLeaderboard(); renderRewardsGrid();
 
-    // Lịch sử đổi quà riêng của khách (có ngày giờ để đối chiếu)
-    const myRedeems = redeemArr.filter(r => r.uid === currentPhone);
-    document.getElementById('customerRedeemHistory').innerHTML = myRedeems.length
-      ? myRedeems.map(r => `
-          <div class="history-item">
-            <div>
-              <b>${r.rewardIcon || '🎁'} ${r.rewardName}</b><br>
-              <span style="font-size:0.75rem; color:var(--muted);">🕒 ${r.createdAt}</span>
-            </div>
-            <b style="color:var(--danger);">−${r.points} pt</b>
-          </div>
-        `).join('')
-      : `<div style="text-align:center; color:var(--muted); font-size:0.84rem; padding:12px;">Bạn chưa đổi phần thưởng nào.</div>`;
+    const myHist = [
+      ...redeemArr.filter(r => r.uid === currentPhone).map(r => ({ ts: r.timestamp || 0, title: `${r.rewardIcon || '🎁'} ${r.rewardName}`, sub: `Đổi điểm • ${r.createdAt}`, right: `−${r.points} pt`, color: 'var(--danger)' })),
+      ...winsArr.filter(w => w.uid === currentPhone).map(w => ({ ts: w.timestamp || 0, title: `🎡 ${w.rewardLabel}`, sub: `Vòng quay • ${w.status === 'pending' ? 'Chờ trao' : 'Đã trao'}`, right: w.status === 'pending' ? 'Chờ duyệt' : 'Đã nhận', color: w.status === 'pending' ? '#b45309' : 'var(--primary-dark)' }))
+    ].sort((a, b) => b.ts - a.ts);
+    document.getElementById('customerRedeemHistory').innerHTML = myHist.length ? myHist.map(h => `<div class="history-item"><div><b>${h.title}</b><br><span style="font-size:0.75rem; color:var(--muted);">🕒 ${h.sub}</span></div><b style="color:${h.color}; font-size:0.8rem;">${h.right}</b></div>`).join('') : `<div style="text-align:center; color:var(--muted); font-size:0.84rem; padding:12px;">Bạn chưa đổi quà hay trúng thưởng nào.</div>`;
 
-    // Admin pending
     const pending = reqArr.filter(r => r.status === 'pending');
     document.getElementById('adminPendingCount').textContent = pending.length;
-
     document.getElementById('adminPendingTable').innerHTML = pending.length ? pending.map(r => {
       const uRef = usersMap[r.uid] || r;
-      const faceHtml = r.faceImg
-        ? `<img src="${r.faceImg}" class="face-thumb" onclick="zoomFace('${r.faceImg}', '${getDisplayName(uRef)}')">`
-        : `<span style="font-size:0.75rem; color:var(--muted);">—</span>`;
-      const detailTxt = r.role === 'leader' ? `Nhóm ${r.groupSize} người` : 'Cá nhân';
-      return `
-      <tr>
+      const faceHtml = r.faceImg ? `<img src="${r.faceImg}" class="face-thumb" onclick="zoomFace('${r.faceImg}', '${getDisplayName(uRef)}')">` : `<span style="font-size:0.75rem; color:var(--muted);">—</span>`;
+      return `<tr>
         <td><b>${getDisplayName(uRef)}</b><br><span style="font-size:0.78rem; color:var(--muted);">${r.phone}</span></td>
         <td>${faceHtml}</td>
         <td><span class="pill ${r.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${r.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}</span></td>
-        <td>${detailTxt}<br><span style="font-size:0.75rem; color:var(--muted);">🕒 ${r.createdAt}</span></td>
-        <td>
-          <div class="pts-stepper-inline">
-            <button type="button" onclick="adjustPendingPoints('${r.id}', -0.5)">−</button>
-            <input type="number" step="0.5" min="0" id="pendingPts_${r.id}" value="${r.points}">
-            <button type="button" onclick="adjustPendingPoints('${r.id}', 0.5)">+</button>
-          </div>
-        </td>
-        <td style="white-space:nowrap;">
-          <button class="btn btn-primary btn-sm" onclick="approveRequest('${r.id}')">✓ Duyệt</button>
-          <button class="btn btn-danger btn-sm" onclick="rejectRequest('${r.id}')">✕</button>
-        </td>
-      </tr>
-    `;
+        <td>${r.role === 'leader' ? `Nhóm ${r.groupSize} người` : 'Cá nhân'}<br><span style="font-size:0.75rem; color:var(--muted);">🕒 ${r.createdAt}</span></td>
+        <td><div class="pts-stepper-inline"><button type="button" onclick="adjustPendingPoints('${r.id}', -0.5)">−</button><input type="number" step="0.5" min="0" id="pendingPts_${r.id}" value="${r.points}"><button type="button" onclick="adjustPendingPoints('${r.id}', 0.5)">+</button></div></td>
+        <td style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="approveRequest('${r.id}')">✓ Duyệt</button> <button class="btn btn-danger btn-sm" onclick="rejectRequest('${r.id}')">✕</button></td>
+      </tr>`;
     }).join('') : '<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:18px;">Không có yêu cầu chờ duyệt.</td></tr>';
 
+    // Admin Wheel Status & Segments & Fortunes
+    const wStatus = document.getElementById('wheelStatusText');
+    const wBtn = document.getElementById('btnToggleWheelEvent');
+    if (wStatus && wBtn) {
+      wStatus.textContent = wheelConfig.isOpen ? 'Trạng thái: ĐANG MỞ 🟢' : 'Trạng thái: ĐANG ĐÓNG 🔴';
+      wBtn.textContent = wheelConfig.isOpen ? 'TẠM ĐÓNG' : 'BẬT NGAY';
+      wBtn.className = 'toggle-btn ' + (wheelConfig.isOpen ? 'off' : 'on');
+    }
+    const segListEl = document.getElementById('adminWheelSegList');
+    if (segListEl) {
+      const segs = getWheelSegmentsList();
+      segListEl.innerHTML = segs.map(s => `
+        <div style="border:1px solid var(--border); border-radius:9px; padding:7px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.82rem;">
+          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+            <span style="width:14px; height:14px; border-radius:50%; background:${s.color}; flex-shrink:0;"></span>
+            <span><b>${s.label}</b> <span style="color:var(--muted);">(${s.weight}%${s.limitStock ? ` • Còn ${s.stock}` : ''})</span></span>
+          </div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 7px;" onclick="editWheelSeg('${s.id}')">Sửa</button>
+            <button type="button" class="btn btn-danger btn-sm" style="padding:3px 7px;" onclick="deleteWheelSeg('${s.id}')">Xóa</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    const fortuneEl = document.getElementById('wheelFortunesInput');
+    if (fortuneEl && document.activeElement !== fortuneEl) {
+      fortuneEl.value = (wheelConfig.fortunes || DEFAULT_FORTUNES).join('\n');
+    }
+    renderAdminWheelWins();
     renderAdminRewardList();
-
     document.getElementById('redeemUserSelect').innerHTML = uArr.map(u => `<option value="${u.uid}">${getDisplayName(u)} (${u.phone}) — ${u.points || 0} pt</option>`).join('');
-    populateRedeemRewards();
-
-    renderAdminCustomersTable();
-
-    document.getElementById('adminRedeemHistoryTable').innerHTML = redeemArr.length
-      ? redeemArr.map(r => `
-          <tr>
-            <td><span style="font-size:0.78rem; color:var(--muted);">${r.createdAt}</span></td>
-            <td><b>${r.name}</b><br><span style="font-size:0.76rem; color:var(--muted);">${r.phone}</span></td>
-            <td>${r.rewardIcon || '🎁'} ${r.rewardName}</td>
-            <td><b style="color:var(--danger);">−${r.points} pt</b></td>
-          </tr>
-        `).join('')
-      : '<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:16px;">Chưa có lịch sử đổi quà nào.</td></tr>';
+    populateRedeemRewards(); renderAdminCustomersTable();
+    document.getElementById('adminRedeemHistoryTable').innerHTML = redeemArr.length ? redeemArr.map(r => `<tr><td><span style="font-size:0.78rem; color:var(--muted);">${r.createdAt}</span></td><td><b>${r.name}</b><br><span style="font-size:0.76rem; color:var(--muted);">${r.phone}</span></td><td>${r.rewardIcon || '🎁'} ${r.rewardName}</td><td><b style="color:var(--danger);">−${r.points} pt</b></td></tr>`).join('') : '<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:16px;">Chưa có lịch sử đổi quà nào.</td></tr>';
   }
 
   window.switchMode = (mode) => {
@@ -2266,23 +2063,16 @@
   };
   window.openAdminGate = () => {
     if (isAdminAuthenticated) return window.switchMode('admin');
-    document.getElementById('pinInput').value = '';
-    document.getElementById('pinModal').classList.add('open');
+    document.getElementById('pinInput').value = ''; document.getElementById('pinModal').classList.add('open');
     setTimeout(() => document.getElementById('pinInput').focus(), 100);
   };
   window.closePinModal = () => document.getElementById('pinModal').classList.remove('open');
   window.verifyPin = () => {
-    if (document.getElementById('pinInput').value.trim() === ADMIN_PASS) {
-      isAdminAuthenticated = true;
-      window.closePinModal();
-      window.switchMode('admin');
-      toast('Đã đăng nhập quyền Admin');
-    } else {
-      toast('Sai mật khẩu quản trị!', true);
-    }
+    if (document.getElementById('pinInput').value.trim() === ADMIN_PASS) { isAdminAuthenticated = true; window.closePinModal(); window.switchMode('admin'); toast('Đã đăng nhập quyền Admin'); }
+    else toast('Sai mật khẩu quản trị!', true);
   };
   window.switchAdminTab = (tab, btn) => {
-    ['Pending', 'Rewards', 'Customers'].forEach(t => document.getElementById('adminTab' + t).classList.add('hidden'));
+    ['Pending', 'Wheel', 'Rewards', 'Customers'].forEach(t => document.getElementById('adminTab' + t).classList.add('hidden'));
     document.getElementById('adminTab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('hidden');
     btn.parentElement.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -2290,14 +2080,9 @@
 
   let logoClicks = 0, logoTimer;
   document.getElementById('brandLogoBtn').addEventListener('click', () => {
-    logoClicks++;
-    clearTimeout(logoTimer);
-    if (logoClicks >= 5) {
-      logoClicks = 0;
-      window.openAdminGate();
-    } else {
-      logoTimer = setTimeout(() => { logoClicks = 0; }, 1200);
-    }
+    logoClicks++; clearTimeout(logoTimer);
+    if (logoClicks >= 5) { logoClicks = 0; window.openAdminGate(); }
+    else logoTimer = setTimeout(() => { logoClicks = 0; }, 1200);
   });
 </script>
 </body>
