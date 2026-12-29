@@ -308,12 +308,13 @@
     }
     .rw-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.25s; }
     .rw-img-wrap .rw-emoji-fallback { font-size: 2.6rem; }
-    .rw-tile.locked .rw-img-wrap img, .rw-tile.locked .rw-img-wrap .rw-emoji-fallback { filter: blur(4px) grayscale(65%) brightness(0.75); transform: scale(1.06); }
+    /* ĐÃ GIẢM ĐỘ MỜ ĐỂ NHÌN RÕ ẢNH HƠN */
+    .rw-tile.locked .rw-img-wrap img, .rw-tile.locked .rw-img-wrap .rw-emoji-fallback { filter: blur(1.2px) grayscale(25%) brightness(0.88); transform: scale(1.02); }
     .rw-lock-overlay {
       position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(15, 23, 42, 0.38); color: #fff; text-align: center; padding: 6px;
+      background: rgba(15, 23, 42, 0.22); color: #fff; text-align: center; padding: 6px;
     }
-    .rw-lock-icon { font-size: 1.5rem; margin-bottom: 2px; }
+    .rw-lock-icon { font-size: 1.5rem; margin-bottom: 2px; text-shadow: 0 2px 6px rgba(0,0,0,0.45); }
     .rw-lock-text { font-size: 0.66rem; font-weight: 800; background: rgba(15,23,42,0.75); padding: 2px 7px; border-radius: 999px; }
     .rw-pts-badge {
       position: absolute; top: 6px; right: 6px; z-index: 2; background: rgba(15,23,42,0.82); color: #fef08a;
@@ -584,7 +585,7 @@
         <button class="admin-tab active" onclick="switchAdminTab('pending', this)">⏳ Duyệt Điểm (<span id="adminPendingCount">0</span>)</button>
         <button class="admin-tab" onclick="switchAdminTab('wheel', this)">🎡 Vòng Quay <span id="adminWheelWinBadge" class="badge-red hidden">0</span></button>
         <button class="admin-tab" onclick="switchAdminTab('rewards', this)">🛠️ Quản Lý Quà</button>
-        <button class="admin-tab" onclick="switchAdminTab('customers', this)">👥 Khách & Đổi Quà</button>
+        <button class="admin-tab" onclick="switchAdminTab('customers', this)">👥 Khách & Đổi Quà <span id="adminRedeemReqBadge" class="badge-red hidden">0</span></button>
       </div>
 
       <!-- TAB 1: DUYỆT CHECK-IN -->
@@ -602,7 +603,6 @@
 
       <!-- TAB 2: VÒNG QUAY MAY MẮN & THÔNG BÁO TRÚNG THƯỞNG -->
       <div id="adminTabWheel" class="hidden">
-        <!-- BẬT/TẮT SỰ KIỆN, CẤP LƯỢT HÀNG LOẠT & CHỌN NGƯỜI CỤ THỂ -->
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:10px;">⚙️ Điều Khiển Sự Kiện Vòng Quay</h3>
           <div class="switch-row">
@@ -638,7 +638,6 @@
           </div>
         </div>
 
-        <!-- MỤC THÔNG BÁO TRÚNG THƯỞNG RIÊNG CHO ADMIN -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <h3 style="font-size:1rem;">🔔 Thông Báo Trúng Thưởng (Chỉ hiện Quà & Điểm)</h3>
@@ -656,7 +655,6 @@
           </div>
         </div>
 
-        <!-- CẤU HÌNH Ô QUÀ & KHO CÂU CHÚC BÓC QUẺ -->
         <div class="grid-2">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -795,6 +793,17 @@
 
       <!-- TAB 4: KHÁCH & ĐỔI QUÀ -->
       <div id="adminTabCustomers" class="hidden">
+        <!-- MỤC MỚI: DUYỆT YÊU CẦU ĐỔI QUÀ TỪ KHÁCH -->
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:10px;">🔔 Yêu Cầu Đổi Quà Chờ Duyệt</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Thời Gian</th><th>Khách Hàng</th><th>Phần Thưởng</th><th>Điểm</th><th>Thao Tác</th></tr></thead>
+              <tbody id="adminRedeemReqTable"></tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:12px;">🎁 Đổi Quà Trực Tiếp Tại Quầy</h3>
           <form id="adminRedeemForm" class="grid-2" style="align-items:end;">
@@ -1104,7 +1113,7 @@
     "Quẻ Bình An — Ra Sân Là Cười"
   ];
 
-  let usersMap = {}, rewardsMap = {}, requestsMap = {}, redemptionsMap = {};
+  let usersMap = {}, rewardsMap = {}, requestsMap = {}, redemptionsMap = {}, redeemRequestsMap = {};
   let wheelConfig = { isOpen: false, segments: {}, fortunes: [] };
   let wheelWinsMap = {};
   const selectedWheelUids = new Set();
@@ -1278,6 +1287,7 @@
   });
   onValue(ref(db, 'badminton/requests'), snap => { requestsMap = snap.val() || {}; renderAll(); });
   onValue(ref(db, 'badminton/redemptions'), snap => { redemptionsMap = snap.val() || {}; renderAll(); });
+  onValue(ref(db, 'badminton/redeemRequests'), snap => { redeemRequestsMap = snap.val() || {}; renderAll(); });
   onValue(ref(db, 'badminton/wheelConfig'), snap => {
     if (!snap.exists()) {
       const def = { isOpen: false, segments: DEFAULT_WHEEL_SEGMENTS, fortunes: DEFAULT_FORTUNES };
@@ -1295,6 +1305,68 @@
     drawWheelCanvas();
   });
   onValue(ref(db, 'badminton/wheelWins'), snap => { wheelWinsMap = snap.val() || {}; renderAll(); });
+
+  /* =============== KHÁCH YÊU CẦU ĐỔI QUÀ & ADMIN DUYỆT =============== */
+  window.requestRedeemReward = async (rwId) => {
+    const me = usersMap[currentPhone];
+    const rw = rewardsMap[rwId];
+    if (!me || !rw) return toast('Vui lòng đăng nhập lại!', true);
+    const myPts = me.points || 0;
+    const isTopTier = rw.tierReq === 'diamond';
+    if (rw.limitStock && (rw.stock || 0) <= 0) return toast(`Quà "${rw.name}" đã hết số lượng!`, true);
+    if (isTopTier && myPts < TOP_TIER_MIN_POINTS) return toast('Quà này yêu cầu Hạng Kim Cương (≥ 100 pt)!', true);
+    if (myPts < rw.points) return toast(`Bạn chưa đủ điểm! Cần ${rw.points} pt (hiện có ${myPts} pt).`, true);
+
+    const hasPendingSame = Object.values(redeemRequestsMap).some(r => r.uid === currentPhone && r.rewardId === rwId && r.status === 'pending');
+    if (hasPendingSame) return toast('Bạn đã gửi yêu cầu đổi quà này rồi, vui lòng chờ Admin duyệt!', true);
+
+    if (!confirm(`Gửi yêu cầu đổi "${rw.name}" (${rw.points} pt) đến Admin?`)) return;
+
+    await push(ref(db, 'badminton/redeemRequests'), {
+      uid: currentPhone,
+      phone: me.phone || currentPhone,
+      name: getDisplayName(me),
+      rewardId: rwId,
+      rewardName: rw.name,
+      rewardIcon: rw.icon || '🎁',
+      points: rw.points,
+      status: 'pending',
+      createdAt: formatNowVN(),
+      timestamp: Date.now()
+    });
+    toast(`Đã gửi yêu cầu đổi "${rw.name}"! Chờ Admin duyệt & trao quà tại quầy.`);
+  };
+
+  window.approveRedeemRequest = async (reqId) => {
+    const req = redeemRequestsMap[reqId];
+    if (!req || req.status !== 'pending') return;
+    const u = usersMap[req.uid];
+    const rw = rewardsMap[req.rewardId];
+    if (!u) return toast('Không tìm thấy tài khoản khách hàng!', true);
+    if (rw && rw.limitStock && (rw.stock || 0) <= 0) return toast(`Quà "${req.rewardName}" đã hết hàng!`, true);
+    if ((u.points || 0) < req.points) return toast(`Khách không đủ điểm! Hiện có: ${u.points || 0} pt`, true);
+
+    const newPts = Math.round(((u.points || 0) - req.points) * 10) / 10;
+    await update(ref(db, 'badminton/users/' + req.uid), { points: newPts, lastUpdated: getTodayVN() });
+    if (rw && rw.limitStock) {
+      await update(ref(db, 'badminton/rewards/' + req.rewardId), { stock: Math.max(0, (rw.stock || 0) - 1) });
+    }
+    await push(ref(db, 'badminton/redemptions'), {
+      uid: req.uid, phone: req.phone, name: req.name,
+      rewardName: req.rewardName, rewardIcon: req.rewardIcon || '🎁',
+      points: req.points, createdAt: formatNowVN(), timestamp: Date.now()
+    });
+    await update(ref(db, 'badminton/redeemRequests/' + reqId), { status: 'approved' });
+    toast(`Đã duyệt đổi "${req.rewardName}" cho ${req.name}. Còn ${newPts} pt`);
+  };
+
+  window.rejectRedeemRequest = async (reqId) => {
+    const req = redeemRequestsMap[reqId];
+    if (!req) return;
+    if (!confirm(`Từ chối yêu cầu đổi "${req.rewardName}" của ${req.name}?`)) return;
+    await update(ref(db, 'badminton/redeemRequests/' + reqId), { status: 'rejected' });
+    toast('Đã từ chối yêu cầu đổi quà.', true);
+  };
 
   /* =============== LUCKY WHEEL LOGIC =============== */
   function getWheelSegmentsList() {
@@ -2019,11 +2091,17 @@
     grid.innerHTML = list.map(r => {
       const isTopTier = r.tierReq === 'diamond', tierMatch = !isTopTier || isDiamond, enoughPts = myPts >= r.points, outOfStock = r.limitStock && (r.stock || 0) <= 0;
       const unlocked = tierMatch && enoughPts && !outOfStock;
+      const isPendingReq = Object.values(redeemRequestsMap).some(req => req.uid === currentPhone && req.rewardId === r.id && req.status === 'pending');
       const lockLabel = outOfStock ? 'Hết quà' : !tierMatch ? 'Cần Hạng Kim Cương' : !enoughPts ? `Thiếu ${(r.points - myPts).toFixed(1)} pt` : '';
       const imgHtml = r.imageUrl ? `<img src="${r.imageUrl}" alt="${r.name}">` : `<div class="rw-emoji-fallback">${r.icon || '🎁'}</div>`;
+      const actionHtml = unlocked
+        ? (isPendingReq
+            ? `<button type="button" class="btn btn-warning btn-sm btn-block" style="margin-top:8px;" disabled>⏳ Đang chờ duyệt</button>`
+            : `<button type="button" class="btn btn-primary btn-sm btn-block" style="margin-top:8px;" onclick="requestRedeemReward('${r.id}')">🎁 Yêu cầu đổi</button>`)
+        : `<div class="rw-foot lack">🔒 ${lockLabel}</div>`;
       return `<div class="rw-tile ${unlocked ? (isTopTier ? 'vip-unlocked' : 'unlocked') : 'locked'}">
         <div class="rw-img-wrap">${isTopTier ? '<div class="rw-vip-badge">💎 VIP</div>' : ''}<div class="rw-pts-badge">${r.points} pt</div>${imgHtml}${unlocked ? '' : `<div class="rw-lock-overlay"><div class="rw-lock-icon">🔒</div><div class="rw-lock-text">${lockLabel}</div></div>`}</div>
-        <div class="rw-body"><div><div class="rw-title">${r.name}</div><div class="rw-desc">${r.desc || ''}</div></div><div class="rw-foot ${unlocked ? (isTopTier ? 'vip' : 'ok') : 'lack'}">${unlocked ? '✅ Đủ điều kiện đổi tại quầy' : `🔒 ${lockLabel}`}</div></div>
+        <div class="rw-body"><div><div class="rw-title">${r.name}</div><div class="rw-desc">${r.desc || ''}</div></div>${actionHtml}</div>
       </div>`;
     }).join('');
   }
@@ -2033,6 +2111,7 @@
     const uArr = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).sort((a, b) => (b.points || 0) - (a.points || 0));
     const reqArr = Object.entries(requestsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
     const redeemArr = Object.entries(redemptionsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    const redeemReqArr = Object.entries(redeemRequestsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
     const winsArr = Object.entries(wheelWinsMap).map(([id, w]) => ({ id, ...w })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
     const feedItems = [
@@ -2077,6 +2156,7 @@
     renderLeaderboard(); renderRewardsGrid();
 
     const myHist = [
+      ...redeemReqArr.filter(r => r.uid === currentPhone && r.status !== 'approved').map(r => ({ ts: r.timestamp || 0, title: `${r.rewardIcon || '🎁'} ${r.rewardName}`, sub: `Yêu cầu đổi • ${r.createdAt}`, right: r.status === 'pending' ? 'Chờ duyệt' : 'Từ chối', color: r.status === 'pending' ? '#b45309' : 'var(--danger)' })),
       ...redeemArr.filter(r => r.uid === currentPhone).map(r => ({ ts: r.timestamp || 0, title: `${r.rewardIcon || '🎁'} ${r.rewardName}`, sub: `Đổi điểm • ${r.createdAt}`, right: `−${r.points} pt`, color: 'var(--danger)' })),
       ...winsArr.filter(w => w.uid === currentPhone).map(w => ({ ts: w.timestamp || 0, title: `🎡 ${w.rewardLabel}`, sub: `Vòng quay • ${w.status === 'pending' ? 'Chờ trao' : 'Đã trao'}`, right: w.status === 'pending' ? 'Chờ duyệt' : 'Đã nhận', color: w.status === 'pending' ? '#b45309' : 'var(--primary-dark)' }))
     ].sort((a, b) => b.ts - a.ts);
@@ -2096,6 +2176,26 @@
         <td style="white-space:nowrap;"><button class="btn btn-primary btn-sm" onclick="approveRequest('${r.id}')">✓ Duyệt</button> <button class="btn btn-danger btn-sm" onclick="rejectRequest('${r.id}')">✕</button></td>
       </tr>`;
     }).join('') : '<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:18px;">Không có yêu cầu chờ duyệt.</td></tr>';
+
+    const pendingRedeemReqs = redeemReqArr.filter(r => r.status === 'pending');
+    const rwReqBadge = document.getElementById('adminRedeemReqBadge');
+    rwReqBadge.textContent = pendingRedeemReqs.length;
+    rwReqBadge.classList.toggle('hidden', pendingRedeemReqs.length === 0);
+    const rwReqTbody = document.getElementById('adminRedeemReqTable');
+    if (rwReqTbody) {
+      rwReqTbody.innerHTML = pendingRedeemReqs.length ? pendingRedeemReqs.map(r => `
+        <tr>
+          <td><span style="font-size:0.76rem; color:var(--muted);">${r.createdAt}</span></td>
+          <td><b>${r.name}</b><br><span style="font-size:0.75rem; color:var(--muted);">${r.phone}</span></td>
+          <td><b>${r.rewardIcon || '🎁'} ${r.rewardName}</b></td>
+          <td><b style="color:var(--danger);">−${r.points} pt</b></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-primary btn-sm" onclick="approveRedeemRequest('${r.id}')">✓ Duyệt & Trừ điểm</button>
+            <button class="btn btn-danger btn-sm" onclick="rejectRedeemRequest('${r.id}')">✕</button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:14px;">Không có yêu cầu đổi quà chờ duyệt.</td></tr>`;
+    }
 
     const wStatus = document.getElementById('wheelStatusText');
     const wBtn = document.getElementById('btnToggleWheelEvent');
