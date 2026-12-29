@@ -15,6 +15,9 @@
   <meta property="og:title" content="Phúc An Badminton — Tích & Đổi Điểm">
   <meta property="og:description" content="Khai báo đến sân chỉ bằng 1 chạm, quay thưởng may mắn & đổi quà hấp dẫn tại quầy!">
   <meta property="og:image" content="https://bozivanbac.github.io/lucky/logo.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Phúc An Badminton — Tích & Đổi Điểm">
   <meta name="twitter:description" content="Khai báo đến sân, tích điểm & đổi quà hấp dẫn tại Phúc An Badminton.">
@@ -636,7 +639,7 @@
           <div class="switch-row">
             <div>
               <b id="wheelStatusText">Trạng thái: ĐANG ĐÓNG</b>
-              <div style="font-size:0.78rem; color:var(--muted);">Khi MỞ, khách được gắn mác & có lượt quay sẽ thấy nút Vòng Quay.</div>
+              <div style="font-size:0.78rem; color:var(--muted);">Ghi chú: Hiện tại ai được cấp lượt quay (> 0) đều tự động thấy nút & quay được ngay.</div>
             </div>
             <button type="button" id="btnToggleWheelEvent" class="toggle-btn off" onclick="toggleWheelEvent()">BẬT NGAY</button>
           </div>
@@ -1151,7 +1154,6 @@
     return RANK_TIERS.find(t => p >= t.min) || RANK_TIERS[RANK_TIERS.length - 1];
   }
 
-  // Ưu tiên Tag riêng do Admin chỉnh, nếu để trống sẽ tự dùng Tag mặc định theo Rank
   function getUserTag(u, tierObj) {
     const custom = (u && u.customTag ? u.customTag : '').trim();
     if (custom) return custom;
@@ -1445,7 +1447,6 @@
     if (!me || !rw) return;
     if ((me.points || 0) < rw.points) return showCenterAlert('Chưa đủ điểm', `Bạn cần <b>${rw.points} pt</b> (hiện có <b>${me.points || 0} pt</b>).`, '⚠️');
 
-    // Trừ tạm điểm đổi quà ngay (giữ nguyên điểm Rank)
     const newPts = Math.round(((me.points || 0) - rw.points) * 10) / 10;
     await update(ref(db, 'badminton/users/' + currentPhone), {
       points: newPts,
@@ -1507,7 +1508,7 @@
     toast('Đã xóa thông báo đổi quà.');
   };
 
-  /* =============== LUCKY WHEEL LOGIC =============== */
+  /* =============== LUCKY WHEEL LOGIC (ĐÃ SỬA: CÓ LƯỢT > 0 LÀ QUAY ĐƯỢC) =============== */
   function getWheelSegmentsList() {
     return Object.entries(wheelConfig.segments || {}).map(([id, s]) => ({ id, ...s }));
   }
@@ -1548,9 +1549,8 @@
 
   window.openLuckyWheelModal = () => {
     const me = usersMap[currentPhone];
-    if (!wheelConfig.isOpen) return toast('Sự kiện Vòng Quay hiện đang tạm đóng!', true);
-    if (!me || !me.spinEligible || (me.spinCount || 0) <= 0) {
-      return toast('Bạn chưa được gắn mác / hết lượt quay! Vui lòng liên hệ Admin.', true);
+    if (!me || (me.spinCount || 0) <= 0) {
+      return toast('Bạn hiện chưa có lượt quay nào! Vui lòng liên hệ Admin.', true);
     }
     document.getElementById('modalSpinsLeft').textContent = me.spinCount || 0;
     document.getElementById('btnSpinNow').disabled = false;
@@ -1579,9 +1579,8 @@
   window.spinLuckyWheel = async () => {
     if (window.isWheelSpinning) return;
     const me = usersMap[currentPhone];
-    if (!me || !wheelConfig.isOpen) return toast('Vòng quay hiện không khả dụng!', true);
-    const curSpins = me.spinCount || 0;
-    if (!me.spinEligible || curSpins <= 0) return toast('Bạn đã hết lượt quay!', true);
+    const curSpins = me ? (me.spinCount || 0) : 0;
+    if (!me || curSpins <= 0) return toast('Bạn đã hết lượt quay!', true);
 
     const segs = getWheelSegmentsList();
     if (!segs.length) return toast('Chưa có ô quà nào trên vòng quay!', true);
@@ -2204,7 +2203,7 @@
     e.preventDefault();
     const uid = document.getElementById('euUid').value;
     const spinCount = Math.max(0, parseInt(document.getElementById('euSpinCount').value, 10) || 0);
-    const spinEligible = document.getElementById('euSpinTag').value === '1' && spinCount > 0;
+    const spinEligible = spinCount > 0;
     const ptsVal = parseFloat(document.getElementById('euPoints').value) || 0;
     const rankVal = Math.max(ptsVal, parseFloat(document.getElementById('euRankPoints').value) || 0);
     await update(ref(db, 'badminton/users/' + uid), {
@@ -2380,13 +2379,13 @@
     const filtered = uArr.filter(u => {
       if (adminCustFilter === 'guest' && (u.role || 'guest') !== 'guest') return false;
       if (adminCustFilter === 'leader' && u.role !== 'leader') return false;
-      if (adminCustFilter === 'spin' && !(u.spinEligible && (u.spinCount || 0) > 0)) return false;
+      if (adminCustFilter === 'spin' && (u.spinCount || 0) <= 0) return false;
       return matchUserQuery(u, adminCustQuery);
     });
     const tbody = document.getElementById('adminCustomerTable');
     if (!tbody) return;
     tbody.innerHTML = filtered.length ? filtered.map(u => {
-      const hasSpin = u.spinEligible && (u.spinCount || 0) > 0;
+      const hasSpin = (u.spinCount || 0) > 0;
       const rTier = getTier(u.rankPts);
       const tagText = getUserTag(u, rTier);
       return `<tr>
@@ -2418,7 +2417,6 @@
     const redReqArr = Object.entries(redeemRequestsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
     const winArr = Object.entries(wheelWinsMap).map(([id, w]) => ({ id, ...w })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-    // GLOBAL FEED (đổi quà + trúng thưởng vòng quay) - Admin có nút xóa
     const combinedFeed = [
       ...redArr.map(r => ({ type: 'redeem', id: r.id, ts: r.timestamp || 0, html: `<span>🎉 <b>${r.name}</b> đã đổi <span class="rw-hl">${r.rewardIcon || '🎁'} ${r.rewardName}</span> (${r.createdAt})</span>` })),
       ...winArr.map(w => ({ type: 'wheel', id: w.id, ts: w.timestamp || 0, html: `<span>🎡 <b>${w.name}</b> trúng <span class="rw-hl">${w.rewardLabel}</span> (${w.createdAt})</span>` }))
@@ -2447,8 +2445,9 @@
       document.getElementById('vipMeta').textContent = `${me.phone || currentPhone} • ${me.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'} • Rank: ${rankPts} pt`;
       document.getElementById('vipPoints').textContent = pts;
 
+      // ĐÃ SỬA: Chỉ cần spinCount > 0 là tự động hiện nút & cho phép quay
       const spinLeft = me.spinCount || 0;
-      const showWheel = wheelConfig.isOpen && me.spinEligible && spinLeft > 0;
+      const showWheel = spinLeft > 0;
       document.getElementById('vipSpinBadge').classList.toggle('hidden', !showWheel);
       document.getElementById('vipSpinBadge').textContent = `🎟️ Còn ${spinLeft} lượt quay`;
       document.getElementById('btnOpenWheelHero').classList.toggle('hidden', !showWheel);
