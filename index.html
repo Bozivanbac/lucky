@@ -1130,13 +1130,12 @@
   const SAVED_PHONE_KEY = 'pa_saved_phone_only';
   const MAX_HISTORY_ROWS = 20;
 
-  /* =============== CẤU HÌNH GIỚI HẠN THIẾT BỊ & TELEGRAM BOT =============== */
+  /* =============== CẤU HÌNH GIỚI HẠN THIẾT BỊ & CLOUDFLARE WORKER =============== */
   const DEVICE_ID_KEY = 'pa_device_id';
   const DEVICE_REG_COUNT_KEY = 'pa_device_reg_count';
   const MAX_ACCOUNTS_PER_DEVICE = 2;
 
-  const TELEGRAM_BOT_TOKEN = '8689079359:AAGxxLAX7BiqbMJKnIxcGvVvk9n_Uqd9CfA';
-  const TELEGRAM_CHAT_ID = '-1004295903645';
+  const WORKER_NOTIFY_URL = 'https://phucan-telegram-bot.bevip09.workers.dev/notify';
 
   function getDeviceId() {
     let id = localStorage.getItem(DEVICE_ID_KEY);
@@ -1147,17 +1146,13 @@
     return id;
   }
 
-  async function sendTelegramMessage(text) {
-    if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+  async function sendTelegramMessage(type, id, text) {
+    if (!WORKER_NOTIFY_URL) return;
     try {
-      await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      await fetch(WORKER_NOTIFY_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: TELEGRAM_CHAT_ID,
-          text: text,
-          parse_mode: 'HTML'
-        })
+        body: JSON.stringify({ type, id, text })
       });
     } catch (err) {
       console.warn('Không gửi được thông báo Telegram:', err);
@@ -1463,7 +1458,7 @@
   });
   onValue(ref(db, 'badminton/wheelWins'), snap => { wheelWinsMap = snap.val() || {}; renderAll(); });
 
-  /* =============== KHÁCH BẤM ĐỔI QUÀ → TỰ TRỪ ĐIỂM NGAY (KHÔNG TRỪ RANK) + BÁO TELEGRAM =============== */
+  /* =============== KHÁCH BẤM ĐỔI QUÀ → TỰ TRỪ ĐIỂM NGAY (KHÔNG TRỪ RANK) + BÁO WORKER TELEGRAM =============== */
   window.requestRedeemReward = (rwId) => {
     const me = usersMap[currentPhone];
     const rw = rewardsMap[rwId];
@@ -1507,7 +1502,7 @@
       lastUpdated: getTodayVN()
     });
 
-    await push(ref(db, 'badminton/redeemRequests'), {
+    const newRedeemRef = await push(ref(db, 'badminton/redeemRequests'), {
       uid: currentPhone,
       phone: me.phone || currentPhone,
       name: getDisplayName(me),
@@ -1522,12 +1517,13 @@
     pruneOldRecords('badminton/redeemRequests', redeemRequestsMap, MAX_HISTORY_ROWS);
 
     sendTelegramMessage(
+      'redeem',
+      newRedeemRef.key,
       `🎁 <b>YÊU CẦU ĐỔI QUÀ MỚI</b>\n` +
       `• Khách: <b>${getDisplayName(me)}</b> (${me.phone || currentPhone})\n` +
       `• Quà: ${rw.icon || '🎁'} <b>${rw.name}</b>\n` +
       `• Điểm tạm trừ: <b>−${rw.points} pt</b> (còn lại: ${newPts} pt)\n` +
-      `• Lúc: ${nowText}\n` +
-      `👉 Vui lòng kiểm tra mục Duyệt đổi quà trên Admin.`
+      `• Lúc: ${nowText}`
     );
 
     showCenterAlert('Đã gửi yêu cầu đổi quà!', `Hệ thống đã tạm trừ <b>${rw.points} pt</b> (còn <b>${newPts} pt</b>).<br>Vui lòng báo Admin tại quầy để duyệt & nhận <b>${rw.name}</b>!`, '🎉');
@@ -1709,7 +1705,7 @@
       });
     }
 
-    await push(ref(db, 'badminton/wheelWins'), {
+    const newWinRef = await push(ref(db, 'badminton/wheelWins'), {
       uid: currentPhone,
       phone: me.phone || currentPhone,
       name: getDisplayName(me),
@@ -1723,11 +1719,12 @@
     pruneOldRecords('badminton/wheelWins', wheelWinsMap, MAX_HISTORY_ROWS);
 
     sendTelegramMessage(
+      'wheel',
+      newWinRef.key,
       `🎡 <b>TRÚNG VÒNG QUAY MAY MẮN</b>\n` +
       `• Khách: <b>${getDisplayName(me)}</b> (${me.phone || currentPhone})\n` +
       `• Giải trúng: ${seg.type === 'points' ? '⭐' : '🎁'} <b>${seg.label}</b>\n` +
-      `• Lúc: ${nowText}\n` +
-      `👉 Vui lòng duyệt / trao thưởng cho khách tại quầy.`
+      `• Lúc: ${nowText}`
     );
 
     document.getElementById('wrBadge').textContent = seg.type === 'points' ? '⭐ Trúng Điểm Thưởng' : '🎁 Trúng Quà Hiện Vật';
@@ -2004,7 +2001,7 @@
     if (tab === 'wheel') renderWheelPickList();
   };
 
-  /* =============== CHECK-IN SHEET + BÁO TELEGRAM =============== */
+  /* =============== CHECK-IN SHEET + BÁO WORKER TELEGRAM =============== */
   window.openCheckinSheet = () => {
     const me = usersMap[currentPhone]; if (!me) return;
     const isLeader = me.role === 'leader';
@@ -2055,7 +2052,7 @@
     const btn = document.getElementById('btnSubmitCheckin'); btn.disabled = true;
     const nowText = formatNowVN();
     const roleText = isLeader ? `Trưởng nhóm (${selectedGroupSize} người)` : 'Cá nhân';
-    await push(ref(db, 'badminton/requests'), {
+    const newReqRef = await push(ref(db, 'badminton/requests'), {
       uid: currentPhone, phone: me.phone || currentPhone, name: getDisplayName(me), role: me.role,
       slot: nowText, date: getTodayVN(), groupSize: isLeader ? selectedGroupSize : 1,
       points: CHECKIN_POINTS, faceImage: capturedFaceBase64, status: 'pending', timestamp: Date.now()
@@ -2063,12 +2060,13 @@
     pruneOldRecords('badminton/requests', requestsMap, MAX_HISTORY_ROWS);
 
     sendTelegramMessage(
+      'checkin',
+      newReqRef.key,
       `🏸 <b>CHECK-IN MỚI TẠI SÂN</b>\n` +
       `• Khách: <b>${getDisplayName(me)}</b> (${me.phone || currentPhone})\n` +
       `• Vai trò: ${roleText}\n` +
       `• Điểm chờ duyệt: <b>+${CHECKIN_POINTS} pt</b>\n` +
-      `• Lúc: ${nowText}\n` +
-      `👉 Vui lòng kiểm tra ảnh & duyệt trên trang Admin.`
+      `• Lúc: ${nowText}`
     );
 
     btn.disabled = false; window.closeCheckinSheet(); toast('Đã gửi yêu cầu check-in! Chờ Admin duyệt điểm.');
@@ -2636,6 +2634,22 @@
       <tr><td>${r.createdAt}</td><td><b>${r.name}</b><br><span style="font-size:0.75rem; color:var(--muted);">${r.phone}</span></td><td>${r.rewardIcon || '🎁'} ${r.rewardName}</td><td style="font-weight:800; color:var(--danger);">−${r.points} pt</td><td><button type="button" class="btn btn-danger btn-sm" onclick="deleteRedemptionFeed('${r.id}')">✕</button></td></tr>
     `).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:14px;">Chưa có lịch sử đổi quà.</td></tr>`;
   }
+</script>
+
+<!-- CHẶN CHUỘT PHẢI & PHÍM TẮT F12 / COPY -->
+<script>
+  document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+  document.addEventListener('keydown', function(e) {
+    const key = e.key ? e.key.toLowerCase() : '';
+    if (
+      e.key === 'F12' ||
+      (e.ctrlKey && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+      (e.ctrlKey && (key === 'u' || key === 's'))
+    ) {
+      e.preventDefault();
+      return false;
+    }
+  });
 </script>
 </body>
 </html>
