@@ -1691,6 +1691,18 @@
       const wish = pool[Math.floor(Math.random() * pool.length)];
       const title = FORTUNE_TITLES[Math.floor(Math.random() * FORTUNE_TITLES.length)];
       const luckNum = String(Math.floor(Math.random() * 90) + 10);
+
+      // Gửi thông báo về Telegram cả khi khách bóc trúng Quẻ / Câu chúc
+      sendTelegramMessage(
+        'wheel',
+        'fortune_' + Date.now(),
+        `🧧 <b>KHÁCH BÓC QUẺ VÒNG QUAY</b>\n` +
+        `• Khách: <b>${getDisplayName(me)}</b> (${me.phone || currentPhone})\n` +
+        `• Kết quả: <b>${seg.label}</b> (${title})\n` +
+        `• Số may mắn: <b>${luckNum}</b>\n` +
+        `• Lúc: ${nowText}`
+      );
+
       document.getElementById('wrBadge').textContent = '🧧 Bóc Quẻ Đầu Năm';
       document.getElementById('wrTitle').textContent = title;
       document.getElementById('wrText').textContent = `"${wish}"`;
