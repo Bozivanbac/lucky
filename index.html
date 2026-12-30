@@ -1130,6 +1130,40 @@
   const SAVED_PHONE_KEY = 'pa_saved_phone_only';
   const MAX_HISTORY_ROWS = 20;
 
+  /* =============== CẤU HÌNH GIỚI HẠN THIẾT BỊ & TELEGRAM BOT =============== */
+  const DEVICE_ID_KEY = 'pa_device_id';
+  const DEVICE_REG_COUNT_KEY = 'pa_device_reg_count';
+  const MAX_ACCOUNTS_PER_DEVICE = 2;
+
+  const TELEGRAM_BOT_TOKEN = '8689079359:AAGxxLAX7BiqbMJKnIxcGvVvk9n_Uqd9CfA';
+  const TELEGRAM_CHAT_ID = '-1004295903645';
+
+  function getDeviceId() {
+    let id = localStorage.getItem(DEVICE_ID_KEY);
+    if (!id) {
+      id = 'dev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem(DEVICE_ID_KEY, id);
+    }
+    return id;
+  }
+
+  async function sendTelegramMessage(text) {
+    if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+    try {
+      await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: text,
+          parse_mode: 'HTML'
+        })
+      });
+    } catch (err) {
+      console.warn('Không gửi được thông báo Telegram:', err);
+    }
+  }
+
   /* =============== 10 BẬC RANK & TAG VỢT THỦ BÁ KHÍ HÀI HÀI =============== */
   const RANK_TIERS = [
     { min: 450, badge: '👑 Huyền Thoại', tag: 'Vua Sân Phúc An', cls: 'r-legend' },
@@ -1348,8 +1382,26 @@
       document.getElementById('loginPhone').value = rawPhone;
       return showAuthErrorModal('Số điện thoại đã tồn tại', `SĐT <b>${rawPhone}</b> đã được đăng ký trước đó.<br>Vui lòng chuyển sang tab <b>Đăng nhập</b> và nhập mã PIN.`, 'loginPin');
     }
+
+    // GIỚI HẠN 1 MÁY TẠO TỐI ĐA 2 TÀI KHOẢN
+    const deviceId = getDeviceId();
+    const localCount = parseInt(localStorage.getItem(DEVICE_REG_COUNT_KEY) || '0', 10);
+    const dbCount = Object.values(usersMap).filter(u => u && u.deviceId === deviceId).length;
+    if (Math.max(localCount, dbCount) >= MAX_ACCOUNTS_PER_DEVICE) {
+      return showAuthErrorModal(
+        'Đã đạt giới hạn thiết bị',
+        `Mỗi thiết bị chỉ được đăng ký tối đa <b>${MAX_ACCOUNTS_PER_DEVICE} tài khoản</b>.<br>Nếu cần hỗ trợ thêm tài khoản, vui lòng báo <b>Admin tại quầy</b>.`,
+        'regPhone'
+      );
+    }
+
     const pinHash = await hashPin(pin, key);
-    await set(ref(db, 'badminton/users/' + key), { phone: rawPhone, name, nickname, customTag: '', role: selectedAuthRole, points: 0, lifetimePoints: 0, spinEligible: false, spinCount: 0, pinHash, lastUpdated: getTodayVN() });
+    await set(ref(db, 'badminton/users/' + key), {
+      phone: rawPhone, name, nickname, customTag: '', role: selectedAuthRole,
+      points: 0, lifetimePoints: 0, spinEligible: false, spinCount: 0,
+      pinHash, deviceId, lastUpdated: getTodayVN()
+    });
+    localStorage.setItem(DEVICE_REG_COUNT_KEY, String(Math.max(localCount, dbCount) + 1));
     localStorage.setItem(SAVED_PHONE_KEY, rawPhone);
     currentPhone = key; currentRewardTab = 'own';
     document.getElementById('registerForm').reset();
@@ -1411,7 +1463,7 @@
   });
   onValue(ref(db, 'badminton/wheelWins'), snap => { wheelWinsMap = snap.val() || {}; renderAll(); });
 
-  /* =============== KHÁCH BẤM ĐỔI QUÀ → TỰ TRỪ ĐIỂM NGAY (KHÔNG TRỪ RANK) =============== */
+  /* =============== KHÁCH BẤM ĐỔI QUÀ → TỰ TRỪ ĐIỂM NGAY (KHÔNG TRỪ RANK) + BÁO TELEGRAM =============== */
   window.requestRedeemReward = (rwId) => {
     const me = usersMap[currentPhone];
     const rw = rewardsMap[rwId];
@@ -1448,6 +1500,7 @@
     if ((me.points || 0) < rw.points) return showCenterAlert('Chưa đủ điểm', `Bạn cần <b>${rw.points} pt</b> (hiện có <b>${me.points || 0} pt</b>).`, '⚠️');
 
     const newPts = Math.round(((me.points || 0) - rw.points) * 10) / 10;
+    const nowText = formatNowVN();
     await update(ref(db, 'badminton/users/' + currentPhone), {
       points: newPts,
       lifetimePoints: getRankPts(me),
@@ -1463,10 +1516,20 @@
       rewardIcon: rw.icon || '🎁',
       points: rw.points,
       status: 'pending',
-      createdAt: formatNowVN(),
+      createdAt: nowText,
       timestamp: Date.now()
     });
     pruneOldRecords('badminton/redeemRequests', redeemRequestsMap, MAX_HISTORY_ROWS);
+
+    sendTelegramMessage(
+      `🎁 <b>YÊU CẦU ĐỔI QUÀ MỚI</b>\n` +
+      `• Khách: <b>${getDisplayName(me)}</b> (${me.phone || currentPhone})\n` +
+      `• Quà: ${rw.icon || '🎁'} <b>${rw.name}</b>\n` +
+      `• Điểm tạm trừ: <b>−${rw.points} pt</b> (còn lại: ${newPts} pt)\n` +
+      `• Lúc: ${nowText}\n` +
+      `👉 Vui lòng kiểm tra mục Duyệt đổi quà trên Admin.`
+    );
+
     showCenterAlert('Đã gửi yêu cầu đổi quà!', `Hệ thống đã tạm trừ <b>${rw.points} pt</b> (còn <b>${newPts} pt</b>).<br>Vui lòng báo Admin tại quầy để duyệt & nhận <b>${rw.name}</b>!`, '🎉');
   };
 
@@ -1508,7 +1571,7 @@
     toast('Đã xóa thông báo đổi quà.');
   };
 
-  /* =============== LUCKY WHEEL LOGIC (ĐÃ SỬA: CÓ LƯỢT > 0 LÀ QUAY ĐƯỢC) =============== */
+  /* =============== LUCKY WHEEL LOGIC (AI CÓ LƯỢT > 0 LÀ QUAY ĐƯỢC) =============== */
   function getWheelSegmentsList() {
     return Object.entries(wheelConfig.segments || {}).map(([id, s]) => ({ id, ...s }));
   }
@@ -1658,6 +1721,14 @@
       timestamp: Date.now()
     });
     pruneOldRecords('badminton/wheelWins', wheelWinsMap, MAX_HISTORY_ROWS);
+
+    sendTelegramMessage(
+      `🎡 <b>TRÚNG VÒNG QUAY MAY MẮN</b>\n` +
+      `• Khách: <b>${getDisplayName(me)}</b> (${me.phone || currentPhone})\n` +
+      `• Giải trúng: ${seg.type === 'points' ? '⭐' : '🎁'} <b>${seg.label}</b>\n` +
+      `• Lúc: ${nowText}\n` +
+      `👉 Vui lòng duyệt / trao thưởng cho khách tại quầy.`
+    );
 
     document.getElementById('wrBadge').textContent = seg.type === 'points' ? '⭐ Trúng Điểm Thưởng' : '🎁 Trúng Quà Hiện Vật';
     document.getElementById('wrTitle').textContent = `Chúc Mừng ${getDisplayName(me)}!`;
@@ -1933,7 +2004,7 @@
     if (tab === 'wheel') renderWheelPickList();
   };
 
-  /* =============== CHECK-IN SHEET =============== */
+  /* =============== CHECK-IN SHEET + BÁO TELEGRAM =============== */
   window.openCheckinSheet = () => {
     const me = usersMap[currentPhone]; if (!me) return;
     const isLeader = me.role === 'leader';
@@ -1982,12 +2053,24 @@
     const isLeader = me.role === 'leader';
     if (!capturedFaceBase64) return toast(isLeader ? 'Vui lòng chụp ảnh tập thể nhóm tại sân!' : 'Vui lòng chụp ảnh xác thực tại sân!', true);
     const btn = document.getElementById('btnSubmitCheckin'); btn.disabled = true;
+    const nowText = formatNowVN();
+    const roleText = isLeader ? `Trưởng nhóm (${selectedGroupSize} người)` : 'Cá nhân';
     await push(ref(db, 'badminton/requests'), {
       uid: currentPhone, phone: me.phone || currentPhone, name: getDisplayName(me), role: me.role,
-      slot: formatNowVN(), date: getTodayVN(), groupSize: isLeader ? selectedGroupSize : 1,
+      slot: nowText, date: getTodayVN(), groupSize: isLeader ? selectedGroupSize : 1,
       points: CHECKIN_POINTS, faceImage: capturedFaceBase64, status: 'pending', timestamp: Date.now()
     });
     pruneOldRecords('badminton/requests', requestsMap, MAX_HISTORY_ROWS);
+
+    sendTelegramMessage(
+      `🏸 <b>CHECK-IN MỚI TẠI SÂN</b>\n` +
+      `• Khách: <b>${getDisplayName(me)}</b> (${me.phone || currentPhone})\n` +
+      `• Vai trò: ${roleText}\n` +
+      `• Điểm chờ duyệt: <b>+${CHECKIN_POINTS} pt</b>\n` +
+      `• Lúc: ${nowText}\n` +
+      `👉 Vui lòng kiểm tra ảnh & duyệt trên trang Admin.`
+    );
+
     btn.disabled = false; window.closeCheckinSheet(); toast('Đã gửi yêu cầu check-in! Chờ Admin duyệt điểm.');
   };
 
@@ -2445,7 +2528,7 @@
       document.getElementById('vipMeta').textContent = `${me.phone || currentPhone} • ${me.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'} • Rank: ${rankPts} pt`;
       document.getElementById('vipPoints').textContent = pts;
 
-      // ĐÃ SỬA: Chỉ cần spinCount > 0 là tự động hiện nút & cho phép quay
+      // Chỉ cần spinCount > 0 là tự động hiện nút & cho phép quay
       const spinLeft = me.spinCount || 0;
       const showWheel = spinLeft > 0;
       document.getElementById('vipSpinBadge').classList.toggle('hidden', !showWheel);
